@@ -166,7 +166,7 @@
 
   function findProduct(card, catalogue) {
     var all = Array.isArray(catalogue) ? catalogue : (Array.isArray(window.WORTHSY_PRODUCTS) ? window.WORTHSY_PRODUCTS : []);
-    var href = card.getAttribute('href') || card.getAttribute('data-href') || '';
+    var href = card.getAttribute('href') || card.getAttribute('data-href') || (card.querySelector('a[href]') && card.querySelector('a[href]').getAttribute('href')) || '';
     var wantedLink = canonicalLink(href);
     if (wantedLink) {
       var byLink = all.find(function (product) {
@@ -210,7 +210,8 @@
     if (!card) return;
     if (target.closest('[data-direct-buy],a.buy')) return;
     if (target.closest('img.pc-thumb')) return;
-    if (target.closest('button') && !target.closest('[data-open-affiliate-compare]')) return;
+    // Treat the homepage "View product" control as a product-card trigger too.
+    // Only explicit direct-buy controls and thumbnail switches bypass the selector.
     if (!isAffiliateProductCard(card)) return;
 
     var product = findProduct(card);
