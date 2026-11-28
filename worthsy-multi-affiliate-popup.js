@@ -56,9 +56,20 @@
     if (!nameNode && card.matches('.w-platform-pick')) nameNode = card.querySelector('span');
     var name = nameNode && nameNode.textContent.trim();
     if (!name) return null;
-    return all.find(function (product) {
+    var byName = all.find(function (product) {
       return product && product.link && normalise(product.name) === normalise(name);
-    }) || null;
+    });
+    if (byName) return byName;
+    // Homepage card fallback: construct a minimal product only when its own URL
+    // is a verified WORTHSY affiliate URL, preventing legacy modal competition.
+    var cardUrl = card.getAttribute('data-href') || (card.querySelector('a[href]') && card.querySelector('a[href]').getAttribute('href')) || '';
+    var validAmazon = /^https:\/\/www\.amazon\.in\//i.test(cardUrl) && /[?&]tag=worthsy0d-21(?:&|$)/.test(cardUrl);
+    var validAwin = /^https:\/\/www\.awin1\.com\/pclick\.php\?/i.test(cardUrl) && /[?&]a=3110404(?:&|$)/.test(cardUrl);
+    if (!name || (!validAmazon && !validAwin)) return null;
+    var imgNode = card.querySelector('img:not(.pc-thumb)');
+    return {name:name, brand:card.dataset.brand || '', category:'', link:cardUrl,
+      images:imgNode && imgNode.src ? [imgNode.src] : [], platform:validAmazon?'amazon':'awin',
+      merchant:validAmazon?'Amazon India':'Awin'};
   }
 
   var cataloguePromise = null;
