@@ -1,0 +1,152 @@
+/* WORTHSY Sneakerhead page refinement — isolated to the sneaker catalogue */
+:root{--sh-ink:#111;--sh-muted:#747474;--sh-line:#e8e8e8;--sh-accent:#d71920}
+body main.wrap{width:min(1440px,calc(100% - 64px));max-width:1440px;padding-bottom:18px}
+body main.wrap .hero{padding:24px 0 36px}
+body main.wrap .hero-grid{min-height:420px;height:clamp(360px,38vw,490px);max-height:490px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:22px;box-shadow:0 24px 65px rgba(0,0,0,.11)}
+body main.wrap .hero-copy{padding:clamp(30px,5.2vw,76px);background:radial-gradient(circle at 12% 12%,rgba(255,255,255,.09),transparent 34%),#0b0b0b}
+body main.wrap .hero .eyebrow{color:#bcbcbc;font-size:10px;letter-spacing:.24em}
+body main.wrap .hero h1{font-size:clamp(54px,7.2vw,100px);line-height:.86;letter-spacing:-.085em;max-width:680px}
+body main.wrap .hero h1 em{color:#f2f2f2;font-style:normal}
+body main.wrap .hero p{max-width:410px;color:#c7c7c7;font-size:13px;line-height:1.8}
+body main.wrap .hero-actions .btn{min-height:45px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:0 19px;font-size:9px;letter-spacing:.13em}
+body main.wrap .hero-actions .btn:not(.ghost){background:#fff;color:#111;border-color:#fff}
+body main.wrap .hero-actions .btn.ghost{border-color:#686868}
+body main.wrap .hero-actions .btn:hover{transform:translateY(-2px)}
+body main.wrap .hero-art{min-width:0;min-height:0;background-color:#242424;background-position:center;background-size:cover;isolation:isolate}
+body main.wrap .hero-art:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 48%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 60%)}
+body main.wrap .hero-brand-stamp{z-index:1;left:clamp(18px,3vw,38px);bottom:clamp(18px,3vw,34px);gap:7px}
+body main.wrap .hero-brand-stamp span{font-size:9px;letter-spacing:.2em}
+body main.wrap .hero-brand-stamp strong{font-size:clamp(32px,4vw,54px);letter-spacing:-.065em}
+body main.wrap .hero-brand-stamp small{font-size:11px;max-width:260px;line-height:1.4}
+body main.wrap .hero-slide-count{z-index:1;right:24px;bottom:28px;padding:8px 11px;border:1px solid rgba(255,255,255,.4);border-radius:99px;background:rgba(0,0,0,.28);backdrop-filter:blur(8px)}
+body main.wrap #brands{padding:6px 0 22px}
+body main.wrap #brands>.eyebrow,body main.wrap #collection .eyebrow{color:#8a8a8a}
+body main.wrap #brands .section-head{margin:10px 0 18px}
+body main.wrap .section-head h2{font-size:clamp(30px,4.1vw,48px);letter-spacing:-.075em}
+body main.wrap .section-head .muted{margin-top:8px;font-size:12px}
+body main.wrap .brand-strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:22px 0 40px}
+body main.wrap .brand-strip .brand-btn{min-height:104px;border-radius:15px!important;border:1px solid var(--card-brand-line,#ddd)!important;background:var(--card-brand-paper,#fff);box-shadow:0 6px 18px rgba(0,0,0,.035);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+body main.wrap .brand-strip .brand-btn:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.1)}
+body main.wrap .brand-strip .brand-btn.active{box-shadow:0 0 0 2px var(--card-brand-line,#111),0 12px 24px rgba(0,0,0,.08)}
+body main.wrap .brand-strip .brand-caption{font-size:9px;letter-spacing:.12em}
+body main.wrap #collection{padding-top:24px;border-top:1px solid var(--sh-line)}
+body main.wrap #collection .section-head{align-items:end;margin:12px 0 24px}
+body main.wrap #collection .section-head h2{font-size:clamp(32px,4.5vw,54px)}
+body main.wrap #countLabel{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:10px 13px;border:1px solid var(--sh-line);border-radius:999px;background:#fafafa;color:#333;font-size:9px;letter-spacing:.1em;line-height:1.4;white-space:normal;text-align:center}
+body main.wrap .filters{grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(130px,.75fr));gap:9px;margin:20px 0 12px}
+body main.wrap .filters input,body main.wrap .filters select{height:49px;border:1px solid #e3e3e3;border-radius:11px;background:#fafafa;padding:0 14px;color:#171717;font-size:11px;transition:border-color .18s,box-shadow .18s,background .18s}
+body main.wrap .filters input:focus,body main.wrap .filters select:focus{background:#fff;border-color:#111;box-shadow:0 0 0 3px rgba(0,0,0,.07);outline:0}
+body main.wrap .results-row{gap:12px;align-items:center;margin:16px 0 18px;text-transform:none;letter-spacing:0;font-size:11px;color:#777}
+body main.wrap .results-actions{display:flex;align-items:center;gap:14px}
+body main.wrap .results-actions>span{font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+body main.wrap #clearSneakerFilters{border:0;background:transparent;color:#292929;text-decoration:underline;text-underline-offset:3px;font-size:10px;font-weight:800;cursor:pointer}
+body main.wrap #clearSneakerFilters:hover{color:var(--sh-accent)}
+body main.wrap .grid#productGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px}
+body main.wrap .card{display:flex;flex-direction:column;min-width:0;border:1px solid #ededed;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.025);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;cursor:pointer}
+body main.wrap .card:hover{transform:translateY(-5px);border-color:#d5d5d5;box-shadow:0 18px 34px rgba(0,0,0,.085)}
+body main.wrap .card:focus-visible{outline:3px solid var(--brand-accent,#111);outline-offset:3px}
+body main.wrap .card-media{width:100%;aspect-ratio:1/1.02;min-height:0;padding:15px;background:#f6f6f4;border:0;transition:background .25s ease}
+body main.wrap .card:hover .card-media{background:#f0f0ed}
+body main.wrap .card-media img{width:100%;height:100%;max-width:100%;max-height:100%;padding:4px;object-fit:contain;mix-blend-mode:multiply;opacity:0;transform:scale(.97);transition:opacity .28s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+body main.wrap .card-media img.is-loaded{opacity:1;transform:scale(1)}
+body main.wrap .card-media.image-unavailable{background:#f1f1ef}
+body main.wrap .card-tag{top:11px;left:11px;z-index:2;padding:7px 9px;border:0;border-radius:999px;font-size:8px;letter-spacing:.1em}
+body main.wrap .card-tag-live{background:#111;color:#fff}
+body main.wrap .card-tag-discovery{background:#fff;color:#555;border:1px solid #e3e3e3}
+body main.wrap .card-info{display:flex;flex:1;flex-direction:column;padding:14px 14px 13px}
+body main.wrap .brand-name{font-size:8px;letter-spacing:.18em;color:#8a8a8a}
+body main.wrap .card h3{min-height:2.65em;margin:7px 0 5px;font-size:13px;line-height:1.36;letter-spacing:-.025em;color:#171717}
+body main.wrap .card-type{font-size:10px;color:#8a8a8a}
+body main.wrap .card-foot{margin-top:auto;padding-top:12px;border-top:1px solid #ededed}
+body main.wrap .card-foot .pending{font-size:9px;font-weight:850;letter-spacing:.1em;color:#333}
+body main.wrap .card-foot>span:last-child{display:grid;place-items:center;width:28px;height:28px;border:1px solid #e7e7e7;border-radius:50%;font-size:13px;transition:transform .2s,background .2s,color .2s}
+body main.wrap .card:hover .card-foot>span:last-child{transform:translate(2px,-2px);background:#111;color:#fff}
+body main.wrap .empty{grid-column:1/-1;border-radius:15px;background:#fafafa}
+body main.wrap #loadMoreSneakers{display:flex;align-items:center;justify-content:center;gap:12px;min-width:190px;min-height:48px;margin:30px auto 0;padding:0 22px;border:1px solid #171717;border-radius:999px;background:#171717;color:#fff;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+body main.wrap #loadMoreSneakers:hover{transform:translateY(-2px);background:#fff;color:#171717}
+body main.wrap #loadMoreSneakers[hidden]{display:none!important}
+body main.wrap .note{margin:36px 0 56px;padding:21px 24px;border:1px solid #e9e9e9;border-left:3px solid #171717;border-radius:0 14px 14px 0;background:#fafafa;color:#686868;font-size:11px;line-height:1.8}
+body main.wrap .note strong{color:#171717}
+#sneakerModal{z-index:2147482000;padding:14px;background:rgba(8,8,10,.72);backdrop-filter:blur(10px)}
+#sneakerModal .product-modal{width:min(960px,calc(100vw - 28px));max-height:min(88dvh,900px);padding:clamp(22px,4vw,40px);border:1px solid rgba(255,255,255,.5);border-radius:22px;box-shadow:0 28px 100px rgba(0,0,0,.3);animation:sneakerModalEnter .25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sneakerModalEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#sneakerModal .modal-close{top:14px;right:14px;display:grid;place-items:center;width:40px;height:40px;border:1px solid #e5e5e5;border-radius:50%;background:#fff;font-size:25px;line-height:1;transition:background .18s,transform .18s}
+#sneakerModal .modal-close:hover{background:#f1f1f1;transform:rotate(90deg)}
+#sneakerModal .modal-kicker{color:var(--sh-accent);font-size:9px;letter-spacing:.16em}
+#sneakerModal .modal-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(18px,3vw,34px);margin-top:24px}
+#sneakerModal .modal-visual{min-height:340px;overflow:hidden;border:1px solid #ededed;border-radius:16px;background:#f5f5f2}
+#sneakerModal .modal-visual img{max-height:470px;padding:18px;object-fit:contain;mix-blend-mode:multiply}
+#sneakerModal .modal-copy h2{font-size:clamp(26px,3.2vw,40px);letter-spacing:-.06em}
+#sneakerModal .modal-intro{font-size:12px;line-height:1.7;color:#666}
+#sneakerModal .retailer-heading{align-items:center;gap:10px;padding-top:18px;border-top:1px solid #ededed;font-size:9px;letter-spacing:.14em}
+#sneakerModal .retailer-heading span{font-size:10px;text-align:right}
+#sneakerModal .retailer-list{display:grid;gap:8px}
+#sneakerModal .retailer-row{margin:0;padding:12px 13px;border:1px solid #e9e9e9;border-radius:12px;transition:border-color .18s,transform .18s}
+#sneakerModal .retailer-row:hover{transform:translateY(-1px);border-color:#cfcfcf}
+#sneakerModal .retailer-row strong{font-size:11px}
+#sneakerModal .retailer-row small{font-size:10px;line-height:1.5}
+#sneakerModal .retailer-row a{min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border-radius:999px;background:#171717;color:#fff;border:1px solid #171717;font-size:9px;letter-spacing:.06em}
+#sneakerModal .retailer-row a:hover{background:#fff;color:#171717}
+#sneakerModal .retailer-row.retailer-pending{background:#fafafa}
+#sneakerModal .modal-disclosure{color:#888;font-size:9px!important;line-height:1.6}
+.sneakerhead-ready .card.sh-reveal{animation:none!important;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.sneakerhead-ready .card.sh-reveal.is-visible{opacity:1;transform:none}
+.sneakerhead-ready .brand-btn.sh-reveal{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .45s ease}
+.sneakerhead-ready .brand-btn.sh-reveal.is-visible{opacity:1;transform:none}
+.sneakerhead-ready .hero-art{transition:opacity .35s ease,filter .35s ease}
+.sneakerhead-ready .hero-art.is-changing{filter:saturate(.75)}
+@media(max-width:1050px){
+ body main.wrap .grid#productGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 13px}
+ body main.wrap .brand-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ body main.wrap{width:calc(100% - 36px)}
+ body main.wrap .hero-grid{height:auto;max-height:none;grid-template-columns:1fr}
+ body main.wrap .hero-copy{padding:34px 28px}
+ body main.wrap .hero-art{height:310px;min-height:310px}
+ body main.wrap .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body main.wrap .filters input{grid-column:1/-1}
+ body main.wrap .grid#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sneakerModal .modal-layout{grid-template-columns:1fr}
+ #sneakerModal .modal-visual{min-height:250px;max-height:320px}
+}
+@media(max-width:560px){
+ body main.wrap{width:calc(100% - 24px)}
+ body main.wrap .hero{padding:12px 0 24px}
+ body main.wrap .hero-grid{border-radius:17px}
+ body main.wrap .hero-copy{padding:27px 22px}
+ body main.wrap .hero h1{font-size:clamp(48px,13vw,68px);margin:17px 0 12px}
+ body main.wrap .hero p{font-size:12px}
+ body main.wrap .hero-art{height:250px;min-height:250px}
+ body main.wrap .hero-brand-stamp{left:18px;bottom:18px}
+ body main.wrap .hero-brand-stamp strong{font-size:34px}
+ body main.wrap .brand-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 30px}
+ body main.wrap .brand-strip .brand-btn{min-height:90px;padding:10px 7px}
+ body main.wrap #collection{padding-top:18px}
+ body main.wrap #collection .section-head{align-items:flex-start;flex-direction:column;gap:12px}
+ body main.wrap #collection .section-head h2{font-size:36px}
+ body main.wrap #countLabel{align-self:flex-start;font-size:8px}
+ body main.wrap .filters{gap:7px}
+ body main.wrap .filters input,body main.wrap .filters select{height:45px;padding:0 10px;font-size:10px}
+ body main.wrap .results-row{align-items:flex-start;flex-direction:column;gap:8px}
+ body main.wrap .results-actions{width:100%;justify-content:space-between}
+ body main.wrap .grid#productGrid{gap:17px 9px}
+ body main.wrap .card{border-radius:12px}
+ body main.wrap .card-media{aspect-ratio:1/1.07;padding:8px}
+ body main.wrap .card-tag{top:7px;left:7px;padding:6px 7px;font-size:7px}
+ body main.wrap .card-info{padding:11px 10px 10px}
+ body main.wrap .card h3{font-size:11px;min-height:2.7em}
+ body main.wrap .card-foot .pending{font-size:8px}
+ body main.wrap #loadMoreSneakers{width:100%;margin-top:22px}
+ body main.wrap .note{margin:26px 0 38px;padding:16px;font-size:10px}
+ #sneakerModal{padding:8px}
+ #sneakerModal .product-modal{width:100%;max-height:92dvh;padding:22px 15px 18px;border-radius:17px}
+ #sneakerModal .modal-layout{gap:14px;margin-top:16px}
+ #sneakerModal .modal-visual{min-height:210px;max-height:250px}
+ #sneakerModal .retailer-row{align-items:flex-start;flex-wrap:wrap}
+ #sneakerModal .retailer-row a{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .sneakerhead-ready .card.sh-reveal,.sneakerhead-ready .brand-btn.sh-reveal{opacity:1!important;transform:none!important;transition:none!important}
+ body main.wrap .hero-art,body main.wrap .brand-btn,body main.wrap .card,#sneakerModal .product-modal{animation:none!important;transition:none!important}
+}
