@@ -28,6 +28,8 @@
     var style = document.createElement('style');
     style.textContent = [
       '#wsy-multi-aff-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,8,10,.64);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}',
+      '@media(min-width:801px){#wsy-multi-aff-modal{inset:0 0 0 var(--wm-w,256px);z-index:2147482998;padding:clamp(12px,2vw,22px)}#wsy-multi-aff-box{width:min(760px,100%);max-height:calc(100dvh - 32px)}}',
+      '@media(max-width:800px){#wsy-multi-aff-modal{inset:0;z-index:2147483001;padding:10px}#wsy-multi-aff-box{width:100%;max-height:calc(100dvh - 20px)}}',
       '#wsy-multi-aff-modal[hidden]{display:none}',
       '#wsy-multi-aff-box{width:min(720px,96vw);max-height:min(88vh,820px);overflow:auto;position:relative;padding:clamp(20px,4vw,32px);border:1px solid rgba(255,255,255,.25);border-radius:24px;background:#fff;color:#171717;box-shadow:0 30px 100px rgba(0,0,0,.3);animation:wsyAffiliateModalIn .24s cubic-bezier(.2,.8,.2,1) both}',
       '@keyframes wsyAffiliateModalIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}',
@@ -142,33 +144,94 @@
     }
 
     lastTrigger = trigger || document.activeElement;
+    if (window.matchMedia && window.matchMedia('(max-width:800px)').matches && document.body.classList.contains('wm-open')) {
+      var menuButton = document.getElementById('wm-menu');
+      if (menuButton) menuButton.click();
+      else document.body.classList.remove('wm-open');
+    }
     modal.hidden = false;
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     modal.querySelector('#wsy-multi-aff-close').focus();
   }
 
-  function findProduct(card) {
-    var nameNode = card.querySelector('.product-name');
+  function canonicalLink(value) {
+    try {
+      var url = new URL(String(value || ''), window.location.href);
+      var asin = url.pathname.match(/\/dp\/([A-Z0-9]{10})(?:\/|$)/i);
+      if (asin && /(^|\.)amazon\.in$/i.test(url.hostname)) return 'amazon:' + asin[1].toUpperCase();
+      return url.origin.toLowerCase() + url.pathname.replace(/\/+$/, '') + url.search;
+    } catch (_) { return ''; }
+  }
+
+  function findProduct(card, catalogue) {
+    var all = Array.isArray(catalogue) ? catalogue : (Array.isArray(window.WORTHSY_PRODUCTS) ? window.WORTHSY_PRODUCTS : []);
+    var href = card.getAttribute('href') || card.getAttribute('data-href') || '';
+    var wantedLink = canonicalLink(href);
+    if (wantedLink) {
+      var byLink = all.find(function (product) {
+        return product && product.link && canonicalLink(product.link) === wantedLink;
+      });
+      if (byLink) return byLink;
+    }
+    var nameNode = card.querySelector('.product-name,.wx-gta-product-name,.w-platform-pick-name');
+    if (!nameNode && card.matches('.w-platform-pick')) nameNode = card.querySelector('span');
     var name = nameNode && nameNode.textContent.trim();
     if (!name) return null;
-    var all = Array.isArray(window.WORTHSY_PRODUCTS) ? window.WORTHSY_PRODUCTS : [];
     return all.find(function (product) {
       return product && product.link && normalise(product.name) === normalise(name);
     }) || null;
   }
 
+  var cataloguePromise = null;
+  function loadCatalogue() {
+    if (Array.isArray(window.WORTHSY_PRODUCTS)) return Promise.resolve(window.WORTHSY_PRODUCTS);
+    if (!cataloguePromise) {
+      cataloguePromise = fetch('products.json', { cache: 'no-cache' }).then(function (response) {
+        if (!response.ok) throw new Error('Product catalogue unavailable');
+        return response.json();
+      }).then(function (items) {
+        if (!Array.isArray(items)) throw new Error('Invalid product catalogue');
+        window.WORTHSY_PRODUCTS = items;
+        return items;
+      });
+    }
+    return cataloguePromise;
+  }
+
+  function isAffiliateProductCard(card) {
+    return !!card && card.matches('.product-card,.wx-gta-product,#gta-ps5-campaign .wx-gta-cta,.w-platform-pick');
+  }
+
   document.addEventListener('click', function (event) {
-    var card = event.target.closest('.product-card');
+    var target = event.target && event.target.nodeType === 1 ? event.target : event.target && event.target.parentElement;
+    if (!target || !target.closest) return;
+    var card = target.closest('.product-card,.wx-gta-product,#gta-ps5-campaign .wx-gta-cta,.w-platform-pick');
     if (!card) return;
-    if (event.target.closest('[data-direct-buy],a.buy')) return;
-    if (event.target.closest('img.pc-thumb')) return;
-    if (event.target.closest('button') && !event.target.closest('[data-open-affiliate-compare]')) return;
+    if (target.closest('[data-direct-buy],a.buy')) return;
+    if (target.closest('img.pc-thumb')) return;
+    if (target.closest('button') && !target.closest('[data-open-affiliate-compare]')) return;
+    if (!isAffiliateProductCard(card)) return;
+
     var product = findProduct(card);
-    if (!product) return;
+    if (product) {
+      event.preventDefault();
+      event.stopPropagation();
+      open(product, card);
+      return;
+    }
+
+    // Wait for products.json if a visitor clicks before the feed finishes loading.
     event.preventDefault();
     event.stopPropagation();
-    open(product, card);
+    var fallbackUrl = card.getAttribute('href') || card.getAttribute('data-href') || '';
+    loadCatalogue().then(function (items) {
+      var loadedProduct = findProduct(card, items);
+      if (loadedProduct) open(loadedProduct, card);
+      else if (fallbackUrl) window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+    }).catch(function () {
+      if (fallbackUrl) window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+    });
   }, true);
 
   document.addEventListener('keydown', function (event) {
