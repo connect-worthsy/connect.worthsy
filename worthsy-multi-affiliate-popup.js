@@ -28,7 +28,7 @@
     var style = document.createElement('style');
     style.textContent = [
       '#wsy-multi-aff-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,8,10,.64);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}',
-      '@media(min-width:801px){#wsy-multi-aff-modal{inset:0 0 0 var(--wm-w,256px);z-index:2147482998;padding:clamp(12px,2vw,22px)}#wsy-multi-aff-box{width:min(760px,100%);max-height:calc(100dvh - 32px)}}',
+      '@media(min-width:801px){#wsy-multi-aff-modal{inset:0 0 0 var(--wm-w,256px);z-index:2147482998;padding:clamp(12px,2vw,22px);transition:inset-left .22s ease}html.wm-collapsed #wsy-multi-aff-modal{inset-left:64px}#wsy-multi-aff-box{width:min(760px,100%);max-height:calc(100dvh - 32px)}}',
       '@media(max-width:800px){#wsy-multi-aff-modal{inset:0;z-index:2147483001;padding:10px}#wsy-multi-aff-box{width:100%;max-height:calc(100dvh - 20px)}}',
       '#wsy-multi-aff-modal[hidden]{display:none}',
       '#wsy-multi-aff-box{width:min(720px,96vw);max-height:min(88vh,820px);overflow:auto;position:relative;padding:clamp(20px,4vw,32px);border:1px solid rgba(255,255,255,.25);border-radius:24px;background:#fff;color:#171717;box-shadow:0 30px 100px rgba(0,0,0,.3);animation:wsyAffiliateModalIn .24s cubic-bezier(.2,.8,.2,1) both}',
@@ -174,7 +174,7 @@
       });
       if (byLink) return byLink;
     }
-    var nameNode = card.querySelector('.product-name,.wx-gta-product-name,.w-platform-pick-name');
+    var nameNode = card.querySelector('.product-name,.wx-gta-product-name,.w-platform-pick-name,.pc-title,.product-title,h2,h3');
     if (!nameNode && card.matches('.w-platform-pick')) nameNode = card.querySelector('span');
     var name = nameNode && nameNode.textContent.trim();
     if (!name) return null;
