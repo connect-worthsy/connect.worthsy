@@ -217,14 +217,14 @@
     var product = findProduct(card);
     if (product) {
       event.preventDefault();
-      event.stopPropagation();
+      event.stopImmediatePropagation();
       open(product, card);
       return;
     }
 
     // Wait for products.json if a visitor clicks before the feed finishes loading.
     event.preventDefault();
-    event.stopPropagation();
+    event.stopImmediatePropagation();
     var fallbackUrl = card.getAttribute('href') || card.getAttribute('data-href') || '';
     loadCatalogue().then(function (items) {
       var loadedProduct = findProduct(card, items);
