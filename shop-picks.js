@@ -5,6 +5,7 @@
   var grid = document.getElementById('featuredGrid');
   var track = document.getElementById('roamTrack');
   var count = document.getElementById('productCount');
+  var featuredHeading = document.getElementById('featuredHeading');
   var search = document.getElementById('productSearch');
   var status = document.getElementById('searchStatus');
   var clear = document.getElementById('clearSearch');
@@ -242,6 +243,7 @@
 
     renderProducts();
     var active = !!(filters.query || filters.category || filters.brand || filters.partner);
+    if (featuredHeading) featuredHeading.textContent = filters.query ? 'Search results' : (active ? 'Filtered picks' : 'Popular picks.');
     status.textContent = active
       ? filtered.length.toLocaleString() + ' matching product' + (filtered.length === 1 ? '' : 's') + ' found.'
       : 'Search across ' + all.length.toLocaleString() + ' available picks from Amazon and Awin.';
