@@ -150,3 +150,41 @@ body main.wrap .note strong{color:#171717}
  .sneakerhead-ready .card.sh-reveal,.sneakerhead-ready .brand-btn.sh-reveal{opacity:1!important;transform:none!important;transition:none!important}
  body main.wrap .hero-art,body main.wrap .brand-btn,body main.wrap .card,#sneakerModal .product-modal{animation:none!important;transition:none!important}
 }
+
+
+/* Product comparison overlay follows the live sidebar rail on desktop.
+   The sidebar remains visible; the dialog is centered only in the page area. */
+@media(min-width:801px){
+  #sneakerModal{
+    position:fixed!important;
+    top:0!important;
+    right:0!important;
+    bottom:0!important;
+    left:var(--wm-w,256px)!important;
+    width:auto!important;
+    max-width:none!important;
+    margin:0!important;
+  }
+  #sneakerModal .product-modal{
+    width:min(960px,calc(100% - 28px))!important;
+    max-width:100%!important;
+    max-height:calc(100dvh - 28px)!important;
+    margin-inline:auto!important;
+  }
+}
+@media(max-width:800px){
+  #sneakerModal{
+    position:fixed!important;
+    inset:0!important;
+    width:100vw!important;
+    max-width:100vw!important;
+  }
+  #sneakerModal .product-modal{
+    width:calc(100% - 12px)!important;
+    max-width:100%!important;
+    max-height:calc(100dvh - 16px)!important;
+    margin:auto!important;
+  }
+}
+/* A visible modal must never leave the page scroll-locked after it closes. */
+#sneakerModal[hidden]{display:none!important}
