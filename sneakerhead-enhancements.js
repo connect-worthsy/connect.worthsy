@@ -60,6 +60,7 @@
     hero.addEventListener('focusout',resumeHero);
     document.addEventListener('visibilitychange',()=>document.hidden?pauseHero():resumeHero());
     if(reduceMotion)reduceMotion.addEventListener('change',()=>reduceMotion.matches?pauseHero():resumeHero());
+    if(reduceMotion&&reduceMotion.matches)pauseHero();
   }
 
   // Keep product imagery tidy as images arrive from different retailer CDNs.
