@@ -105,13 +105,13 @@
       : '<strong class="product-price is-unlisted">Price on retailer</strong>';
 
     return '<article class="product product-card" tabindex="0" role="group" aria-label="' +
-      esc(name) + '. Press Enter to compare retailer offers." data-product-index="' + index +
+      esc(name) + '. Press Enter or Space to compare retailer offers." data-product-index="' + index +
       '" data-product-name="' + esc(name) + '" data-category="' + esc(category) +
       '" data-platform="' + esc(platform) + '">' +
       '<div class="product-img">' +
       (image
         ? '<img loading="lazy" decoding="async" src="' + esc(image) + '" alt="' + esc(name) +
-          '" onerror="this.closest(\'.product-img\').classList.add(\'is-placeholder\');this.remove()">' +
+          '" onerror="var box=this.closest(\'.product-img\');box.classList.add(\'is-placeholder\');this.remove();var fallback=box.querySelector(\'.shop-image-fallback\');if(fallback)fallback.hidden=false">' +
           '<span class="shop-image-fallback" hidden><i class="fa-solid fa-cube" aria-hidden="true"></i></span>'
         : '<span class="shop-image-fallback"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>') +
       '</div>' +
@@ -227,12 +227,16 @@
     } else if (filters.sort === 'price-asc') {
       filtered.sort(function (a, b) {
         var pa = numericPrice(a), pb = numericPrice(b);
-        return (pa == null ? Infinity : pa) - (pb == null ? Infinity : pb);
+        if (pa == null) return pb == null ? 0 : 1;
+        if (pb == null) return -1;
+        return pa - pb;
       });
     } else if (filters.sort === 'price-desc') {
       filtered.sort(function (a, b) {
         var pa = numericPrice(a), pb = numericPrice(b);
-        return (pb == null ? -Infinity : pb) - (pa == null ? -Infinity : pa);
+        if (pa == null) return pb == null ? 0 : 1;
+        if (pb == null) return -1;
+        return pb - pa;
       });
     }
 
@@ -249,8 +253,7 @@
       ? shown.map(function (product) { return productCard(product, all.indexOf(product)); }).join('')
       : '<div class="empty">No picks match those filters. Try another search or clear a filter.</div>';
 
-    count.textContent = 'Showing ' + shown.length.toLocaleString() + ' of ' +
-      filtered.length.toLocaleString() + ' matching picks · ' + all.length.toLocaleString() + ' in the catalogue';
+    count.textContent = 'Showing ' + shown.length.toLocaleString() + ' of ' + filtered.length.toLocaleString() + ' results';
 
     if (more) more.hidden = filtered.length <= shown.length;
   }
