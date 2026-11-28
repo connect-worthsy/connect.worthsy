@@ -118,6 +118,19 @@
       }
     },0);
   }
+  // If a product is opened from a deep link while the mobile drawer is open,
+  // close that drawer through its own control before showing the comparison dialog.
+  if(modal&&'MutationObserver' in window){
+    const drawerObserver=new MutationObserver(()=>{
+      if(!modal.hidden&&window.matchMedia('(max-width:800px)').matches&&body.classList.contains('wm-open')){
+        const menuButton=$('wm-menu');
+        if(menuButton)menuButton.click();
+        else body.classList.remove('wm-open');
+      }
+    });
+    drawerObserver.observe(modal,{attributes:true,attributeFilter:['hidden']});
+  }
+
   if(modal){
     modal.addEventListener('click',event=>{
       if(event.target===modal||event.target.closest('#modalClose'))restoreProductFocus();
