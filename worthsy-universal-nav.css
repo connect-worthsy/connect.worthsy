@@ -231,3 +231,6 @@ html body #worthsy-modern-sidebar #wm-collapse{display:flex!important;align-item
  ::view-transition-new(root){animation:worthsyPageReveal .14s ease-out both!important;}
 }
 @keyframes worthsyPageReveal{from{opacity:0;}to{opacity:1;}}
+
+/* v33: raise sidebar open/close toggle slightly */
+html body #worthsy-modern-sidebar #wm-collapse{top:8px!important;}
