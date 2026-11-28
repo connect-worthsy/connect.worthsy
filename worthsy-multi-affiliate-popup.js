@@ -1,4 +1,4 @@
-/* WORTHSY cross-affiliate product comparison popup */
+/* WORTHSY product affiliate selection popup */
 (function () {
   'use strict';
   if (window.__wsyMultiAffiliatePopup) return;
@@ -59,8 +59,8 @@
     modal.hidden = true;
     modal.setAttribute('aria-hidden', 'true');
     modal.innerHTML = '<section id="wsy-multi-aff-box" role="dialog" aria-modal="true" aria-labelledby="wsy-ma-title">' +
-      '<button id="wsy-multi-aff-close" aria-label="Close retailer comparison" type="button">×</button>' +
-      '<p class="wsy-ma-eyebrow">WORTHSY · AVAILABLE PARTNER LINKS</p>' +
+      '<button id="wsy-multi-aff-close" aria-label="Close retailer selection" type="button">×</button>' +
+      '<p class="wsy-ma-eyebrow">WORTHSY · CHOOSE YOUR STORE</p>' +
       '<h2 id="wsy-ma-title"></h2><div id="wsy-ma-sub"></div>' +
       '<div id="wsy-multi-aff-rows"></div>' +
       '<p class="wsy-ma-disclose">Affiliate disclosure: WORTHSY may earn a commission from qualifying purchases made through these links, at no extra cost to you. Prices and availability are set by the retailer and may change.</p>' +
@@ -100,7 +100,7 @@
 
     document.getElementById('wsy-ma-title').textContent = product.name || 'Product';
     document.getElementById('wsy-ma-sub').textContent = hits.length
-      ? hits.length + ' matching affiliate link' + (hits.length === 1 ? '' : 's') + ' available'
+      ? hits.length + ' affiliate link' + (hits.length === 1 ? '' : 's') + ' available'
       : 'No matching retailer link is available yet.';
 
     var rows = document.getElementById('wsy-multi-aff-rows');
@@ -131,7 +131,7 @@
       link.href = item.link;
       link.target = '_blank';
       link.rel = 'sponsored noopener noreferrer';
-      link.textContent = 'VIEW OFFER ↗';
+      link.textContent = 'SHOP NOW ↗';
       row.append(info, link);
       rows.appendChild(row);
     });
