@@ -229,9 +229,9 @@
     loadCatalogue().then(function (items) {
       var loadedProduct = findProduct(card, items);
       if (loadedProduct) open(loadedProduct, card);
-      else if (fallbackUrl) window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      else { /* Never fall back to a non-verified direct/search link. */ }
     }).catch(function () {
-      if (fallbackUrl) window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      /* Never fall back to a non-verified direct/search link. */
     });
   }, true);
 
