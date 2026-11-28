@@ -188,3 +188,68 @@ body main.wrap .note strong{color:#171717}
 }
 /* A visible modal must never leave the page scroll-locked after it closes. */
 #sneakerModal[hidden]{display:none!important}
+
+
+/* Final product-dialog fit fix: calculate the available page column, not the full viewport.
+   Keep the sidebar above the dim layer, while ensuring the dialog itself is never clipped. */
+@media(min-width:801px){
+  #sneakerModal{
+    inset:0 0 0 var(--wm-w,256px)!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    width:auto!important;
+    height:100dvh!important;
+    padding:clamp(10px,1.6vw,22px)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  #sneakerModal .product-modal{
+    flex:0 1 960px!important;
+    width:min(960px,100%)!important;
+    min-width:0!important;
+    max-width:100%!important;
+    max-height:calc(100dvh - 32px)!important;
+    margin:auto!important;
+    box-sizing:border-box!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  #sneakerModal .modal-layout{
+    width:100%!important;
+    min-width:0!important;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  }
+  #sneakerModal .modal-layout>*,
+  #sneakerModal .modal-copy,
+  #sneakerModal .retailer-list,
+  #sneakerModal .retailer-row{min-width:0!important;max-width:100%!important}
+}
+@media(min-width:801px) and (max-width:1200px){
+  #sneakerModal .modal-layout{grid-template-columns:minmax(0,1fr)!important}
+  #sneakerModal .modal-visual{min-height:180px!important;max-height:230px!important}
+}
+@media(max-width:800px){
+  #sneakerModal{
+    inset:0!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    padding:8px!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  #sneakerModal .product-modal{
+    flex:0 1 720px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    max-height:calc(100dvh - 16px)!important;
+    margin:auto!important;
+    box-sizing:border-box!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+}
