@@ -4386,5 +4386,6 @@ body:has(#wsy-jarvis-panel.open) #wsy-amazon-reopen{display:none!important}
 <script id="wsy-home-products-removal">
 (function(){function removeHomeProducts(){var home=document.querySelector('body>main:not(.platform-page),body>main.worthsy-home,.worthsy-home');if(!home)return;home.querySelectorAll('.product-card,.wst-card,.w-platform-pick,.w-platform-track,.w-platform-picks,.product-grid,[id^="w-platform-picks-"]').forEach(function(n){n.remove();});home.querySelectorAll('[data-product],[data-product-id]').forEach(function(n){n.remove();});}removeHomeProducts();document.addEventListener('DOMContentLoaded',removeHomeProducts);var mo=new MutationObserver(removeHomeProducts);mo.observe(document.body,{childList:true,subtree:true});})();
 </script>
+<script src="worthsy-remove-tools.js?v=1"></script>
 </body>
 </html>
