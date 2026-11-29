@@ -97,7 +97,6 @@
     var name = String(product.name || 'Featured product');
     var brand = productBrand(product);
     var price = String(product.price || '').trim();
-    var link = String(product.link || '');
     var description = String(product.description || 'Check the retailer listing for full product details.');
     var category = String(product.category || 'Other');
     var platform = String(product.platform || '').toLowerCase();
@@ -105,10 +104,10 @@
       ? '<strong class="product-price">' + esc(price) + '</strong>'
       : '<strong class="product-price is-unlisted">Price on retailer</strong>';
 
-    return '<article class="product product-card" tabindex="0" role="group" aria-label="' +
-      esc(name) + '. Press Enter or Space to compare retailer offers." data-product-index="' + index +
-      '" data-product-name="' + esc(name) + '" data-category="' + esc(category) +
-      '" data-platform="' + esc(platform) + '">' +
+    return '<article class="product product-card" tabindex="0" role="button" aria-label="View available stores for ' +
+      esc(name) + '" data-product-index="' + index + '" data-href="' + esc(product.link || '') +
+      '" data-product-name="' + esc(name) + '" data-brand="' + esc(brand) +
+      '" data-category="' + esc(category) + '" data-platform="' + esc(platform) + '">' +
       '<div class="product-img">' +
       (image
         ? '<img loading="lazy" decoding="async" src="' + esc(image) + '" alt="' + esc(name) +
@@ -120,18 +119,10 @@
       '<span class="product-tag brand-product-tag">' + brandLogo(product) + '</span>' +
       '<h3 class="product-name">' + esc(name) + '</h3>' +
       '<p>' + esc(description) + '</p>' +
-      '<div class="product-bottom">' +
-      '<div class="product-meta">' + priceMarkup +
-      '<span class="merchant">' + esc(platformName(product)) + '</span>' +
-      '</div>' +
-      '<div class="product-actions">' +
-      '<button class="product-compare" type="button" data-open-affiliate-compare>COMPARE OFFERS</button>' +
-      '<a class="buy" data-direct-buy href="' + esc(link) +
-      '" target="_blank" rel="sponsored noopener noreferrer">VIEW PRODUCT ↗</a>' +
-      '</div>' +
-      '</div>' +
-      '</div>' +
-      '</article>';
+      '<div class="product-bottom"><div class="product-meta">' + priceMarkup +
+      '<span class="merchant">' + esc(platformName(product)) + '</span></div>' +
+      '<button class="shop-open-stores" type="button" data-shop-open-stores>SEE AVAILABLE STORES <span aria-hidden="true">↗</span></button>' +
+      '</div></div></article>';
   }
 
   function shuffle(source, limit) {
