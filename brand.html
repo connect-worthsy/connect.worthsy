@@ -141,6 +141,129 @@ body { margin-left: 0 !important; padding-top: 0 !important; }
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+<div id="wm-topbar"><button id="wm-menu" type="button" aria-label="Open menu" aria-controls="worthsy-modern-sidebar" aria-expanded="false"><svg class="wm-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button><a class="wm-topbrand" href="index.html" aria-label="WORTHSY home"><b aria-hidden="true">W</b><span>WORTHSY</span></a></div><div id="wm-overlay" aria-hidden="true"></div><aside id="worthsy-modern-sidebar" aria-label="Site navigation"><div class="wm-brand"><a class="wm-logo" href="index.html" aria-label="WORTHSY home" title="WORTHSY home"><b aria-hidden="true">W</b><span class="wm-word">WORTHSY</span></a><button type="button" id="wm-account-open" title="Account" aria-label="Open WORTHSY account" style="display:flex;clear:both;align-items:center;gap:12px;width:100%;padding:10px 8px;border:0;border-radius:10px;background:transparent;color:#f5f5f5;font:inherit;font-weight:600;text-align:left;cursor:pointer"><span class="wm-ic" aria-hidden="true">♙</span><span class="wm-tx">Account</span></button><button id="wm-collapse" type="button" aria-label="Close sidebar" aria-expanded="true" aria-controls="worthsy-modern-sidebar" title="Close sidebar"><svg class="wm-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div><a href="shop.html" title="Today's picks" class="wm-deal"><span class="wm-ic" aria-hidden="true">⚡</span><span class="wm-tx">Today's picks</span></a><nav aria-label="Main"><div class="wm-label"><span>BROWSE</span></div><a href="index.html" title="Home"><span class="wm-ic" aria-hidden="true">⌂</span><span class="wm-tx">Home</span></a><a href="shop.html" title="Shop picks"><span class="wm-ic" aria-hidden="true">▣</span><span class="wm-tx">Shop picks</span></a><a href="deals.html" title="Deals"><span class="wm-ic" aria-hidden="true">％</span><span class="wm-tx">Deals</span></a><a href="sneakerhead.html" title="Sneakerhead"><span class="wm-ic" aria-hidden="true">◈</span><span class="wm-tx">Sneakerhead</span></a><div class="wm-label"><span>DISCOVER</span></div><a href="brand.html" title="Brands"><span class="wm-ic" aria-hidden="true">◇</span><span class="wm-tx">Brands</span></a><a href="blog.html" title="Blog"><span class="wm-ic" aria-hidden="true">▤</span><span class="wm-tx">Blog</span></a><a href="career.html" title="Careers"><span class="wm-ic" aria-hidden="true">♧</span><span class="wm-tx">Careers</span></a><a href="about.html" title="About"><span class="wm-ic" aria-hidden="true">ⓘ</span><span class="wm-tx">About</span></a><a href="contact.html" title="Contact"><span class="wm-ic" aria-hidden="true">✉</span><span class="wm-tx">Contact</span></a></nav><div class="wm-bottom"><button id="wm-theme" type="button" title="Toggle theme"><span class="wm-ic" aria-hidden="true">◐</span><span class="wm-tx">Toggle theme</span></button><a href="privacy.html" title="Privacy &amp; disclosure"><span class="wm-ic" aria-hidden="true">§</span><span class="wm-tx">Privacy &amp; disclosure</span></a></div></aside>
+<style id="worthsy-shell">
+/* ===== WORTHSY shell: sidebar + page fitting (single source of truth) =====
+   Palette unchanged: white page, #111/#101010 ink, red #d71920 / #cc1010 accents. */
+:root{--wm-w:256px;--wm-top:0px;--wm-ease:.22s cubic-bezier(.4,0,.2,1)}
+html.wm-collapsed{--wm-w:64px}
+html{width:100%;overflow-x:hidden;scroll-padding-top:var(--wm-top)}
+body{margin:0 0 0 var(--wm-w)!important;padding:var(--wm-top) 0 0!important;width:auto!important;min-width:0!important;max-width:100%;min-height:100vh;min-height:100dvh;overflow-x:hidden!important;box-sizing:border-box;background:#fff!important;color:#171717!important;transition:margin-left var(--wm-ease)}
+body.wm-dark{background:#111!important;color:#eee!important}
+
+/* ---- Sidebar ---- */
+#worthsy-modern-sidebar{position:fixed;inset:0 auto 0 0;width:var(--wm-w);height:100vh;height:100dvh;z-index:70;display:flex;flex-direction:column;box-sizing:border-box;padding:12px;background:#101010;color:#f5f5f5;border-right:1px solid #252525;font:14px/1.3 Inter,Arial,sans-serif;overflow:hidden;transition:width var(--wm-ease),transform var(--wm-ease),visibility 0s}
+#worthsy-modern-sidebar a,#worthsy-modern-sidebar button{font:inherit;-webkit-tap-highlight-color:transparent}
+#worthsy-modern-sidebar nav a,#worthsy-modern-sidebar .wm-bottom a,#worthsy-modern-sidebar .wm-deal,#wm-theme{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;padding:10px 8px;border:0;border-radius:10px;background:transparent;color:#f5f5f5;font-weight:600;text-align:left;text-decoration:none;white-space:nowrap;overflow:hidden;cursor:pointer;transition:background .15s}
+#worthsy-modern-sidebar nav a:hover,#worthsy-modern-sidebar .wm-bottom a:hover,#wm-theme:hover,#worthsy-modern-sidebar nav a:focus-visible{background:#252525}
+#worthsy-modern-sidebar nav a[aria-current="page"]{background:#252525}
+#worthsy-modern-sidebar a:focus-visible,#worthsy-modern-sidebar button:focus-visible,#wm-menu:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* beat the site-wide `nav a{color:#111!important}` / red hover underline rules, which assume a light bar */
+html body #worthsy-modern-sidebar nav a,html body #worthsy-modern-sidebar .wm-bottom a,html body #worthsy-modern-sidebar #wm-theme{color:#f5f5f5!important;font-family:Inter,Arial,sans-serif!important;letter-spacing:0!important;text-decoration:none!important;box-shadow:none!important}
+html body #worthsy-modern-sidebar nav a:hover,html body #worthsy-modern-sidebar nav a[aria-current="page"]{color:#fff!important;box-shadow:none!important;text-decoration:none!important}
+html body #worthsy-modern-sidebar .wm-bottom a{color:#aaa!important}
+html body #worthsy-modern-sidebar .wm-bottom a:hover{color:#fff!important}
+html body #worthsy-modern-sidebar .wm-deal,html body #worthsy-modern-sidebar .wm-deal:hover{color:#fff!important;text-decoration:none!important;box-shadow:none!important}
+html body #worthsy-modern-sidebar .wm-logo,html body #worthsy-modern-sidebar .wm-logo:hover{color:#fff!important;box-shadow:none!important}
+html body #wm-topbar .wm-topbrand{color:#111!important}
+#worthsy-modern-sidebar .wm-deal{margin:4px 0 12px;padding:11px 8px;border-radius:14px;background:#d71920;color:#fff;font-weight:700}
+#worthsy-modern-sidebar .wm-deal:hover{background:#e0232a}
+#worthsy-modern-sidebar .wm-bottom a{font-weight:500}
+.wm-ic{flex:0 0 24px;width:24px;text-align:center;font-size:16px;line-height:1}
+.wm-tx{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#worthsy-modern-sidebar nav{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#333 transparent}
+#worthsy-modern-sidebar .wm-label{padding:16px 10px 6px;font-size:10px;letter-spacing:1.5px;color:#888;white-space:nowrap}
+#worthsy-modern-sidebar .wm-bottom{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding-top:10px;border-top:1px solid #282828}
+.wm-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding-bottom:10px}
+#worthsy-modern-sidebar .wm-logo{display:flex;align-items:center;gap:10px;min-width:0;padding:2px;border-radius:10px;color:#fff;text-decoration:none}
+.wm-logo b,.wm-topbrand b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;box-sizing:border-box;border-radius:8px;border:1px solid #d71920;background:#fff;color:#111;font-weight:900;font-size:20px;letter-spacing:-2px}
+.wm-word{font-weight:800;font-size:15px;letter-spacing:1px;white-space:nowrap}
+#wm-collapse,#wm-menu{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;border-radius:9px;cursor:pointer;transition:background .15s,color .15s}
+#wm-collapse{border:1px solid #2e2e2e;background:#1b1b1b;color:#d8d8d8}
+#wm-collapse:hover{background:#2a2a2a;color:#fff}
+.wm-svg{display:block}
+
+/* mobile top bar + overlay (hidden on desktop) */
+#wm-topbar,#wm-overlay{display:none}
+
+/* ---- Desktop: collapsed icon rail ---- */
+@media(min-width:801px){
+  html.wm-collapsed #worthsy-modern-sidebar .wm-word,
+  html.wm-collapsed #worthsy-modern-sidebar .wm-tx{display:none}
+  html.wm-collapsed .wm-brand{flex-direction:column;justify-content:flex-start;gap:10px;padding-bottom:12px}
+  html.wm-collapsed #worthsy-modern-sidebar .wm-label{height:1px;margin:10px 8px;padding:0;font-size:0;background:#2a2a2a}
+  html.wm-collapsed #worthsy-modern-sidebar .wm-label span{display:none}
+}
+
+/* ---- Pages that open as full-screen overlays now respect the sidebar ---- */
+.site-page,.platform-page{left:var(--wm-w)!important;top:var(--wm-top)!important;transition:left var(--wm-ease)}
+
+/* ---- Existing behaviour kept: old header/footer stay hidden ---- */
+body>header,body footer,.worthsy-header,.wx-header,.worthsy-footer,.wx-foot{display:none!important}
+body>main,body>main.worthsy-home{margin-top:0!important;padding-top:0!important}
+
+/* ---- Fit everything to the page ---- */
+img,svg,video,canvas,iframe,embed,object{max-width:100%}
+:where(main,section,article,aside,form){min-width:0}
+:where(.grid,.product-grid,[class*="-grid"],[class*="grid-"]) > *{min-width:0}
+main :where(h1,h2,h3,h4,p,li,a,span,label){overflow-wrap:break-word}
+input,select,textarea,button{max-width:100%}
+pre,code{max-width:100%;overflow-x:auto}
+.worthsy-home{overflow-x:clip}
+.ws-hero{padding-top:clamp(32px,5vw,64px)!important}
+/* full-bleed sections used 100vw, which pushed them under the sidebar and off-screen */
+#gta-ps5-campaign.wx-gta-campaign{width:auto!important;max-width:1160px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+#sneakerhead-spotlight.wx-sneaker-spotlight{width:calc(100% - 48px)!important;max-width:1240px!important;margin:30px auto 0!important;box-sizing:border-box}
+.wx-instagram-feature,.worthsy-socials,.wx-marquee-sec,.ws-valuebar{max-width:100%;box-sizing:border-box}
+
+/* ---- Tablet / mobile ---- */
+@media(max-width:1100px){#sneakerhead-spotlight.wx-sneaker-spotlight{width:calc(100% - 32px)!important}}
+@media(max-width:800px){
+  :root,html.wm-collapsed{--wm-w:0px;--wm-top:calc(52px + env(safe-area-inset-top,0px))}
+  #wm-topbar{display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;z-index:68;height:var(--wm-top);box-sizing:border-box;padding:env(safe-area-inset-top,0px) 10px 0;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #e5e5e5}
+  #wm-menu{border:1px solid #ddd;background:#fff;color:#111}
+  #wm-menu:hover{background:#f2f2f2}
+  .wm-topbrand{display:flex;align-items:center;gap:9px;color:#111;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:1px}
+  .wm-topbrand b{background:#111;color:#fff}
+  #wm-overlay{display:block;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity var(--wm-ease)}
+  body.wm-open #wm-overlay{opacity:1;pointer-events:auto}
+  #worthsy-modern-sidebar{z-index:100001}
+  #worthsy-modern-sidebar{width:min(300px,86vw);transform:translateX(-100%);visibility:hidden;padding-top:calc(12px + env(safe-area-inset-top,0px));transition:transform var(--wm-ease),visibility 0s .22s}
+  body.wm-open #worthsy-modern-sidebar{transform:none;visibility:visible;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:transform var(--wm-ease),visibility 0s}
+  body{margin-left:0!important}
+  body.wm-open #wsy-amazon-welcome-overlay,body.wm-open #wsy-amazon-reopen{visibility:hidden!important}
+  #sneakerhead-spotlight.wx-sneaker-spotlight{width:calc(100% - 28px)!important;margin-top:24px!important}
+  .ws-hero{padding-top:28px!important}
+  #wsy-amazon-welcome-popup{max-height:min(320px,46dvh)!important}
+}
+@media(prefers-reduced-motion:reduce){body,.site-page,.platform-page,#worthsy-modern-sidebar,#wm-overlay{transition:none!important}}
+
+/* ---- Christmas theme removed: safety net in case any external script re-adds it ---- */
+.wxmas-banner,.wxmas-lights,.wxmas-ticker,.wxmas-tree,#wxmas-scene,#wxmas-controls,#worthsy-snow-canvas{display:none!important}
+
+
+/* WORTHSY layout stabilisation: one sidebar geometry source, no legacy overrides */
+html,body{box-sizing:border-box!important;width:100%;max-width:100%;overflow-x:clip!important}
+body{margin-left:var(--wm-w)!important;width:auto!important;max-width:100%!important;min-width:0!important;transition:margin-left var(--wm-ease)!important}
+html.wm-collapsed body,body.wm-collapsed{margin-left:64px!important}
+#worthsy-modern-sidebar{width:var(--wm-w)!important;transition:width var(--wm-ease),transform var(--wm-ease)!important;will-change:width,transform}
+@media(min-width:801px){html.wm-collapsed #worthsy-modern-sidebar{width:64px!important}}
+main,#main,.main-content,body>main{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+main>* ,section>*{max-width:100%;box-sizing:border-box}
+@media(max-width:800px){body,html{margin:0!important;width:100%!important;max-width:100%!important}#worthsy-modern-sidebar{width:min(300px,86vw)!important;transform:translateX(-100%);visibility:hidden}body.wm-open #worthsy-modern-sidebar{transform:translateX(0);visibility:visible}#wm-overlay{z-index:100000!important}#worthsy-modern-sidebar{z-index:100001!important}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:worthsy-page-out .14s ease both}
+::view-transition-new(root){animation:worthsy-page-in .22s ease both}
+@keyframes worthsy-page-in{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes worthsy-page-out{to{opacity:.88}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+</style>
+<style id="worthsy-sidebar-final-override">
+/* Sidebar interaction/layout final override: isolate from page-specific legacy CSS */
+@media (min-width:801px){html{--wm-w:256px!important;--wm-top:0px!important}html.wm-collapsed{--wm-w:64px!important}body{margin-left:var(--wm-w)!important;padding-top:0!important}#worthsy-modern-sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;height:100vh!important;height:100dvh!important;width:var(--wm-w)!important;transform:none!important;visibility:visible!important;display:flex!important;z-index:2147483000!important;pointer-events:auto!important;transition:width .22s ease!important}body.wm-open #worthsy-modern-sidebar{transform:none!important}#wm-overlay{display:none!important}html.wm-collapsed #worthsy-modern-sidebar .wm-tx,html.wm-collapsed #worthsy-modern-sidebar .wm-word,html.wm-collapsed #worthsy-modern-sidebar .wm-label span{display:none!important}html.wm-collapsed #worthsy-modern-sidebar .wm-label{font-size:0!important;padding:8px 0!important}html.wm-collapsed #worthsy-modern-sidebar nav a,html.wm-collapsed #worthsy-modern-sidebar .wm-bottom a,html.wm-collapsed #worthsy-modern-sidebar .wm-deal,html.wm-collapsed #worthsy-modern-sidebar #wm-theme{justify-content:center!important;padding:10px 4px!important}html.wm-collapsed #worthsy-modern-sidebar .wm-ic{margin:0!important}html.wm-collapsed #worthsy-modern-sidebar .wm-brand .wm-logo span{display:none!important}}
+@media (max-width:800px){html,html.wm-collapsed{--wm-w:0px!important;--wm-top:0px!important}body{margin-left:0!important;padding-top:0!important}#worthsy-modern-sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:min(300px,86vw)!important;height:100vh!important;height:100dvh!important;transform:translateX(-110%)!important;visibility:hidden!important;display:flex!important;z-index:2147483000!important;transition:transform .22s ease,visibility 0s .22s!important}body.wm-open #worthsy-modern-sidebar{transform:translateX(0)!important;visibility:visible!important;transition:transform .22s ease,visibility 0s!important}#wm-overlay{position:fixed!important;inset:0!important;z-index:2147482999!important;display:block!important;opacity:0!important;pointer-events:none!important}body.wm-open #wm-overlay{opacity:1!important;pointer-events:auto!important}html.wm-collapsed #worthsy-modern-sidebar .wm-tx{display:initial!important}}
+</style>
+
 
 <div class="brand-shell">
 
@@ -705,5 +828,6 @@ body { margin-left: 0 !important; padding-top: 0 !important; }
 })();
 </script>
 
+<script src="worthsy-sidebar.js?v=1"></script>
 </body>
 </html>
