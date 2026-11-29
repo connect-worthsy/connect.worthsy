@@ -104,7 +104,7 @@
       ? '<strong class="product-price">' + esc(price) + '</strong>'
       : '<strong class="product-price is-unlisted">Price on retailer</strong>';
 
-    return '<article class="product product-card" tabindex="0" role="button" aria-label="View available stores for ' +
+    return '<article class="product product-card" tabindex="0" role="group" aria-label="View available stores for ' +
       esc(name) + '" data-product-index="' + index + '" data-href="' + esc(product.link || '') +
       '" data-product-name="' + esc(name) + '" data-brand="' + esc(brand) +
       '" data-category="' + esc(category) + '" data-platform="' + esc(platform) + '">' +
@@ -121,7 +121,7 @@
       '<p>' + esc(description) + '</p>' +
       '<div class="product-bottom"><div class="product-meta">' + priceMarkup +
       '<span class="merchant">' + esc(platformName(product)) + '</span></div>' +
-      '<button class="shop-open-stores" type="button" data-shop-open-stores>SEE AVAILABLE STORES <span aria-hidden="true">↗</span></button>' +
+      '<span class="shop-open-stores" data-shop-open-stores>SEE AVAILABLE STORES <span aria-hidden="true">↗</span></span>' +
       '</div></div></article>';
   }
 
