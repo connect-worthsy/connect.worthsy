@@ -160,7 +160,7 @@
         '<div class="roam-img">' +
         (image
           ? '<img loading="lazy" decoding="async" src="' + esc(image) + '" alt="' + esc(product.name) +
-            '" onerror="this.style.display=\\'none\\'">'
+            '" onerror="this.style.display=\'none\'">'
           : '<i class="fa-solid fa-cube" aria-hidden="true"></i>') +
         '</div><div class="roam-info"><strong class="product-name">' + esc(product.name) +
         '</strong><small>' + esc(productBrand(product)) + '</small></div></a>';
