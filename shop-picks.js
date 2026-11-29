@@ -154,14 +154,15 @@
     }
     var tile = function (product) {
       var image = imageOf(product);
-      return '<a class="roam-card" href="' + esc(product.link) +
-        '" target="_blank" rel="sponsored noopener noreferrer">' +
+      return '<a class="roam-card product-card" href="' + esc(product.link) +
+        '" data-href="' + esc(product.link) + '" data-brand="' + esc(productBrand(product)) +
+        '" data-product-name="' + esc(product.name) + '">' +
         '<div class="roam-img">' +
         (image
           ? '<img loading="lazy" decoding="async" src="' + esc(image) + '" alt="' + esc(product.name) +
-            '" onerror="this.style.display=\'none\'">'
+            '" onerror="this.style.display=\\'none\\'">'
           : '<i class="fa-solid fa-cube" aria-hidden="true"></i>') +
-        '</div><div class="roam-info"><strong>' + esc(product.name) +
+        '</div><div class="roam-info"><strong class="product-name">' + esc(product.name) +
         '</strong><small>' + esc(productBrand(product)) + '</small></div></a>';
     };
     var half = picks.map(tile).join('');
