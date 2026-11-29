@@ -135,7 +135,6 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}
 
 /* ---------- FIXES FOR LOCAL FILE VIEW ---------- */
 #wst-account-layer { display: none !important; }
-body { margin-left: 0 !important; padding-top: 0 !important; }
 </style>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -268,6 +267,32 @@ main>* ,section>*{max-width:100%;box-sizing:border-box}
 @media (max-width:800px){html,html.wm-collapsed{--wm-w:0px!important;--wm-top:0px!important}body{margin-left:0!important;padding-top:0!important}#worthsy-modern-sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:min(300px,86vw)!important;height:100vh!important;height:100dvh!important;transform:translateX(-110%)!important;visibility:hidden!important;display:flex!important;z-index:2147483000!important;transition:transform .22s ease,visibility 0s .22s!important}body.wm-open #worthsy-modern-sidebar{transform:translateX(0)!important;visibility:visible!important;transition:transform .22s ease,visibility 0s!important}#wm-overlay{position:fixed!important;inset:0!important;z-index:2147482999!important;display:block!important;opacity:0!important;pointer-events:none!important}body.wm-open #wm-overlay{opacity:1!important;pointer-events:auto!important}html.wm-collapsed #worthsy-modern-sidebar .wm-tx{display:initial!important}}
 </style>
 <link rel="stylesheet" href="worthsy-sidebar-shell.css?v=1">
+
+<style id="worthsy-brand-sidebar-layout-fix">
+/* Brand-page sidebar state + content fit fixes */
+html,body{width:100%;max-width:100%;overflow-x:clip!important}
+body{margin-left:var(--wm-w,256px)!important;padding-top:0!important;transition:margin-left .22s cubic-bezier(.4,0,.2,1)!important}
+html.wm-collapsed{--wm-w:64px}
+html.wm-collapsed body{margin-left:64px!important}
+#worthsy-modern-sidebar{box-sizing:border-box!important;left:0!important;right:auto!important;pointer-events:auto!important;transition:width .22s cubic-bezier(.4,0,.2,1),transform .22s cubic-bezier(.4,0,.2,1)!important}
+#wm-collapse{display:grid!important;place-items:center!important;flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;margin:0!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;position:relative!important;z-index:10002!important}
+#wm-collapse svg{width:20px!important;height:20px!important;display:block!important;pointer-events:none!important}
+.brand-shell,.brand-directory,.brand-store,.brand-hero,.brand-section{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+@media(min-width:801px){
+ html.wm-collapsed #worthsy-modern-sidebar{width:64px!important}
+ body:not(.wm-collapsed){margin-left:256px!important}
+ body.wm-collapsed{margin-left:64px!important}
+ .brand-shell{width:100%!important}
+}
+@media(max-width:800px){
+ html,html.wm-collapsed{--wm-w:0px!important}
+ body,html{width:100%!important;margin:0!important;max-width:100%!important}
+ #worthsy-modern-sidebar{width:min(300px,86vw)!important;transform:translateX(-110%)!important;visibility:hidden!important}
+ body.wm-open #worthsy-modern-sidebar{transform:translateX(0)!important;visibility:visible!important}
+ #wm-collapse{margin-left:auto!important}
+ .brand-shell{width:100%!important;margin:0!important}
+}
+</style>
 </head>
 <body>
 <div id="wm-topbar"><button id="wm-menu" type="button" aria-label="Open menu" aria-controls="worthsy-modern-sidebar" aria-expanded="false"><svg class="wm-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button><a class="wm-topbrand" href="index.html" aria-label="WORTHSY home"><b aria-hidden="true">W</b><span>WORTHSY</span></a></div><div id="wm-overlay" aria-hidden="true"></div><aside id="worthsy-modern-sidebar" aria-label="Site navigation"><div class="wm-brand"><a class="wm-logo" href="index.html" aria-label="WORTHSY home" title="WORTHSY home"><b aria-hidden="true">W</b><span class="wm-word">WORTHSY</span></a><button type="button" id="wm-account-open" title="Account" aria-label="Open WORTHSY account" style="display:flex;clear:both;align-items:center;gap:12px;width:100%;padding:10px 8px;border:0;border-radius:10px;background:transparent;color:#f5f5f5;font:inherit;font-weight:600;text-align:left;cursor:pointer"><span class="wm-ic" aria-hidden="true">♙</span><span class="wm-tx">Account</span></button><button id="wm-collapse" type="button" aria-label="Close sidebar" aria-expanded="true" aria-controls="worthsy-modern-sidebar" title="Close sidebar"><svg class="wm-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div><a href="shop.html" title="Today's picks" class="wm-deal"><span class="wm-ic" aria-hidden="true">⚡</span><span class="wm-tx">Today's picks</span></a><nav aria-label="Main"><div class="wm-label"><span>BROWSE</span></div><a href="index.html" title="Home"><span class="wm-ic" aria-hidden="true">⌂</span><span class="wm-tx">Home</span></a><a href="shop.html" title="Shop picks"><span class="wm-ic" aria-hidden="true">▣</span><span class="wm-tx">Shop picks</span></a><a href="deals.html" title="Deals"><span class="wm-ic" aria-hidden="true">％</span><span class="wm-tx">Deals</span></a><a href="sneakerhead.html" title="Sneakerhead"><span class="wm-ic" aria-hidden="true">◈</span><span class="wm-tx">Sneakerhead</span></a><div class="wm-label"><span>DISCOVER</span></div><a href="brand.html" title="Brands"><span class="wm-ic" aria-hidden="true">◇</span><span class="wm-tx">Brands</span></a><a href="blog.html" title="Blog"><span class="wm-ic" aria-hidden="true">▤</span><span class="wm-tx">Blog</span></a><a href="career.html" title="Careers"><span class="wm-ic" aria-hidden="true">♧</span><span class="wm-tx">Careers</span></a><a href="about.html" title="About"><span class="wm-ic" aria-hidden="true">ⓘ</span><span class="wm-tx">About</span></a><a href="contact.html" title="Contact"><span class="wm-ic" aria-hidden="true">✉</span><span class="wm-tx">Contact</span></a></nav><div class="wm-bottom"><button id="wm-theme" type="button" title="Toggle theme"><span class="wm-ic" aria-hidden="true">◐</span><span class="wm-tx">Toggle theme</span></button><a href="privacy.html" title="Privacy &amp; disclosure"><span class="wm-ic" aria-hidden="true">§</span><span class="wm-tx">Privacy &amp; disclosure</span></a></div></aside>
