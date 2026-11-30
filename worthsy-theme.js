@@ -353,9 +353,8 @@
           <form id="worthsyEmailAuthForm" style="display:flex; flex-direction:column; gap:0.75rem;">
             <input type="email" id="authEmail" required placeholder="Enter your email" style="border:1px solid var(--line-strong); background:var(--bg); color:var(--ink-strong); padding:10px 14px; font-size:13px; outline:none;">
             <input type="password" id="authPassword" required placeholder="Password" style="border:1px solid var(--line-strong); background:var(--bg); color:var(--ink-strong); padding:10px 14px; font-size:13px; outline:none;">
-            <button type="submit" class="btn-primary" style="margin-top:0.5rem; width:100%; text-align:center;">
-              Sign In with Email
-            </button>
+            <button type="submit" class="btn-primary" style="margin-top:0.5rem; width:100%; text-align:center;">Sign In with Email</button>
+            <button type="button" id="btnCreateAccount" class="btn-secondary" style="width:100%;">Create Account</button>
           </form>
           <p id="accountStatusMsg" style="font-family:var(--font-mono); font-size:11px; color:var(--muted); margin-top:0.75rem; text-align:center;"></p>
         </div>
