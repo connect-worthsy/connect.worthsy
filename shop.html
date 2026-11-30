@@ -248,7 +248,10 @@
 
     <!-- FILTER BAR -->
     <div class="shop-filter-bar" id="shopFilterBar">
-      <input type="search" id="productSearch" class="shop-search-input" placeholder="Search products, brands, or models...">
+      <div style="position:relative; flex:1; min-width:240px; display:flex; align-items:center;">
+        <input type="search" id="productSearch" class="shop-search-input" placeholder="Search products, brands, or models..." style="width:100%;">
+        <button id="clearSearch" type="button" style="position:absolute; right:8px; background:none; border:none; cursor:pointer; color:var(--muted); font-size:12px; font-family:var(--font-mono);" aria-label="Clear search">✕</button>
+      </div>
       
       <label class="shop-filter-field">
         <span>Category:</span>
@@ -265,6 +268,15 @@
       </label>
 
       <label class="shop-filter-field">
+        <span>Partner:</span>
+        <select id="shopPartner">
+          <option value="">All Partners</option>
+          <option value="amazon">Amazon India</option>
+          <option value="awin">Awin Partners</option>
+        </select>
+      </label>
+
+      <label class="shop-filter-field">
         <span>Sort:</span>
         <select id="shopSort">
           <option value="recommended">Recommended</option>
@@ -274,6 +286,13 @@
         </select>
       </label>
     </div>
+
+    <!-- SUB-BAR WITH STATUS -->
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 1.5rem; background:var(--bg); border-bottom:1px solid var(--line); font-family:var(--font-mono); font-size:11px; color:var(--muted);">
+      <span id="searchStatus">Searching live catalogue...</span>
+      <span id="featuredHeading" style="font-weight:700; color:var(--ink);">All Curated Picks</span>
+    </div>
+    <div id="roamTrack" style="display:none;" aria-hidden="true"></div>
 
     <!-- EYEBROW 02: PRODUCTS -->
     <div class="section-eyebrow">
