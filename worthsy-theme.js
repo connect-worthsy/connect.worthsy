@@ -266,22 +266,61 @@
   const USER_KEY = 'worthsy-user-v2';
 
   function getUser() {
-    try {
-      const data = localStorage.getItem(USER_KEY);
-      return data ? JSON.parse(data) : null;
-    } catch (e) {
-      return null;
-    }
+    try { const data = localStorage.getItem(USER_KEY); return data ? JSON.parse(data) : null; }
+    catch (e) { return null; }
   }
 
   function setUser(user) {
-    if (user) {
-      localStorage.setItem(USER_KEY, JSON.stringify(user));
-    } else {
-      localStorage.removeItem(USER_KEY);
-    }
+    if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+    else localStorage.removeItem(USER_KEY);
     updateAccountUI();
   }
+
+  function authErrorMessage(err) {
+    const code = (err && err.code) || '';
+    const messages = {
+      'auth/popup-closed-by-user': 'Google sign-in was cancelled.',
+      'auth/popup-blocked': 'Popup blocked. Allow popups and try again.',
+      'auth/unauthorized-domain': 'This website domain is not authorized in Firebase.',
+      'auth/operation-not-allowed': 'Enable this sign-in method in Firebase Console.',
+      'auth/invalid-credential': 'Invalid email or password.',
+      'auth/invalid-email': 'Please enter a valid email address.',
+      'auth/user-not-found': 'No account found for this email.',
+      'auth/wrong-password': 'Incorrect password.',
+      'auth/email-already-in-use': 'This email already has an account. Please sign in.',
+      'auth/weak-password': 'Password must be at least 6 characters.',
+      'auth/network-request-failed': 'Network error. Please check your connection.'
+    };
+    return messages[code] || (err && err.message ? err.message : 'Authentication failed. Please try again.');
+  }
+
+  // Firebase Authentication (modular SDK) shared by all pages using this engine.
+  window.worthsyFirebaseReady = (async () => {
+    try {
+      const appMod = await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js');
+      const authMod = await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js');
+      const config = {
+        apiKey: 'AIzaSyDxBGEZnGnCdUQftwS-QgOVMH5h9WNzecE',
+        authDomain: 'connect1worthsy.firebaseapp.com',
+        projectId: 'connect1worthsy',
+        storageBucket: 'connect1worthsy.firebasestorage.app',
+        messagingSenderId: '655885819600',
+        appId: '1:655885819600:web:333ab84dac36a82f7408d5',
+        measurementId: 'G-9Z80CL354X'
+      };
+      const app = appMod.initializeApp(config, 'worthsy-auth');
+      window.worthsyFirebaseModules = authMod;
+      window.worthsyFirebaseAuth = authMod.getAuth(app);
+      authMod.onAuthStateChanged(window.worthsyFirebaseAuth, user => {
+        if (user) setUser({ name: user.displayName || user.email.split('@')[0], email: user.email, photo: user.photoURL || null });
+        else setUser(null);
+      });
+      return true;
+    } catch (e) {
+      console.error('Firebase initialization error:', e);
+      return false;
+    }
+  })();
 
   function injectAccountModal() {
     if (document.getElementById('worthsyAccountModal')) return;
@@ -342,49 +381,63 @@
     if (closeBtn) closeBtn.addEventListener('click', closeAccountModal);
     modal.addEventListener('click', e => { if (e.target === modal) closeAccountModal(); });
 
-    // Google Sign-In Click
-    const btnGoogle = document.getElementById('btnGoogleSignIn');
-    if (btnGoogle) {
-      btnGoogle.addEventListener('click', () => {
-        // If Firebase Auth is loaded on the page
-        if (window.firebase && window.firebase.auth) {
-          const provider = new firebase.auth.GoogleAuthProvider();
-          firebase.auth().signInWithPopup(provider)
-            .then(res => {
-              setUser({ name: res.user.displayName, email: res.user.email, photo: res.user.photoURL });
-            })
-            .catch(err => {
-              // Fallback simulated session
-              setUser({ name: 'Google User', email: 'verified.google@worthsy.in' });
-            });
-        } else {
-          // Instant one-click Google demo auth
-          const name = prompt('Enter your name or email for Google Account:', 'Atishay Jain') || 'Worthsy Member';
-          setUser({ name: name, email: name.toLowerCase().replace(/[^a-z0-9]/g, '') + '@gmail.com' });
-        }
-      });
-    }
+    // Firebase Auth handlers are attached once the Firebase module is ready.
+    const googleBtn = document.getElementById('btnGoogleSignIn');
+    if (googleBtn) googleBtn.addEventListener('click', async () => {
+      const status = document.getElementById('accountStatusMsg');
+      if (status) status.textContent = 'Connecting to Google…';
+      try {
+        await window.worthsyFirebaseReady;
+        if (!window.worthsyFirebaseAuth) throw new Error('Firebase could not initialize. Please refresh.');
+        const { GoogleAuthProvider, signInWithPopup } = window.worthsyFirebaseModules;
+        await signInWithPopup(window.worthsyFirebaseAuth, new GoogleAuthProvider());
+      } catch (err) {
+        if (status) status.textContent = authErrorMessage(err);
+      }
+    });
 
-    // Email Form Submit
     const emailForm = document.getElementById('worthsyEmailAuthForm');
-    if (emailForm) {
-      emailForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const email = document.getElementById('authEmail').value.trim();
-        setUser({ name: email.split('@')[0], email: email });
-      });
-    }
+    if (emailForm) emailForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const status = document.getElementById('accountStatusMsg');
+      if (status) status.textContent = 'Signing in…';
+      try {
+        await window.worthsyFirebaseReady;
+        const { signInWithEmailAndPassword } = window.worthsyFirebaseModules;
+        await signInWithEmailAndPassword(window.worthsyFirebaseAuth, email, password);
+      } catch (err) {
+        if (status) status.textContent = authErrorMessage(err);
+      }
+    });
 
-    // Sign Out
+    const createBtn = document.getElementById('btnCreateAccount');
+    if (createBtn) createBtn.addEventListener('click', async () => {
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const status = document.getElementById('accountStatusMsg');
+      if (!email || !password) { if (status) status.textContent = 'Enter your email and password first.'; return; }
+      if (password.length < 6) { if (status) status.textContent = 'Password must be at least 6 characters.'; return; }
+      if (status) status.textContent = 'Creating account…';
+      try {
+        await window.worthsyFirebaseReady;
+        const { createUserWithEmailAndPassword } = window.worthsyFirebaseModules;
+        await createUserWithEmailAndPassword(window.worthsyFirebaseAuth, email, password);
+      } catch (err) {
+        if (status) status.textContent = authErrorMessage(err);
+      }
+    });
+
     const btnSignOut = document.getElementById('btnSignOut');
-    if (btnSignOut) {
-      btnSignOut.addEventListener('click', () => {
-        if (window.firebase && window.firebase.auth) {
-          try { firebase.auth().signOut(); } catch (e) {}
-        }
-        setUser(null);
-      });
-    }
+    if (btnSignOut) btnSignOut.addEventListener('click', async () => {
+      try {
+        await window.worthsyFirebaseReady;
+        const { signOut } = window.worthsyFirebaseModules;
+        await signOut(window.worthsyFirebaseAuth);
+      } catch (err) { console.error('Firebase sign-out failed', err); }
+    });
+
   }
 
   function updateAccountUI() {
