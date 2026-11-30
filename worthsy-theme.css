@@ -854,3 +854,6 @@ img, svg {
 .btn-google:hover {
   background: var(--bg-sunken);
 }
+
+/* Wordmark-only branding */
+.site-logo-img, .hero-watermark-logo { display:none !important; }
