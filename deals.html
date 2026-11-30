@@ -129,7 +129,9 @@
           <button type="button" class="theme-toggle-btn" aria-label="Switch theme">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
           </button>
-          
+          <a href="/compare.html" class="nav-cta-btn">
+            <span>Comparisons</span>
+          </a>
           <button type="button" class="mobile-menu-btn" aria-label="Open mobile menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
@@ -243,18 +245,39 @@
         document.querySelector('#app').innerHTML = '<p style="padding:2rem; text-align:center; color:var(--muted);">Catalogue could not be loaded. Please refresh.</p>';
       });
 
+    const key = 'worthsy-comparison-selection';
+    function chosen() {
+      try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+    }
+    function saveChoice(ids) { localStorage.setItem(key, JSON.stringify(ids)); }
+    function price(p) { return p.price || 'Not listed'; }
+
     function card(p, i) {
       const img = p.images?.[0] || p.image || '';
       return '<article class="deal-card">' +
         (img ? '<img loading="lazy" src="' + esc(img) + '" alt="' + esc(p.name) + '">' : '') +
         '<h3>' + esc(p.name) + '</h3>' +
         '<div class="hud-label" style="margin-bottom:0.4rem;">' + esc(p.brand || p.merchant || p.platform || '') + ' · ' + esc(p.category || '') + '</div>' +
-        (price(p) ? '<p class="price">' + esc(price(p)) + '</p>' : '') +
+        '<p class="price">' + esc(price(p)) + '</p>' +
         '<p class="note">' + esc(p.description || '') + '</p>' +
         '<div class="deal-actions">' +
+          '<button type="button" class="btn-secondary" style="height:36px; padding:0 12px; font-size:10px;" onclick="selectProduct(' + i + ')">+ Compare</button>' +
           (p.link ? '<a class="btn-primary" style="height:36px; padding:0 12px; font-size:10px;" target="_blank" rel="noopener sponsored" href="' + esc(p.link) + '">Retailer ↗</a>' : '') +
         '</div>' +
       '</article>';
+    }
+
+    function selectProduct(i) {
+      let ids = chosen();
+      if (!ids.includes(i)) {
+        if (ids.length >= 4) {
+          alert('You can compare up to four products at a time. Remove one on the Comparison page.');
+          return;
+        }
+        ids.push(i);
+      }
+      saveChoice(ids);
+      alert('Product added to comparison. Click "Comparisons" in the header to view.');
     }
 
     function render() {
