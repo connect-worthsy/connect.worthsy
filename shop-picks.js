@@ -1,4 +1,4 @@
-/* WORTHSY Shop Picks page controller. Catalogue-first, stable and paginated. */
+﻿/* WORTHSY Shop Picks page controller. Catalogue-first, stable and paginated. */
 (function () {
   'use strict';
 
@@ -121,7 +121,10 @@
       '<p>' + esc(description) + '</p>' +
       '<div class="product-bottom"><div class="product-meta">' + priceMarkup +
       '<span class="merchant">' + esc(platformName(product)) + '</span></div>' +
-      '<span class="shop-open-stores" data-shop-open-stores>SEE AVAILABLE STORES <span aria-hidden="true">↗</span></span>' +
+      '<div style="display:flex; gap:6px; align-items:center;">' +
+      '<button type="button" class="btn-card-wishlist" data-wishlist-add data-wishlist-id="prod_' + esc(product.link || name) + '" data-wishlist-name="' + esc(name) + '" data-wishlist-brand="' + esc(brand) + '" data-wishlist-price="' + esc(price) + '" data-wishlist-image="' + esc(image) + '" data-wishlist-link="' + esc(product.link || '') + '" data-wishlist-platform="' + esc(platformName(product)) + '">♡ Wishlist</button>' +
+      '<a href="' + esc(product.link || '#') + '" target="_blank" rel="noopener sponsored" class="btn-primary" style="padding:4px 8px; font-size:10px;">SHOP ↗</a>' +
+      '</div>' +
       '</div></div></article>';
   }
 
@@ -250,6 +253,15 @@
     count.textContent = 'Showing ' + shown.length.toLocaleString() + ' of ' + filtered.length.toLocaleString() + ' results';
 
     if (more) more.hidden = filtered.length <= shown.length;
+
+    if (window.worthsyWishlist && window.worthsyWishlist.get) {
+      var saved = window.worthsyWishlist.get();
+      grid.querySelectorAll('[data-wishlist-id]').forEach(function (btn) {
+        var isIn = saved.some(function (x) { return x.id === btn.dataset.wishlistId; });
+        btn.classList.toggle('active', isIn);
+        btn.textContent = isIn ? '✓ In Wishlist' : '♡ Wishlist';
+      });
+    }
   }
 
   function clearFilters() {
@@ -314,3 +326,4 @@
     }, 250);
   }
 })();
+
