@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Deals &amp; Product Picks — WORTHSY</title>
-  <meta name="description" content="Discover verified deals and curated product picks on WORTHSY. Compare specs and prices across retailers.">
+  <meta name="description" content="Discover verified deals and curated product picks on WORTHSY across Amazon, Awin, and global retail partners.">
   <link rel="icon" type="image/svg+xml" href="worthsy-logo.svg">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="worthsy-theme.css">
 
   <style>
     .page-hero {
-      padding: 5rem 1.5rem 3.5rem;
+      padding: 4.5rem 1.5rem 3rem;
       border-bottom: 1px solid var(--line);
       text-align: center;
       background: var(--bg);
@@ -42,62 +42,29 @@
       border: 1px solid var(--line-strong);
       background: var(--bg);
       color: var(--ink-strong);
-      padding: 6px 12px;
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
+      padding: 8px 12px;
+      font-family: var(--font-body);
+      font-size: 13px;
       border-radius: 0;
       outline: none;
     }
     .tools-bar input {
       flex: 1;
-      min-width: 220px;
+      min-width: 240px;
     }
     .deal-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 1px;
       background: var(--line);
       border-bottom: 1px solid var(--line);
     }
-    .deal-card {
+    .deal-grid > .artcraft-card {
       background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--line);
-      padding: 1.5rem;
+      cursor: pointer;
     }
-    .deal-card img {
-      width: 100%;
-      height: 160px;
-      object-fit: contain;
+    .deal-grid > .artcraft-card:hover {
       background: var(--bg-sunken);
-      padding: 1rem;
-      margin-bottom: 1rem;
-    }
-    .deal-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-      color: var(--ink-strong);
-    }
-    .deal-card .price {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin: 0.5rem 0;
-    }
-    .deal-card .note {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-      flex: 1;
-    }
-    .deal-actions {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: auto;
     }
   </style>
 </head>
@@ -126,12 +93,29 @@
         </div>
         
         <div class="site-nav-right">
+          <!-- UNIVERSAL SEARCH BAR -->
+          <div class="nav-search-container">
+            <input type="search" class="nav-search-input" placeholder="Search shoes, tech, brands..." aria-label="Universal search">
+            <div class="nav-search-suggestions"></div>
+          </div>
+
+          <!-- THEME TOGGLE -->
           <button type="button" class="theme-toggle-btn" aria-label="Switch theme">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
           </button>
-          <a href="/compare.html" class="nav-cta-btn">
-            <span>Comparisons</span>
-          </a>
+
+          <!-- MULTI-PLATFORM WISHLIST BUTTON -->
+          <button type="button" class="wishlist-btn" id="worthsyWishlistBtn" aria-label="Open wishlist">
+            <span>♡ Wishlist</span> <span class="wishlist-badge" id="wishlistCount">0</span>
+          </button>
+
+          <!-- GOOGLE / EMAIL ACCOUNT BUTTON -->
+          <button type="button" class="account-btn" id="wst-account-open" aria-label="Account">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Account</span>
+          </button>
+
+          <!-- MOBILE MENU BUTTON -->
           <button type="button" class="mobile-menu-btn" aria-label="Open mobile menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
@@ -141,14 +125,13 @@
       <nav class="mobile-nav-drawer" aria-label="Mobile Navigation">
         <div class="mobile-nav-links">
           <a href="/" class="mobile-nav-link">Home</a>
-          <a href="/shop.html" class="mobile-nav-link">Shop & Picks</a>
+          <a href="/shop.html" class="mobile-nav-link">Shop &amp; Picks</a>
           <a href="/sneakerhead.html" class="mobile-nav-link">Sneakerhead Vault</a>
-          <a href="/deals.html" class="mobile-nav-link">Deals & Offers</a>
+          <a href="/deals.html" class="mobile-nav-link">Deals &amp; Offers</a>
           <a href="/brand.html" class="mobile-nav-link">Brands</a>
           <a href="/blog.html" class="mobile-nav-link">Blog</a>
           <a href="/about.html" class="mobile-nav-link">About Worthsy</a>
           <a href="/career.html" class="mobile-nav-link">Careers</a>
-
           <a href="/contact.html" class="mobile-nav-link">Contact</a>
         </div>
       </nav>
@@ -164,7 +147,7 @@
       </div>
       <h1>Deals &amp; product picks</h1>
       <p style="max-width:34rem; margin:0 auto; color:var(--muted); font-size:1.05rem;">
-        Browse curated catalogue picks. Compare products side by side or continue through trusted retailer partner links.
+        Browse curated catalogue picks. Click any product to see all available platforms worldwide and verified WORTHSY affiliate links.
       </p>
     </section>
 
@@ -173,8 +156,8 @@
       <div class="hud-label">
         <span class="hud-num">01</span><span class="hud-slash">/</span>Filter Deals
       </div>
-      <div class="hud-label">
-
+      <div class="hud-label" id="dealsTopCount">
+        Loading Catalogue...
       </div>
     </div>
 
@@ -182,6 +165,10 @@
       <div style="padding:3rem; text-align:center; font-family:var(--font-mono); color:var(--muted);">
         Loading curated catalogue deals...
       </div>
+    </div>
+
+    <div style="padding:2rem; text-align:center; border-bottom:1px solid var(--line);">
+      <button id="dealsLoadMore" type="button" class="btn-secondary" hidden>Load More Deals</button>
     </div>
 
   </main>
@@ -213,7 +200,7 @@
         <h4 class="footer-col-title">Company</h4>
         <ul class="footer-col-links">
           <li><a href="/about.html" class="footer-link">About</a></li>
-          <li><a href="/career.html" class="footer-link">Careers</a></li>
+          <li><a href="/brand.html" class="footer-link">Brands</a></li>
           <li><a href="/blog.html" class="footer-link">Blog</a></li>
           <li><a href="/contact.html" class="footer-link">Contact</a></li>
         </ul>
@@ -223,7 +210,7 @@
         <h4 class="footer-col-title">Legal</h4>
         <ul class="footer-col-links">
           <li><a href="/privacy.html" class="footer-link">Privacy Policy</a></li>
-
+          <li><span style="font-size:0.8rem; color:var(--faint);">Affiliate Disclosure: We may earn a commission from purchases made through partner links.</span></li>
         </ul>
       </div>
     </div>
@@ -236,73 +223,132 @@
   <script src="worthsy-theme.js"></script>
   <script src="worthsy-multi-affiliate-popup.js"></script>
   <script>
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    let P = [];
-    
-    fetch('products.json')
-      .then(r => r.json())
-      .then(d => { P = Array.isArray(d) ? d : []; render(); })
-      .catch(() => {
-        document.querySelector('#app').innerHTML = '<p style="padding:2rem; text-align:center; color:var(--muted);">Catalogue could not be loaded. Please refresh.</p>';
-      });
+    (function () {
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      let P = [];
+      let filtered = [];
+      let visibleLimit = 24;
+      const pageSize = 24;
+      const loadMoreBtn = document.getElementById('dealsLoadMore');
 
-    const key = 'worthsy-comparison-selection';
-    function chosen() {
-      try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
-    }
-    function saveChoice(ids) { localStorage.setItem(key, JSON.stringify(ids)); }
-    function price(p) { return p.price || 'Not listed'; }
-
-    function card(p, i) {
-      const img = p.images?.[0] || p.image || '';
-      return '<article class="deal-card">' +
-        (img ? '<img loading="lazy" src="' + esc(img) + '" alt="' + esc(p.name) + '">' : '') +
-        '<h3>' + esc(p.name) + '</h3>' +
-        '<div class="hud-label" style="margin-bottom:0.4rem;">' + esc(p.brand || p.merchant || p.platform || '') + ' · ' + esc(p.category || '') + '</div>' +
-        '<p class="price">' + esc(price(p)) + '</p>' +
-        '<p class="note">' + esc(p.description || '') + '</p>' +
-        '<div class="deal-actions">' +
-          '<button type="button" class="btn-secondary" style="height:36px; padding:0 12px; font-size:10px;" onclick="selectProduct(' + i + ')">+ Compare</button>' +
-          (p.link ? '<a class="btn-primary" style="height:36px; padding:0 12px; font-size:10px;" target="_blank" rel="noopener sponsored" href="' + esc(p.link) + '">Retailer ↗</a>' : '') +
-        '</div>' +
-      '</article>';
-    }
-
-    function selectProduct(i) {
-      let ids = chosen();
-      if (!ids.includes(i)) {
-        if (ids.length >= 4) {
-          alert('You can compare up to four products at a time. Remove one on the Comparison page.');
-          return;
-        }
-        ids.push(i);
+      function imgOf(p) {
+        if (Array.isArray(p.images)) return p.images.find(Boolean) || p.fallback_image || '';
+        return p.images || p.image || p.imageUrl || p.fallback_image || '';
       }
-      saveChoice(ids);
-      alert('Product added to comparison. Click "Comparisons" in the header to view.');
-    }
 
-    function render() {
-      const cats = [...new Set(P.map(p => p.category).filter(Boolean))].sort();
-      document.querySelector('#app').innerHTML =
-        '<div class="tools-bar">' +
-          '<input id="q" placeholder="Search deals by product, brand, or model...">' +
-          '<select id="cat"><option value="">All Categories</option>' + cats.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('') + '</select>' +
-        '</div>' +
-        '<div class="section-eyebrow"><div class="hud-label"><span class="hud-num">02</span><span class="hud-slash">/</span>Curated Catalogue Picks</div><div class="hud-label" id="resultsCount">' + P.length + ' Deals Available</div></div>' +
-        '<div id="list" class="deal-grid"></div>';
+      function platName(p) {
+        const plat = String(p.platform || '').toLowerCase();
+        if (plat === 'amazon') return 'Amazon India';
+        if (plat === 'awin') return 'Awin Partner';
+        return p.merchant || p.platform || 'Partner Store';
+      }
 
-      const update = () => {
-        const q = document.querySelector('#q').value.toLowerCase();
-        const cat = document.querySelector('#cat').value;
-        const filtered = P.filter(p => (!q || [p.name, p.brand, p.category, p.description].join(' ').toLowerCase().includes(q)) && (!cat || p.category === cat));
-        document.querySelector('#resultsCount').textContent = filtered.length + ' Deals Available';
-        document.querySelector('#list').innerHTML = filtered.map((p, idx) => card(p, P.indexOf(p))).join('') || '<div style="grid-column:1/-1; padding:3rem; text-align:center; color:var(--muted); font-family:var(--font-mono); font-size:12px;">No products match your search.</div>';
-      };
+      function card(p, i) {
+        const img = imgOf(p);
+        const name = p.name || 'Curated Product';
+        const brand = p.brand || p.merchant || platName(p);
+        const cat = p.category || 'Curated';
+        const plat = platName(p);
+        const priceHtml = p.price ? ('<div class="card-price-row"><span class="card-price">' + esc(p.price) + '</span></div>') : '';
 
-      document.querySelector('#q').oninput = update;
-      document.querySelector('#cat').onchange = update;
-      update();
-    }
+        return '<article class="artcraft-card product-card" tabindex="0" data-product-index="' + i + '" data-href="' + esc(p.link || '') + '" data-brand="' + esc(brand) + '" data-category="' + esc(cat) + '" data-platform="' + esc(p.platform || '') + '">' +
+          '<div class="artcraft-card-top-bar">' +
+            '<span>' + esc(cat) + '</span>' +
+            '<span class="card-tag">' + esc(plat) + '</span>' +
+          '</div>' +
+          '<div class="artcraft-card-media">' +
+            (img ? '<img loading="lazy" src="' + esc(img) + '" alt="' + esc(name) + '" onerror="this.src=\'worthsy-logo.svg\'">' : '<img src="worthsy-logo.svg" alt="' + esc(name) + '">') +
+          '</div>' +
+          '<div class="artcraft-card-body">' +
+            '<h3 class="artcraft-card-title product-name">' + esc(name) + '</h3>' +
+            '<p class="artcraft-card-desc">' + esc(p.description || 'Click to view all available platforms & verified WORTHSY affiliate links.') + '</p>' +
+            priceHtml +
+          '</div>' +
+          '<div class="artcraft-card-footer">' +
+            '<button type="button" class="btn-card-wishlist" data-wishlist-add data-wishlist-id="prod_' + esc(p.link || name) + '" data-wishlist-name="' + esc(name) + '" data-wishlist-brand="' + esc(brand) + '" data-wishlist-price="' + esc(p.price || '') + '" data-wishlist-image="' + esc(img) + '" data-wishlist-link="' + esc(p.link || '') + '" data-wishlist-platform="' + esc(plat) + '">♡ Wishlist</button>' +
+            '<span class="hud-label" style="color:var(--ink-strong);">View Platforms ↗</span>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderGrid() {
+        const shown = filtered.slice(0, visibleLimit);
+        const listEl = document.querySelector('#list');
+        const countEl = document.querySelector('#resultsCount');
+        const topCountEl = document.querySelector('#dealsTopCount');
+        if (countEl) countEl.textContent = 'Showing ' + shown.length + ' of ' + filtered.length + ' Deals';
+        if (topCountEl) topCountEl.textContent = filtered.length + ' Deals Available';
+
+        if (listEl) {
+          listEl.innerHTML = shown.length
+            ? shown.map(p => card(p, P.indexOf(p))).join('')
+            : '<div style="grid-column:1/-1; padding:3rem; text-align:center; color:var(--muted); font-family:var(--font-mono); font-size:12px;">No products match your search.</div>';
+
+          if (window.worthsyWishlist && window.worthsyWishlist.get) {
+            const saved = window.worthsyWishlist.get();
+            listEl.querySelectorAll('[data-wishlist-id]').forEach(btn => {
+              const isIn = saved.some(x => x.id === btn.dataset.wishlistId);
+              btn.classList.toggle('active', isIn);
+              btn.textContent = isIn ? '✓ In Wishlist' : '♡ Wishlist';
+            });
+          }
+        }
+
+        if (loadMoreBtn) {
+          loadMoreBtn.hidden = shown.length >= filtered.length;
+          loadMoreBtn.textContent = 'LOAD ' + Math.min(pageSize, filtered.length - shown.length) + ' MORE DEALS (' + (filtered.length - shown.length) + ' LEFT)';
+        }
+      }
+
+      function render() {
+        const cats = [...new Set(P.map(p => p.category).filter(Boolean))].sort();
+        document.querySelector('#app').innerHTML =
+          '<div class="tools-bar">' +
+            '<input id="q" placeholder="Search deals by product, brand, or model...">' +
+            '<select id="cat"><option value="">All Categories</option>' + cats.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('') + '</select>' +
+            '<select id="plat"><option value="">All Partners</option><option value="amazon">Amazon India</option><option value="awin">Awin Partners</option></select>' +
+          '</div>' +
+          '<div class="section-eyebrow"><div class="hud-label"><span class="hud-num">02</span><span class="hud-slash">/</span>Curated Catalogue Picks</div><div class="hud-label" id="resultsCount">' + P.length + ' Deals Available</div></div>' +
+          '<div id="list" class="deal-grid"></div>';
+
+        const update = () => {
+          visibleLimit = pageSize;
+          const q = document.querySelector('#q').value.trim().toLowerCase();
+          const cat = document.querySelector('#cat').value;
+          const plat = document.querySelector('#plat').value;
+          filtered = P.filter(p =>
+            (!q || [p.name, p.brand, p.category, p.description, p.merchant].join(' ').toLowerCase().includes(q)) &&
+            (!cat || p.category === cat) &&
+            (!plat || String(p.platform || '').toLowerCase() === plat)
+          );
+          renderGrid();
+        };
+
+        document.querySelector('#q').oninput = update;
+        document.querySelector('#cat').onchange = update;
+        document.querySelector('#plat').onchange = update;
+        update();
+      }
+
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          visibleLimit += pageSize;
+          renderGrid();
+        });
+      }
+
+      fetch('/products.json', { cache: 'no-cache' })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(d => {
+          P = Array.isArray(d) ? d.filter(p => p && p.name && p.link) : [];
+          window.WORTHSY_PRODUCTS = P;
+          window.dispatchEvent(new CustomEvent('worthsy:products-ready', { detail: { products: P } }));
+          render();
+        })
+        .catch(() => {
+          document.querySelector('#app').innerHTML = '<p style="padding:2rem; text-align:center; color:var(--muted);">Catalogue could not be loaded. Please refresh.</p>';
+        });
+    })();
   </script>
 </body>
 </html>
