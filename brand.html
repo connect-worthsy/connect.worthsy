@@ -246,35 +246,6 @@
       object-fit: contain;
     }
   </style>
-
-<style id="worthsy-brand-organize-fix">
-/* Brand directory organization and responsive layout repair */
-.brand-shell{width:100%;min-width:0}
-.brand-main{width:min(1280px,calc(100% - 48px));margin:32px auto 0}
-.brand-directory-grid,.brand-grid{min-width:0}
-.brand-grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));align-items:stretch}
-.brand-card{min-width:0;min-height:112px;overflow:hidden}
-.brand-card-logo{flex:0 0 52px;width:52px;height:52px;border-radius:12px;overflow:hidden}
-.brand-card-logo img{max-width:100%;max-height:100%;object-fit:contain}
-.brand-card-body{min-width:0;overflow-wrap:anywhere}
-.brand-card-body h2{line-height:1.25}
-.brand-card-body p{line-height:1.5}
-.directory-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;margin:22px 0 16px}
-.directory-toolbar input,.directory-toolbar select{min-width:0;width:100%;height:46px}
-.alpha-filter{margin-bottom:12px;gap:6px}
-.brand-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:16px 0}
-.brand-grid{margin-top:12px}
-.product-grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));align-items:stretch}
-.product-card{min-width:0;height:100%}
-.product-image{min-height:220px;overflow:hidden}
-.product-image img{width:100%;max-width:100%;max-height:100%;object-fit:contain}
-.product-copy{min-width:0}
-.product-copy h2,.product-copy p{overflow-wrap:anywhere}
-.brand-toolbar{grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(140px,.7fr));align-items:center}
-.brand-toolbar input,.brand-toolbar select{min-width:0;width:100%}
-@media(max-width:800px){.brand-main{width:calc(100% - 28px)}.directory-toolbar{grid-template-columns:1fr}.brand-toolbar{grid-template-columns:1fr 1fr}.brand-toolbar input{grid-column:1/-1}}
-@media(max-width:560px){.brand-grid,.product-grid{grid-template-columns:1fr}.brand-card{min-height:96px}.product-image{min-height:190px}.brand-toolbar{grid-template-columns:1fr}.brand-toolbar input{grid-column:auto}.directory-stats{gap:14px 22px}}
-</style>
 </head>
 <body>
 
@@ -331,7 +302,51 @@
       </div>
     </div>
 
-  </header>
+    <!-- VIEW 2: INDIVIDUAL BRAND STORE -->
+    <div id="brandStoreView" hidden>
+      <section class="brand-hero">
+        <div style="margin-bottom:1rem;">
+          <a href="brand.html" class="hud-label" style="text-decoration:underline;">← Back to All Brands</a>
+        </div>
+        <img id="brandLogoImage" src="" alt="" style="height:48px; margin:0 auto 1rem; object-fit:contain;" hidden>
+        <h1 id="brandTitle">Brand Store</h1>
+        <p id="brandDescription" style="max-width:34rem; margin:0 auto; color:var(--muted); font-size:1.05rem;">
+          Discover products from this brand across all WORTHSY shopping partners.
+        </p>
+        <div id="brandWordmark" hidden></div>
+        <div class="directory-stats" id="brandHeroStats" style="margin-top:1.5rem;"></div>
+      </section>
+
+      <!-- SIGNATURE EDIT -->
+      <div style="padding:1.5rem; border-bottom:1px solid var(--line);">
+        <h3 id="signatureTitle" style="font-family:var(--font-display); font-size:1.25rem; font-weight:700;">Signature Edit</h3>
+        <p id="signatureCopy" style="color:var(--muted); font-size:0.85rem; margin-top:0.25rem;"></p>
+        <div class="signature-grid" id="signatureGrid"></div>
+      </div>
+
+      <div id="heroProductStack" hidden></div>
+
+      <!-- TOOLBAR -->
+      <div class="brand-toolbar" id="brandProducts">
+        <input id="brandSearch" type="search" placeholder="Search this brand's products...">
+        <select id="categoryFilter"><option value="All">All Categories</option></select>
+        <select id="sortFilter">
+          <option value="featured">Featured First</option>
+          <option value="name">Name (A-Z)</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="section-eyebrow">
+        <div class="hud-label" id="productCount">0 products</div>
+        <div class="hud-label" id="partnerCount">Verified Partners</div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+
+  </main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -381,6 +396,7 @@
   </footer>
 
   <script src="worthsy-theme.js"></script>
+  <script src="worthsy-multi-affiliate-popup.js"></script>
   <script>
 /* ==========================================================================
    WORTHSY BRAND PAGE STYLES
