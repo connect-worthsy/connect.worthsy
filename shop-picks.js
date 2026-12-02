@@ -102,7 +102,7 @@
     var platform = String(product.platform || '').toLowerCase();
     var priceMarkup = price
       ? '<strong class="product-price">' + esc(price) + '</strong>'
-      : '<strong class="product-price is-unlisted">Price on retailer</strong>';
+      : '';
 
     return '<article class="product product-card" tabindex="0" role="group" aria-label="View available stores for ' +
       esc(name) + '" data-product-index="' + index + '" data-href="' + esc(product.link || '') +
