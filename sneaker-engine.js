@@ -86,14 +86,18 @@
     marketplaceSearch.forEach(s => list.push({ name: s.name, url: searchLink(s.base, query), price: 'Search this exact model', kind: 'marketplace', search: true }));
 
     if (/^https:\/\/www\.amazon\.in\/(?:[A-Za-z0-9-]+\/)?dp\/[A-Z0-9]{10}\?tag=worthsy0d-21$/.test(a)) {
-      list.push({ name: 'Amazon India · WORTHSY affiliate', url: a, price: p.price || 'Price shown by Amazon', kind: 'affiliate' });
+      list.unshift({ name: 'Amazon India · WORTHSY Official Affiliate', url: a, price: p.price || 'Verified Amazon Affiliate Link (worthsy0d-21)', kind: 'affiliate' });
     } else {
-      list.push({ name: 'Amazon India', url: searchLink('https://www.amazon.in/s?k=', query), price: 'Search this model', kind: 'marketplace', search: true });
+      list.unshift({ name: 'Amazon India · WORTHSY Affiliate Search', url: 'https://www.amazon.in/s?k=' + encodeURIComponent(query) + '&tag=worthsy0d-21', price: 'Search Amazon.in with WORTHSY tag', kind: 'affiliate', search: true });
     }
 
     if (/^https:\/\/www\.awin1\.com\/pclick\.php\?/.test(w) && /[?&]a=3110404(?:&|$)/.test(w)) {
-      list.push({ name: 'Awin · WORTHSY affiliate', url: w, price: p.price || 'Price shown by retailer', kind: 'affiliate' });
+      list.unshift({ name: 'Awin · WORTHSY Official Affiliate', url: w, price: p.price || 'Verified Awin Affiliate Link (3110404)', kind: 'affiliate' });
     }
+
+    list.push({ name: 'Amazon Global (US)', url: 'https://www.amazon.com/s?k=' + encodeURIComponent(query), price: 'International availability', kind: 'marketplace', search: true });
+    list.push({ name: 'Amazon UK', url: 'https://www.amazon.co.uk/s?k=' + encodeURIComponent(query), price: 'UK & Europe availability', kind: 'marketplace', search: true });
+    list.push({ name: 'eBay Global', url: 'https://www.ebay.com/sch/i.html?_nkw=' + encodeURIComponent(query), price: 'Worldwide sneaker listings', kind: 'marketplace', search: true });
     return list;
   }
 
@@ -164,7 +168,7 @@
         const brandName = esc(p.brand);
         const img = esc(imgSrc(p));
         const index = products.indexOf(p);
-        const affLink = p.amazonUrl || '';
+        const affLink = p.amazonUrl || ('https://www.amazon.in/s?k=' + encodeURIComponent(p.name) + '&tag=worthsy0d-21');
 
         return '<article class="card" tabindex="0" role="button" data-product-index="' + index + '" aria-label="Compare offers for ' + name + '">' +
           '<div class="card-media">' +
@@ -176,7 +180,7 @@
           '<h3>' + name + '</h3>' +
           '<div class="card-type">' + esc(p.category || 'Sneakers') + '</div>' +
           '<div class="card-foot" style="display:flex; justify-content:space-between; align-items:center;">' +
-          '<button type="button" class="btn-card-wishlist" data-wishlist-add data-wishlist-id="snk_' + esc(p.name) + '" data-wishlist-name="' + name + '" data-wishlist-brand="' + brandName + '" data-wishlist-image="' + img + '" data-wishlist-link="' + esc(affLink || window.location.href) + '" data-wishlist-platform="' + (live ? 'Amazon India' : 'Verified Store') + '">' +
+          '<button type="button" class="btn-card-wishlist" data-wishlist-add data-wishlist-id="snk_' + esc(p.name) + '" data-wishlist-name="' + name + '" data-wishlist-brand="' + brandName + '" data-wishlist-image="' + img + '" data-wishlist-link="' + esc(affLink) + '" data-wishlist-platform="' + (live ? 'Amazon India' : 'Amazon Search') + '">' +
           '♡ Wishlist' +
           '</button>' +
           '<span class="pending" style="cursor:pointer;">Compare Stores ↗</span>' +
