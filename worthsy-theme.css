@@ -131,7 +131,7 @@ img, svg {
 
 .site-nav-inner {
   display: flex;
-  min-height: 52px;
+  min-height: 58px;
   align-items: stretch;
   justify-content: space-between;
 }
