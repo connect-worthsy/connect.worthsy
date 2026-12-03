@@ -26,7 +26,7 @@
 .clothing-cat.active,.clothing-cat:hover{background:#111;color:#fff;border-color:#111}
 .clothing-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 20px;color:var(--muted,#777);font:11px 'JetBrains Mono',monospace;text-transform:uppercase}
 .clothing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--line,#e6e6e6);border-top:1px solid var(--line,#e6e6e6)}
-.clothing-card{background:var(--bg,#fff);border:0;text-align:left;display:flex;flex-direction:column;min-width:0;cursor:pointer;color:var(--ink-strong,#111);padding:0;transition:background .18s}
+.clothing-card{position:relative;background:var(--bg,#fff);border:0;text-align:left;display:flex;flex-direction:column;min-width:0;cursor:pointer;color:var(--ink-strong,#111);padding:0;transition:background .18s}
 .clothing-card:hover{background:var(--bg-sunken,#f7f7f7)}
 .clothing-image{height:260px;padding:20px;background:#f6f6f6;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .clothing-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
@@ -49,6 +49,9 @@
 .clothing-buy{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;padding:14px 18px;background:#111;color:#fff;text-decoration:none;font:800 11px Inter,Arial;letter-spacing:.08em;text-transform:uppercase}
 .clothing-close{position:absolute;right:10px;top:10px;width:36px;height:36px;border:0;background:#111;color:#fff;font-size:20px;cursor:pointer;z-index:2}
 @media(max-width:640px){.clothing-hero{padding:52px 18px 34px}.clothing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.clothing-image{height:190px;padding:12px}.clothing-info{padding:12px;min-height:128px}.clothing-modal-panel{grid-template-columns:1fr}.clothing-modal-image{min-height:220px;height:240px}.clothing-modal-info{padding:24px}.clothing-modal-info h2{font-size:22px}}
+.clothing-wishlist{position:absolute;top:12px;right:12px;z-index:3;background:#fff!important;color:#111!important;border:1px solid #111!important;padding:8px 10px!important;font:700 10px Inter,Arial,sans-serif!important;cursor:pointer;box-shadow:0 2px 8px #0001}
+.clothing-wishlist.active{background:#111!important;color:#fff!important}
+.clothing-modal-wishlist{margin-top:12px}
 </style>
 </head>
 <body>
@@ -135,7 +138,7 @@
  <p class="clothing-disclosure">As an Amazon Associate, WORTHSY may earn from qualifying purchases. Prices, sizes, colours and availability can change on Amazon; confirm details on the retailer's page.</p>
 </main>
 <div class="clothing-modal" id="clothingModal" role="dialog" aria-modal="true" aria-labelledby="clothingModalTitle">
- <div class="clothing-modal-panel"><button class="clothing-close" id="clothingModalClose" type="button" aria-label="Close product details">×</button><div class="clothing-modal-image"><img id="clothingModalImage" alt=""></div><div class="clothing-modal-info"><div class="clothing-brand" id="clothingModalBrand"></div><h2 id="clothingModalTitle"></h2><p id="clothingModalDescription"></p><div id="clothingModalPrice" style="font:800 18px Archivo,Inter,sans-serif"></div><small style="color:var(--muted)">Final price and size availability are shown by Amazon.</small><a class="clothing-buy" id="clothingModalBuy" href="#" target="_blank" rel="sponsored nofollow noopener">VIEW ON AMAZON ↗</a></div></div>
+ <div class="clothing-modal-panel"><button class="clothing-close" id="clothingModalClose" type="button" aria-label="Close product details">×</button><div class="clothing-modal-image"><img id="clothingModalImage" alt=""></div><div class="clothing-modal-info"><div class="clothing-brand" id="clothingModalBrand"></div><h2 id="clothingModalTitle"></h2><p id="clothingModalDescription"></p><div id="clothingModalPrice" style="font:800 18px Archivo,Inter,sans-serif"></div><small style="color:var(--muted)">Final price and size availability are shown by Amazon.</small><button type="button" id="clothingModalWishlist" class="btn-card-wishlist clothing-modal-wishlist" data-wishlist-add data-wishlist-id="" data-wishlist-name="" data-wishlist-brand="" data-wishlist-price="" data-wishlist-image="" data-wishlist-link="" data-wishlist-platform="Amazon India">♡ Add to Wishlist</button><a class="clothing-buy" id="clothingModalBuy" href="#" target="_blank" rel="sponsored nofollow noopener">VIEW ON AMAZON ↗</a></div></div>
 </div>
 <footer class="site-footer"><div class="footer-grid">
  <div><div style="font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:17px;margin-bottom:12px">WORTHSY</div><p style="font-size:13px;color:var(--muted);line-height:1.6;max-width:280px">Curated shopping discovery. Better finds, clear choices.</p></div>
@@ -144,6 +147,6 @@
  <div><h4 class="footer-col-title">Legal</h4><ul class="footer-col-links"><li><a class="footer-link" href="/privacy.html">Privacy Policy</a></li></ul></div>
  </div><div class="footer-bottom"><span>© 2026 WORTHSY. All rights reserved.</span></div></footer>
 <script src="worthsy-theme.js"></script>
-<script src="clothing-page.js"></script>
+<script src="clothing-page.js?v=20261203-wishlist1"></script>
 </body>
 </html>
