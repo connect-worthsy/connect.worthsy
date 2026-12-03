@@ -9560,5 +9560,18 @@
     "images": [
       "https://images-na.ssl-images-amazon.com/images/P/B0FZL2NCFV.01._SCLZZZZZZZ_.jpg"
     ]
+  },
+  {
+    "platform": "amazon",
+    "merchant": "Amazon India",
+    "category": "Community Finds",
+    "name": "PEXPO Bravo 1000 Water Bottle 1 LTR Stainless Steel",
+    "description": "Community-discovered Amazon India product. Check Amazon for the latest specifications, price and availability.",
+    "price": "",
+    "link": "https://www.amazon.in/dp/B0CLXVWX25?tag=worthsy0d-21",
+    "images": [
+      "https://m.media-amazon.com/images/P/B0CLXVWX25.01._SCLZZZZZZZ_.jpg"
+    ],
+    "fallback_image": "https://images-na.ssl-images-amazon.com/images/P/B0CLXVWX25.01._SCLZZZZZZZ_.jpg"
   }
 ]
