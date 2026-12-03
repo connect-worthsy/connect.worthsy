@@ -9,8 +9,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="worthsy-theme.css?v=20261203-nav2">
+  <link rel="stylesheet" href="worthsy-theme.css?v=20261203-headerfix3">
 
+  <style id="worthsy-contact-nav-size-fix">
+    header.site-nav{width:100%!important;min-height:58px!important}
+    header.site-nav>.site-container{width:100%!important;max-width:none!important;margin:0 auto!important}
+    header.site-nav .site-nav-inner{display:flex!important;min-height:58px!important;align-items:stretch!important;justify-content:space-between!important;width:100%!important}
+    header.site-nav .site-nav-left,header.site-nav .site-nav-right{display:flex!important;align-items:stretch!important}
+    header.site-nav .site-logo-link{display:flex!important;align-items:center!important;white-space:nowrap!important;padding:0 1.25rem!important}
+    header.site-nav .nav-links{display:flex!important;align-items:stretch!important;list-style:none!important}
+    header.site-nav .nav-item{display:flex!important;align-items:stretch!important}
+    header.site-nav .nav-link{display:flex!important;align-items:center!important;padding:0 clamp(10px,.9vw,14px)!important;min-height:58px!important;white-space:nowrap!important;font-size:11px!important}
+    header.site-nav .site-nav-right{display:flex!important;align-items:stretch!important}
+    header.site-nav .nav-search-container,header.site-nav .theme-toggle-btn,header.site-nav .wishlist-btn,header.site-nav .account-btn{display:flex!important;align-items:center!important}
+    @media(max-width:991px){header.site-nav .nav-links{display:none!important}header.site-nav .mobile-menu-btn{display:flex!important}}
+  </style>
   <style>
     .page-hero {
       padding: 5rem 1.5rem 3.5rem;
