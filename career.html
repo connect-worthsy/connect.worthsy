@@ -109,6 +109,11 @@ img[alt*="WORTHSY logo" i],
 .site-logo-link,.site-logo,.wm-logo,.wm-topbrand { gap:0!important; }
 .site-logo-link .wm-word,.site-logo-link .site-logo-text,.site-logo .site-logo-text,
 .wm-logo span,.wm-topbrand span,.wm-word { display:inline!important; visibility:visible!important; }
+
+/* Also neutralize the shared navigation's embedded base64 logo background. */
+html body header.worthsy-header.wx-header .worthsy-logo{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;background:none!important;background-image:none!important;color:inherit!important;font:800 17px/1 Inter,Arial,sans-serif!important;letter-spacing:1.2px!important;text-decoration:none!important}
+html body header.worthsy-header.wx-header .worthsy-logo::before{content:none!important;background:none!important}
+html body header.worthsy-header.wx-header .worthsy-logo::after{content:"WORTHSY"!important;display:inline!important;color:inherit!important;font:800 17px/1 Inter,Arial,sans-serif!important;letter-spacing:1.2px!important}
 </style>
 </head>
 <body>
