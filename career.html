@@ -162,7 +162,8 @@ img.site-logo-img,img.hero-watermark-logo,img[src*="worthsy-logo"],img[src*="wor
     </div>
 
     <section class="form-container">
-      <form id="applicationForm">
+      <form id="applicationForm" action="https://script.google.com/macros/s/AKfycbxyVkMNeZ3939DrZ-_YgvKG-no8MNvKwsUrr0HLF_GBW8sy7VHFAfhWSJ0_mTiHW9qZow/exec" method="POST">
+        <input type="hidden" name="form_type" value="career">
         <div class="form-grid">
           <div class="form-field">
             <label for="name">Full Name *</label>
@@ -194,7 +195,7 @@ img.site-logo-img,img.hero-watermark-logo,img[src*="worthsy-logo"],img[src*="wor
           </div>
           <div class="form-field">
             <label for="portfolio">CV / Portfolio Link</label>
-            <input id="portfolio" name="portfolio" type="url" placeholder="https://...">
+            <input id="portfolio" name="resume_link" type="url" placeholder="https://...">
           </div>
           <div class="form-field full">
             <label for="message">Tell Us About Yourself *</label>
@@ -209,9 +210,9 @@ img.site-logo-img,img.hero-watermark-logo,img[src*="worthsy-logo"],img[src*="wor
         </div>
 
         <div style="margin-top:2rem;">
-          <button class="btn-primary" type="submit">Prepare Application Email ↗</button>
+          <button class="btn-primary" type="submit">Submit Application ↗</button>
           <p style="font-size:0.8rem; color:var(--faint); margin-top:0.75rem;">
-            Submitting opens your preferred email client with pre-filled details to send directly to connect.worthsy@gmail.com.
+            Your application will be securely submitted to WORTHSY for review. You will receive an on-screen confirmation after submission.
           </p>
         </div>
       </form>
@@ -267,30 +268,6 @@ img.site-logo-img,img.hero-watermark-logo,img[src*="worthsy-logo"],img[src*="wor
 
   <script src="worthsy-theme.js"></script>
   <script src="worthsy-multi-affiliate-popup.js"></script>
-  <script>
-    document.getElementById('applicationForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const phone = document.getElementById('phone').value;
-      const role = document.getElementById('role').value;
-      const location = document.getElementById('location').value;
-      const portfolio = document.getElementById('portfolio').value;
-      const message = document.getElementById('message').value;
 
-      const subject = encodeURIComponent('WORTHSY Career Application: ' + name + ' (' + role + ')');
-      const body = encodeURIComponent(
-        'Name: ' + name + '\n' +
-        'Email: ' + email + '\n' +
-        'Phone: ' + phone + '\n' +
-        'Role of Interest: ' + role + '\n' +
-        'Location: ' + location + '\n' +
-        'Portfolio/CV: ' + portfolio + '\n\n' +
-        'Message:\n' + message
-      );
-
-      window.location.href = 'mailto:connect.worthsy@gmail.com?subject=' + subject + '&body=' + body;
-    });
-  </script>
 </body>
 </html>
