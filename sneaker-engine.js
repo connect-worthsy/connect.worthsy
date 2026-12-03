@@ -170,7 +170,7 @@
         const index = products.indexOf(p);
         const affLink = p.amazonUrl || ('https://www.amazon.in/s?k=' + encodeURIComponent(p.name) + '&tag=worthsy0d-21');
 
-        return '<article class="card" tabindex="0" role="button" data-product-index="' + index + '" aria-label="Compare offers for ' + name + '">' +
+        return '<article class="card" tabindex="0" role="button" data-product-index="' + index + '" aria-label="View available stores for ' + name + '">' +
           '<div class="card-media">' +
           '<span class="card-tag ' + (live ? 'card-tag-live' : 'card-tag-discovery') + '">' + (live ? 'AFFILIATE LIVE' : 'DISCOVERY PICK') + '</span>' +
           '<img src="' + img + '" alt="' + name + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.imgFail(this)">' +
@@ -183,7 +183,7 @@
           '<button type="button" class="btn-card-wishlist" data-wishlist-add data-wishlist-id="snk_' + esc(p.name) + '" data-wishlist-name="' + name + '" data-wishlist-brand="' + brandName + '" data-wishlist-image="' + img + '" data-wishlist-link="' + esc(affLink) + '" data-wishlist-platform="' + (live ? 'Amazon India' : 'Amazon Search') + '">' +
           '♡ Wishlist' +
           '</button>' +
-          '<span class="pending" style="cursor:pointer;">Compare Stores ↗</span>' +
+          '' +
           '</div>' +
           '</div>' +
           '</article>';
