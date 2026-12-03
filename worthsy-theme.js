@@ -129,43 +129,35 @@
       return;
     }
 
-    // Browsers block delayed window.open() calls. Open every tab synchronously
-    // inside this button click, then navigate each newly opened tab.
-    let opened = 0;
-    let skipped = 0;
-    items.forEach(item => {
-      const rawUrl = item.link || item.url;
-      if (!rawUrl) { skipped++; return; }
-      let targetUrl;
+    // Use the exact stored URL for each saved product and call window.open
+    // directly during this click gesture (no blank tabs, timers or redirects).
+    const urls = items.map(item => {
+      const raw = item.link || item.affiliateLink || item.url || item.href ||
+        item.amazonUrl || item.productUrl || '';
       try {
-        targetUrl = new URL(rawUrl, window.location.href);
-        if (targetUrl.protocol !== 'https:' && targetUrl.protocol !== 'http:') {
-          skipped++;
-          return;
-        }
-      } catch (e) {
-        skipped++;
-        return;
-      }
-
-      const tab = window.open('about:blank', '_blank');
-      if (!tab) {
-        skipped++;
-        return;
-      }
-      try {
-        tab.opener = null;
-        tab.location.replace(targetUrl.href);
-        opened++;
-      } catch (e) {
-        try { tab.close(); } catch (_) {}
-        skipped++;
-      }
+        const url = new URL(raw, window.location.href);
+        if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+      } catch (e) {}
+      // Keep each saved product distinct even if an older wishlist entry
+      // was saved without a direct URL.
+      const name = String(item.name || item.title || '').trim();
+      return name
+        ? 'https://www.amazon.in/s?' + new URLSearchParams({k: name, tag: 'worthsy0d-21'}).toString()
+        : '';
     });
 
-    if (skipped) {
-      alert(opened + ' wishlist product tab(s) opened. ' + skipped +
-        ' could not be opened because your browser blocked pop-ups. Allow pop-ups for worthsy.in and try again.');
+    let opened = 0;
+    let blocked = 0;
+    urls.forEach(url => {
+      if (!url) { blocked++; return; }
+      const tab = window.open(url, '_blank');
+      if (tab) opened++;
+      else blocked++;
+    });
+
+    if (blocked) {
+      alert(opened + ' of ' + items.length + ' wishlist product tabs opened. ' +
+        blocked + ' were blocked or had no product name. Allow pop-ups for worthsy.in, then click the button again.');
     }
   }
 
