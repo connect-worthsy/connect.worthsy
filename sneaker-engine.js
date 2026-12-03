@@ -234,7 +234,7 @@
           '<strong>' + esc(s.name) + '</strong>' +
           '<small>' + esc(s.price || (s.search ? 'Search this model' : 'Price not verified')) + '</small>' +
           '</div>' +
-          (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer' + (s.kind === 'affiliate' ? ' sponsored' : '') + '">' + (s.kind === 'normal' ? (s.search ? 'SEARCH OFFICIAL ↗' : 'OPEN PRODUCT ↗') : s.kind === 'affiliate' ? 'SHOP VIA WORTHSY ↗' : 'COMPARE ↗') + '</a>' : '<span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">Not available yet</span>') +
+          (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer' + (s.kind === 'affiliate' ? ' sponsored' : '') + '">' + (s.kind === 'normal' ? (s.search ? 'SEARCH OFFICIAL ↗' : 'OPEN PRODUCT ↗') : s.kind === 'affiliate' ? 'SHOP VIA WORTHSY ↗' : 'OPEN STORE ↗') + '</a>' : '<span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">Not available yet</span>') +
           '</div>';
       }).join('');
     }
