@@ -858,7 +858,7 @@ img, svg {
 
 /* Clothing navigation addition: keep the full desktop nav usable without squeezing the action controls. */
 @media (min-width:1101px) and (max-width:1440px){
- .nav-link{padding-left:8px;padding-right:8px;font-size:10px;letter-spacing:.08em}
+ .nav-link{padding-left:clamp(10px,.9vw,14px);padding-right:clamp(10px,.9vw,14px);font-size:11px;letter-spacing:.08em}
  .nav-search-container{max-width:150px}
  .wishlist-btn,.account-btn{padding-left:8px;padding-right:8px;font-size:10px;gap:4px}
 }
