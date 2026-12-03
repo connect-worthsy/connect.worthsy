@@ -40,7 +40,7 @@
    var inWishlist=saved.some(function(x){return x.id===id;});
    var link=affiliate(p.link);
    return '<article class="clothing-card" tabindex="0" role="group" data-index="'+i+'" aria-label="View '+esc(p.name)+'">'+
-    '<div class="clothing-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.remove();this.parentNode.innerHTML=\\'<span class=&quot;fallback&quot;>W</span>\\';">':'<span class="fallback">W</span>')+'</div>'+
+    '<div class="clothing-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.remove()">':'<span class="fallback">W</span>')+'</div>'+
     '<button type="button" class="btn-card-wishlist clothing-wishlist" data-wishlist-add data-wishlist-id="'+esc(id)+'" data-wishlist-name="'+esc(p.name)+'" data-wishlist-brand="'+esc(p.brand)+'" data-wishlist-price="'+esc(p.price||'')+'" data-wishlist-image="'+esc(img)+'" data-wishlist-link="'+esc(link)+'" data-wishlist-platform="Amazon India">'+(inWishlist?'✓ In Wishlist':'♡ Wishlist')+'</button>'+
     '<div class="clothing-info"><span class="clothing-brand">'+esc(p.brand)+'</span><span class="clothing-name">'+esc(p.name)+'</span><span class="clothing-category">'+esc(p.category)+'</span><span class="clothing-open">VIEW DETAILS ↗</span></div></article>';
   }).join('');
@@ -80,7 +80,7 @@
  document.getElementById('clothingModalClose').addEventListener('click',closeModal);
  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
- fetch('/clothing-products.json?v=1',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(list){
+ fetch('/clothing-products.json?v=20261203-fix1',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(list){
   all=Array.isArray(list)?list.filter(function(p){return p&&p.name&&p.link&&p.link.indexOf('amazon.in')>-1&&p.link.indexOf('tag=worthsy0d-21')>-1;}):[];
   renderCategories();render();
  }).catch(function(err){console.error('WORTHSY clothing catalogue failed',err);status.textContent='Catalogue unavailable';grid.innerHTML='<div class="clothing-empty">We could not load the clothing catalogue. Please refresh in a moment.</div>';});
