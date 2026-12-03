@@ -208,18 +208,19 @@ img.site-logo-img,img.hero-watermark-logo,img[src*="worthsy-logo"],img[src*="wor
 
       <div class="contact-panel" style="border-left:1px solid var(--line);">
         <h3 style="font-family:var(--font-display); font-size:1.4rem; font-weight:700; margin-bottom:1.25rem;">Send a Message</h3>
-        <form id="contactForm" class="contact-form">
+        <form id="contactForm" class="contact-form" action="https://script.google.com/macros/s/AKfycbxyVkMNeZ3939DrZ-_YgvKG-no8MNvKwsUrr0HLF_GBW8sy7VHFAfhWSJ0_mTiHW9qZow/exec" method="POST">
+          <input type="hidden" name="form_type" value="inquiry">
           <div>
             <label for="cName">Your Name *</label>
-            <input id="cName" required placeholder="Full Name">
+            <input id="cName" name="name" required placeholder="Full Name">
           </div>
           <div>
             <label for="cEmail">Email Address *</label>
-            <input id="cEmail" type="email" required placeholder="you@example.com">
+            <input id="cEmail" name="email" type="email" required placeholder="you@example.com">
           </div>
           <div>
             <label for="cTopic">Subject / Purpose *</label>
-            <select id="cTopic" required>
+            <select id="cTopic" name="asset" required>
               <option value="General Inquiry">General Inquiry</option>
               <option value="Brand Partnership">Brand Partnership</option>
               <option value="Product Link Issue">Product Link Issue</option>
@@ -228,9 +229,9 @@ img.site-logo-img,img.hero-watermark-logo,img[src*="worthsy-logo"],img[src*="wor
           </div>
           <div>
             <label for="cMessage">Message *</label>
-            <textarea id="cMessage" required placeholder="How can we help?"></textarea>
+            <textarea id="cMessage" name="message" required placeholder="How can we help?"></textarea>
           </div>
-          <button type="submit" class="btn-primary" style="align-self:flex-start;">Send Email ↗</button>
+          <button type="submit" class="btn-primary" style="align-self:flex-start;">Submit Inquiry ↗</button>
         </form>
       </div>
     </section>
@@ -285,18 +286,6 @@ img.site-logo-img,img.hero-watermark-logo,img[src*="worthsy-logo"],img[src*="wor
 
   <script src="worthsy-theme.js"></script>
   <script src="worthsy-multi-affiliate-popup.js"></script>
-  <script>
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('cName').value;
-      const email = document.getElementById('cEmail').value;
-      const topic = document.getElementById('cTopic').value;
-      const msg = document.getElementById('cMessage').value;
 
-      const subject = encodeURIComponent('WORTHSY Contact: ' + topic + ' - ' + name);
-      const body = encodeURIComponent('From: ' + name + ' (' + email + ')\nTopic: ' + topic + '\n\nMessage:\n' + msg);
-      window.location.href = 'mailto:connect.worthsy@gmail.com?subject=' + subject + '&body=' + body;
-    });
-  </script>
 </body>
 </html>
