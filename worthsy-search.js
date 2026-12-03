@@ -104,13 +104,13 @@ convertBtn.addEventListener('click',async function(){
  const raw=convertUrl.value.trim();if(!raw){convertFeedback.textContent='Paste an Amazon India product link first.';return}
  // Reserve a tab synchronously in the click gesture so Chrome does not block it
  // after the asynchronous Amazon short-link resolution completes.
- let amazonTab=null;
- try{amazonTab=window.open('about:blank','_blank');if(amazonTab)amazonTab.opener=null}catch(e){}
+ let amazonTab=null,amazonRedirected=false;
+ try{amazonTab=window.open('about:blank','_blank')}catch(e){}
  convertBtn.disabled=true;convertBtn.textContent='Converting…';convertOutput.classList.remove('show');convertFeedback.textContent='Checking the Amazon product link…';
  try{
   const asin=await resolveAmazonLink(raw),link='https://www.amazon.in/dp/'+asin+'?tag='+TAG;
   convertResult.value=link;convertOutput.classList.add('show');copyBtn.textContent='Copy link';
-  if(amazonTab){try{amazonTab.location.replace(link)}catch(e){try{amazonTab.location.href=link}catch(_){}}}
+  if(amazonTab){try{amazonTab.location.href=link;amazonRedirected=true;try{amazonTab.opener=null}catch(_){}}catch(e){convertFeedback.textContent='Affiliate link created, but the new tab could not navigate. Allow pop-ups for worthsy.in and retry.'}}
   else{convertFeedback.textContent='Affiliate link ready. Chrome blocked the new tab — allow pop-ups for worthsy.in and click Convert link again.';}
   const cfg=window.WORTHSY_SUPABASE_CONFIG||{};
   if(cfg.url&&cfg.anonKey){
@@ -142,7 +142,7 @@ convertBtn.addEventListener('click',async function(){
    convertFeedback.textContent='Affiliate link ready. Product auto-listing will start once WORTHSY connects its Supabase project.';
   }
  }
- catch(e){if(amazonTab){try{amazonTab.close()}catch(_){}}convertFeedback.textContent='Could not convert this link: '+e.message}
+ catch(e){if(!amazonRedirected&&amazonTab){try{amazonTab.close()}catch(_){}}convertFeedback.textContent=(amazonRedirected?'Amazon affiliate tab opened. ':'Could not convert this link: ')+e.message}
  finally{convertBtn.disabled=false;convertBtn.textContent='Convert link'}
 });
 
