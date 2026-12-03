@@ -304,90 +304,73 @@
       console.warn('Using embedded fallback sneaker catalogue:', err);
     });
 
-  // Amazon Link Converter — accept standard Amazon India product URL formats.
-  function extractAmazonAsin(input) {
-    const value = String(input || '').trim().replace(/^[<>"']+|[<>"']+$/g, '').replace(/[),.;]+$/, '');
-    if (/^[A-Z0-9]{10}$/i.test(value)) return value.toUpperCase();
-
-    let url;
-    try {
-      url = new URL(/^https?:\/\//i.test(value) ? value : 'https://' + value);
-    } catch (_) {
-      return null;
-    }
-
-    const host = url.hostname.toLowerCase().replace(/^www\./, '');
-    const isAmazonHost = /(^|\.)amazon\.[a-z.]+$/.test(host);
-    if (!isAmazonHost) return null;
-
-    const path = decodeURIComponent(url.pathname || '');
-    const patterns = [
-      /\/dp\/([A-Z0-9]{10})(?:[/?]|$)/i,
-      /\/gp\/(?:product|aw\/d)\/([A-Z0-9]{10})(?:[/?]|$)/i,
-      /\/exec\/obidos\/ASIN\/([A-Z0-9]{10})(?:[/?]|$)/i,
-      /\/product\/([A-Z0-9]{10})(?:[/?]|$)/i
-    ];
-    for (const pattern of patterns) {
-      const match = path.match(pattern);
-      if (match) return match[1].toUpperCase();
-    }
-
-    const params = url.searchParams;
-    for (const key of ['asin', 'pd_rd_i', 'ASIN']) {
-      const candidate = params.get(key);
-      if (candidate && /^[A-Z0-9]{10}$/i.test(candidate)) return candidate.toUpperCase();
-    }
-    return null;
-  }
+  // Amazon Link Converter — resolve links through the WORTHSY Supabase backend.
+  const aUrl = $('worthsy-amazon-url');
+  const aBtn = $('worthsy-amazon-convert');
+  const aAff = $('worthsy-amazon-affiliate');
+  const aStatus = $('worthsy-amazon-status');
+  const aResult = $('worthsy-amazon-result');
+  const aCopy = $('worthsy-amazon-copy');
+  const SUPABASE_FUNCTIONS = 'https://aipooedxncqslcrxfyyv.supabase.co/functions/v1';
 
   if (aBtn && aUrl) {
-    aBtn.addEventListener('click', () => {
-      const val = aUrl.value.trim();
+    aBtn.addEventListener('click', async () => {
+      const inputUrl = aUrl.value.trim();
       if (aStatus) aStatus.textContent = '';
       if (aResult) aResult.style.display = 'none';
-      if (!val) {
+      if (!inputUrl) {
         if (aStatus) aStatus.textContent = 'Please paste an Amazon India product link.';
         aUrl.focus();
         return;
       }
+      aBtn.disabled = true;
+      aBtn.textContent = 'PROCESSING…';
+      if (aStatus) aStatus.textContent = 'Resolving your Amazon product link securely…';
+      try {
+        const response = await fetch(SUPABASE_FUNCTIONS + '/amazon-link-converter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: inputUrl })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok || !data.asin) throw new Error(data.error || 'Could not resolve this Amazon product link.');
+        const affiliateUrl = data.affiliateUrl || ('https://www.amazon.in/dp/' + data.asin + '?tag=worthsy0d-21');
+        if (aAff) aAff.value = affiliateUrl;
+        if (aResult) aResult.style.display = 'flex';
 
-      const asin = extractAmazonAsin(val);
-      if (!asin) {
-        if (aStatus) aStatus.textContent = 'This link does not contain a readable Amazon product ASIN. Open the product on Amazon.in and copy its full product URL (not a search, store, or shortened link).';
-        return;
+        let indexed = false;
+        if (data.productName) {
+          try {
+            const pub = await fetch(SUPABASE_FUNCTIONS + '/submit-amazon-product', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url: inputUrl, asin: data.asin, title: data.productName })
+            });
+            const pubData = await pub.json().catch(() => ({}));
+            indexed = pub.ok && pubData.ok;
+          } catch (_) {}
+        }
+        if (aStatus) aStatus.textContent = indexed
+          ? 'Success! Affiliate link generated and product submitted to the WORTHSY catalogue.'
+          : 'Affiliate link generated. Catalogue indexing could not be confirmed; you can copy the link.';
+      } catch (error) {
+        if (aStatus) aStatus.textContent = error.message || 'Converter temporarily unavailable. Please try again.';
+      } finally {
+        aBtn.disabled = false;
+        aBtn.textContent = 'Convert & Submit';
       }
-
-      const affLink = 'https://www.amazon.in/dp/' + asin + '?tag=worthsy0d-21';
-      if (aAff) aAff.value = affLink;
-      if (aResult) aResult.style.display = 'flex';
-      if (aStatus) aStatus.textContent = 'Your WORTHSY Amazon India affiliate link is ready.';
     });
-    aUrl.addEventListener('keydown', event => {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        aBtn.click();
-      }
-    });
-    aUrl.addEventListener('input', () => {
-      if (aStatus) aStatus.textContent = '';
-      if (aResult) aResult.style.display = 'none';
-    });
+    aUrl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aBtn.click(); } });
+    aUrl.addEventListener('input', () => { if (aStatus) aStatus.textContent = ''; if (aResult) aResult.style.display = 'none'; });
   }
   if (aCopy && aAff) {
     aCopy.addEventListener('click', async () => {
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(aAff.value);
-        } else {
-          aAff.focus();
-          aAff.select();
-          if (!document.execCommand('copy')) throw new Error('Copy failed');
-        }
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(aAff.value);
+        else { aAff.focus(); aAff.select(); if (!document.execCommand('copy')) throw new Error('Copy failed'); }
         aCopy.textContent = 'Copied!';
         setTimeout(() => { aCopy.textContent = 'Copy Link'; }, 2000);
-      } catch (_) {
-        if (aStatus) aStatus.textContent = 'Select the generated link and copy it manually.';
-      }
+      } catch (_) { if (aStatus) aStatus.textContent = 'Select the generated link and copy it manually.'; }
     });
   }
 
