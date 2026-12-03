@@ -129,15 +129,44 @@
       return;
     }
 
-    // Open each item in a separate browser tab
-    items.forEach((item, index) => {
-      const targetUrl = item.link || item.url;
-      if (targetUrl) {
-        setTimeout(() => {
-          window.open(targetUrl, '_blank', 'noopener,noreferrer');
-        }, index * 200);
+    // Browsers block delayed window.open() calls. Open every tab synchronously
+    // inside this button click, then navigate each newly opened tab.
+    let opened = 0;
+    let skipped = 0;
+    items.forEach(item => {
+      const rawUrl = item.link || item.url;
+      if (!rawUrl) { skipped++; return; }
+      let targetUrl;
+      try {
+        targetUrl = new URL(rawUrl, window.location.href);
+        if (targetUrl.protocol !== 'https:' && targetUrl.protocol !== 'http:') {
+          skipped++;
+          return;
+        }
+      } catch (e) {
+        skipped++;
+        return;
+      }
+
+      const tab = window.open('about:blank', '_blank');
+      if (!tab) {
+        skipped++;
+        return;
+      }
+      try {
+        tab.opener = null;
+        tab.location.replace(targetUrl.href);
+        opened++;
+      } catch (e) {
+        try { tab.close(); } catch (_) {}
+        skipped++;
       }
     });
+
+    if (skipped) {
+      alert(opened + ' wishlist product tab(s) opened. ' + skipped +
+        ' could not be opened because your browser blocked pop-ups. Allow pop-ups for worthsy.in and try again.');
+    }
   }
 
   function updateWishlistUI() {
