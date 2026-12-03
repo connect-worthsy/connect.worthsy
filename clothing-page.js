@@ -35,9 +35,14 @@
   if(!visible.length){grid.innerHTML='<div class="clothing-empty">No clothing picks match that search. Try another category or keyword.</div>';return;}
   grid.innerHTML=visible.map(function(p,i){
    var img=(p.images&&p.images[0])||'';
-   return '<button class="clothing-card" type="button" data-index="'+i+'" aria-label="View '+esc(p.name)+'">'+
-    '<div class="clothing-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.remove();this.parentNode.innerHTML=\'<span class=&quot;fallback&quot;>W</span>\';">':'<span class="fallback">W</span>')+'</div>'+
-    '<div class="clothing-info"><span class="clothing-brand">'+esc(p.brand)+'</span><span class="clothing-name">'+esc(p.name)+'</span><span class="clothing-category">'+esc(p.category)+'</span><span class="clothing-open">VIEW DETAILS ↗</span></div></button>';
+   var id='cloth_'+String(p.asin||p.id||p.link||p.name);
+   var saved=window.worthsyWishlist&&window.worthsyWishlist.get?window.worthsyWishlist.get():[];
+   var inWishlist=saved.some(function(x){return x.id===id;});
+   var link=affiliate(p.link);
+   return '<article class="clothing-card" tabindex="0" role="group" data-index="'+i+'" aria-label="View '+esc(p.name)+'">'+
+    '<div class="clothing-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.remove();this.parentNode.innerHTML=\\'<span class=&quot;fallback&quot;>W</span>\\';">':'<span class="fallback">W</span>')+'</div>'+
+    '<button type="button" class="btn-card-wishlist clothing-wishlist" data-wishlist-add data-wishlist-id="'+esc(id)+'" data-wishlist-name="'+esc(p.name)+'" data-wishlist-brand="'+esc(p.brand)+'" data-wishlist-price="'+esc(p.price||'')+'" data-wishlist-image="'+esc(img)+'" data-wishlist-link="'+esc(link)+'" data-wishlist-platform="Amazon India">'+(inWishlist?'✓ In Wishlist':'♡ Wishlist')+'</button>'+
+    '<div class="clothing-info"><span class="clothing-brand">'+esc(p.brand)+'</span><span class="clothing-name">'+esc(p.name)+'</span><span class="clothing-category">'+esc(p.category)+'</span><span class="clothing-open">VIEW DETAILS ↗</span></div></article>';
   }).join('');
  }
  function openProduct(p){
@@ -50,12 +55,26 @@
   document.getElementById('clothingModalDescription').textContent=p.description||'Explore sizes, colours, product details and availability on Amazon India.';
   document.getElementById('clothingModalPrice').textContent=p.price||'Check current price';
   document.getElementById('clothingModalBuy').href=affiliate(p.link);
+  var wish=document.getElementById('clothingModalWishlist');
+  if(wish){
+   var wid='cloth_'+String(p.asin||p.id||p.link||p.name);
+   var saved=window.worthsyWishlist&&window.worthsyWishlist.get?window.worthsyWishlist.get():[];
+   wish.dataset.wishlistId=wid;
+   wish.dataset.wishlistName=p.name||'Clothing pick';
+   wish.dataset.wishlistBrand=p.brand||'WORTHSY';
+   wish.dataset.wishlistPrice=p.price||'';
+   wish.dataset.wishlistImage=img;
+   wish.dataset.wishlistLink=affiliate(p.link);
+   wish.dataset.wishlistPlatform='Amazon India';
+   wish.textContent=saved.some(function(x){return x.id===wid;})?'✓ In Wishlist':'♡ Add to Wishlist';
+  }
   modal.classList.add('open');
   document.body.style.overflow='hidden';
  }
  function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
  cats.addEventListener('click',function(e){var b=e.target.closest('[data-category]');if(!b)return;activeCategory=b.getAttribute('data-category');renderCategories();render();});
- grid.addEventListener('click',function(e){var card=e.target.closest('[data-index]');if(!card)return;openProduct(visible[Number(card.getAttribute('data-index'))]);});
+ grid.addEventListener('click',function(e){if(e.target.closest('[data-wishlist-add]'))return;var card=e.target.closest('[data-index]');if(!card)return;openProduct(visible[Number(card.getAttribute('data-index'))]);});
+ grid.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-index]')){e.preventDefault();openProduct(visible[Number(e.target.getAttribute('data-index'))]);}});
  search.addEventListener('input',render);
  sort.addEventListener('change',render);
  document.getElementById('clothingModalClose').addEventListener('click',closeModal);
