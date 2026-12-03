@@ -239,3 +239,16 @@ html body #worthsy-modern-sidebar #wm-collapse{display:flex!important;align-item
 
 /* v33: raise sidebar open/close toggle slightly */
 html body #worthsy-modern-sidebar #wm-collapse{top:8px!important;}
+
+
+/* Brand simplification: show the WORTHSY wordmark only; hide decorative brand marks site-wide. */
+#worthsy-modern-sidebar .wm-logo b,
+#wm-topbar .wm-topbrand b,
+.hero-watermark-logo,
+.site-logo-img,
+.worthsy-logo,
+img[src*="worthsy-logo"],
+img[src*="worthsy_seal_logo"]{display:none!important}
+#worthsy-modern-sidebar .wm-logo{gap:0!important}
+#worthsy-modern-sidebar .wm-word{display:inline!important;font-weight:800!important;letter-spacing:1px!important}
+#wm-topbar .wm-topbrand{gap:0!important}
