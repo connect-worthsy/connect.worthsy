@@ -304,30 +304,90 @@
       console.warn('Using embedded fallback sneaker catalogue:', err);
     });
 
-  // Amazon Link Converter
-  const aUrl = $('worthsy-amazon-url'), aBtn = $('worthsy-amazon-convert'), aStatus = $('worthsy-amazon-status'), aResult = $('worthsy-amazon-result'), aAff = $('worthsy-amazon-affiliate'), aCopy = $('worthsy-amazon-copy');
+  // Amazon Link Converter — accept standard Amazon India product URL formats.
+  function extractAmazonAsin(input) {
+    const value = String(input || '').trim().replace(/^[<>"']+|[<>"']+$/g, '').replace(/[),.;]+$/, '');
+    if (/^[A-Z0-9]{10}$/i.test(value)) return value.toUpperCase();
+
+    let url;
+    try {
+      url = new URL(/^https?:\/\//i.test(value) ? value : 'https://' + value);
+    } catch (_) {
+      return null;
+    }
+
+    const host = url.hostname.toLowerCase().replace(/^www\./, '');
+    const isAmazonHost = /(^|\.)amazon\.[a-z.]+$/.test(host);
+    if (!isAmazonHost) return null;
+
+    const path = decodeURIComponent(url.pathname || '');
+    const patterns = [
+      /\/dp\/([A-Z0-9]{10})(?:[/?]|$)/i,
+      /\/gp\/(?:product|aw\/d)\/([A-Z0-9]{10})(?:[/?]|$)/i,
+      /\/exec\/obidos\/ASIN\/([A-Z0-9]{10})(?:[/?]|$)/i,
+      /\/product\/([A-Z0-9]{10})(?:[/?]|$)/i
+    ];
+    for (const pattern of patterns) {
+      const match = path.match(pattern);
+      if (match) return match[1].toUpperCase();
+    }
+
+    const params = url.searchParams;
+    for (const key of ['asin', 'pd_rd_i', 'ASIN']) {
+      const candidate = params.get(key);
+      if (candidate && /^[A-Z0-9]{10}$/i.test(candidate)) return candidate.toUpperCase();
+    }
+    return null;
+  }
+
   if (aBtn && aUrl) {
     aBtn.addEventListener('click', () => {
       const val = aUrl.value.trim();
-      if (!val) { if (aStatus) aStatus.textContent = 'Please enter an Amazon India URL.'; return; }
-      const asinMatch = val.match(/(?:dp|gp\/product|d)\/(?:exec\/obidos\/ASIN\/)?([A-Z0-9]{10})/i) || val.match(/([A-Z0-9]{10})(?:[/?]|$)/i);
-      if (!asinMatch) {
-        if (aStatus) aStatus.textContent = 'Could not find a valid 10-character Amazon ASIN in that link.';
+      if (aStatus) aStatus.textContent = '';
+      if (aResult) aResult.style.display = 'none';
+      if (!val) {
+        if (aStatus) aStatus.textContent = 'Please paste an Amazon India product link.';
+        aUrl.focus();
         return;
       }
-      const asin = asinMatch[1].toUpperCase();
+
+      const asin = extractAmazonAsin(val);
+      if (!asin) {
+        if (aStatus) aStatus.textContent = 'This link does not contain a readable Amazon product ASIN. Open the product on Amazon.in and copy its full product URL (not a search, store, or shortened link).';
+        return;
+      }
+
       const affLink = 'https://www.amazon.in/dp/' + asin + '?tag=worthsy0d-21';
       if (aAff) aAff.value = affLink;
       if (aResult) aResult.style.display = 'flex';
-      if (aStatus) aStatus.textContent = 'Affiliate link generated successfully!';
+      if (aStatus) aStatus.textContent = 'Your WORTHSY Amazon India affiliate link is ready.';
+    });
+    aUrl.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        aBtn.click();
+      }
+    });
+    aUrl.addEventListener('input', () => {
+      if (aStatus) aStatus.textContent = '';
+      if (aResult) aResult.style.display = 'none';
     });
   }
   if (aCopy && aAff) {
-    aCopy.addEventListener('click', () => {
-      navigator.clipboard.writeText(aAff.value).then(() => {
+    aCopy.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(aAff.value);
+        } else {
+          aAff.focus();
+          aAff.select();
+          if (!document.execCommand('copy')) throw new Error('Copy failed');
+        }
         aCopy.textContent = 'Copied!';
         setTimeout(() => { aCopy.textContent = 'Copy Link'; }, 2000);
-      });
+      } catch (_) {
+        if (aStatus) aStatus.textContent = 'Select the generated link and copy it manually.';
+      }
     });
   }
 
