@@ -854,3 +854,16 @@ img, svg {
 .btn-google:hover {
   background: var(--bg-sunken);
 }
+
+
+/* Clothing navigation addition: keep the full desktop nav usable without squeezing the action controls. */
+@media (min-width:1101px) and (max-width:1440px){
+ .nav-link{padding-left:8px;padding-right:8px;font-size:10px;letter-spacing:.08em}
+ .nav-search-container{max-width:150px}
+ .wishlist-btn,.account-btn{padding-left:8px;padding-right:8px;font-size:10px;gap:4px}
+}
+@media (min-width:992px) and (max-width:1100px){
+ .nav-links{display:none!important}
+ .mobile-menu-btn{display:flex!important}
+ .nav-search-container{display:none!important}
+}
