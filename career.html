@@ -128,9 +128,153 @@ html body header.worthsy-header.wx-header .worthsy-logo::after{content:"WORTHSY"
             <span>WORTHSY</span>
           </a>
           <ul class="nav-links">
+            <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="/shop.html" class="nav-link">Shop</a></li>
+            <li class="nav-item"><a href="/sneakerhead.html" class="nav-link">Sneakerhead</a></li>
+<li class="nav-item"><a href="/clothing.html" class="nav-link">Clothing</a></li>
             
-            
+            <li class="nav-item"><a href="/deals.html" class="nav-link">Deals</a></li>
+            <li class="nav-item"><a href="/brand.html" class="nav-link">Brand</a></li>
+            <li class="nav-item"><a href="/blog.html" class="nav-link">Blog</a></li>
+            <li class="nav-item"><a href="/about.html" class="nav-link">About</a></li>
+            <li class="nav-item"><a href="/career.html" class="nav-link active">Career</a></li>
+            <li class="nav-item"><a href="/contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="site-nav-right">
+          <button type="button" class="theme-toggle-btn" aria-label="Switch theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+          </button>
+          <a href="/shop.html" class="nav-cta-btn">
+            <span>Explore Shop</span>
+          </a>
+          <button type="button" class="mobile-menu-btn" aria-label="Open mobile menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+      
+      <nav class="mobile-nav-drawer" aria-label="Mobile Navigation">
+        <div class="mobile-nav-links">
+          <a href="/" class="mobile-nav-link">Home</a>
+          <a href="/shop.html" class="mobile-nav-link">Shop & Picks</a>
+          <a href="/sneakerhead.html" class="mobile-nav-link">Sneakerhead Vault</a>
+<a href="/clothing.html" class="mobile-nav-link">Clothing</a>
           
+          <a href="/deals.html" class="mobile-nav-link">Deals & Offers</a>
+          <a href="/brand.html" class="mobile-nav-link">Brands</a>
+          <a href="/blog.html" class="mobile-nav-link">Blog</a>
+          <a href="/about.html" class="mobile-nav-link">About Worthsy</a>
+          <a href="/career.html" class="mobile-nav-link">Careers</a>
+          <a href="/contact.html" class="mobile-nav-link">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="site-container">
+
+    <section class="page-hero">
+      <div class="hud-label" style="margin-bottom:0.75rem;">
+        <span>01 / JOIN THE TEAM</span> · <span>OPEN INITIATIVES</span>
+      </div>
+      <h1>Make discovery<br>better with us.</h1>
+      <p style="max-width:34rem; margin:0 auto; color:var(--muted); font-size:1.05rem;">
+        Interested in product curation, modern front-end design, editorial writing, or partnerships? Tell us about yourself below.
+      </p>
+    </section>
+
+    <!-- SECTION EYEBROW -->
+    <div class="section-eyebrow">
+      <div class="hud-label">
+        <span class="hud-num">01</span><span class="hud-slash">/</span>Applicant Application
+      </div>
+      <div class="hud-label">
+        Direct Email Transmission
+      </div>
+    </div>
+
+    <section class="form-container">
+      <form id="applicationForm" action="https://script.google.com/macros/s/AKfycbxyVkMNeZ3939DrZ-_YgvKG-no8MNvKwsUrr0HLF_GBW8sy7VHFAfhWSJ0_mTiHW9qZow/exec" method="POST">
+        <input type="hidden" name="form_type" value="career">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="name">Full Name *</label>
+            <input id="name" name="name" required placeholder="Your name">
+          </div>
+          <div class="form-field">
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" required placeholder="you@domain.com">
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 ...">
+          </div>
+          <div class="form-field">
+            <label for="role">Area of Interest *</label>
+            <select id="role" name="role" required>
+              <option value="">Select an area</option>
+              <option>Content & Blogging</option>
+              <option>Marketing & Social Media</option>
+              <option>Web Development & Design</option>
+              <option>Affiliate & Brand Partnerships</option>
+              <option>Internship</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="location">Current Location</label>
+            <input id="location" name="location" placeholder="City, State">
+          </div>
+          <div class="form-field">
+            <label for="portfolio">CV / Portfolio Link</label>
+            <input id="portfolio" name="resume_link" type="url" placeholder="https://...">
+          </div>
+          <div class="form-field full">
+            <label for="message">Tell Us About Yourself *</label>
+            <textarea id="message" name="message" required placeholder="Your background, skills, and why you'd like to work with WORTHSY..."></textarea>
+          </div>
+          <div class="form-field full" style="flex-direction:row; align-items:flex-start; gap:0.5rem;">
+            <input type="checkbox" id="consent" required style="width:auto; margin-top:3px;">
+            <label for="consent" style="text-transform:none; font-family:var(--font-sans); font-size:0.85rem; color:var(--muted);">
+              I agree that WORTHSY may use the provided details to review my application.
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <button class="btn-primary" type="submit">Submit Application ↗</button>
+          <p style="font-size:0.8rem; color:var(--faint); margin-top:0.75rem;">
+            Your application will be securely submitted to WORTHSY for review. You will receive an on-screen confirmation after submission.
+          </p>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:1rem;">
+          <img src="worthsy-logo.svg" alt="" style="height:24px; width:24px; border-radius:50%;">
+          <span style="font-family:var(--font-display); font-weight:800; font-size:16px;">WORTHSY</span>
+        </div>
+        <p style="font-size:0.875rem; color:var(--muted); line-height:1.6; max-width:20rem;">
+          Curated shopping and affiliate product discovery founded by Atishay Jain.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Navigation</h4>
+        <ul class="footer-col-links">
+          <li><a href="/" class="footer-link">Home</a></li>
+          <li><a href="/shop.html" class="footer-link">Shop Picks</a></li>
+          <li><a href="/sneakerhead.html" class="footer-link">Sneakerhead</a></li>
+          <li><a href="/deals.html" class="footer-link">Deals</a></li>
         </ul>
       </div>
 
