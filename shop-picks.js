@@ -6,6 +6,8 @@ if(!grid||!search)return;
 var params=new URLSearchParams(location.search),initialQuery=params.get('q')||'',activePlatform=(params.get('platform')||'all').toLowerCase();
 var platformNames={all:'All platforms',amazon:'Amazon',flipkart:'Flipkart',clickbank:'ClickBank',awin:'Awin',shopify:'Shopify'};
 search.value=initialQuery;
+document.querySelectorAll('.shop-subnav a[data-platform]').forEach(function(a){if(a.dataset.platform===activePlatform){a.setAttribute('aria-current','page');a.classList.add('is-active');}});
+var sorterStyle=document.createElement('style');sorterStyle.textContent='.shop-subnav a.platform-filter-link.is-active{background:#111!important;color:#fff!important;text-decoration:none!important}.shop-subnav a.platform-filter-link{cursor:pointer}';document.head.appendChild(sorterStyle);
 var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 function validAffiliate(p){
  var platform=String(p.platform||'').toLowerCase(),url=String(p.link||p.amazonUrl||'');
