@@ -105,3 +105,8 @@ body:not(.admin-page):not(.worthsy-search-screen){padding-top:159px!important}
 body.worthsy-search-screen{padding-top:159px!important}
 @media(max-width:900px){body.worthsy-search-screen{padding-top:150px!important}}
 @media(max-width:640px){body.worthsy-search-screen{padding-top:128px!important}}
+
+/* Remove the duplicate small search field from the shared subnavigation */
+.shop-header .shop-subnav{justify-content:flex-start!important}
+.shop-header .shop-subnav nav{flex:1 1 auto!important;width:100%!important;max-width:100%!important}
+.shop-header .shop-subnav .header-search{display:none!important}
