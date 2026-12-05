@@ -100,3 +100,8 @@ body:not(.admin-page):not(.worthsy-search-screen){padding-top:159px!important}
  .search-cancel{font-size:11px!important}
  .search-overlay-body{min-height:calc(100vh - 188px)!important}
 }
+
+/* Search page spacing under the fixed global navigation */
+body.worthsy-search-screen{padding-top:159px!important}
+@media(max-width:900px){body.worthsy-search-screen{padding-top:150px!important}}
+@media(max-width:640px){body.worthsy-search-screen{padding-top:128px!important}}
