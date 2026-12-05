@@ -871,7 +871,7 @@ img, svg {
 }
 
 /* Shared product-card wishlist heart: consistent across WORTHSY catalogues */
-.wsy-heart-wishlist{width:38px!important;height:38px!important;min-width:38px;padding:0!important;display:inline-grid;place-items:center;border:1px solid #e5e5e5!important;border-radius:50%!important;background:rgba(255,255,255,.97)!important;color:#171719!important;font:400 23px/1 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 2px 10px #00000012;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.wsy-heart-wishlist,.product-actions .wsy-heart-wishlist{width:38px!important;height:38px!important;min-width:38px;padding:0!important;display:inline-grid;place-items:center;border:1px solid #e5e5e5!important;border-radius:50%!important;background:rgba(255,255,255,.97)!important;color:#171719!important;font:400 23px/1 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 2px 10px #00000012;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
 .wsy-heart-wishlist:hover{transform:scale(1.1);background:#171719!important;color:#fff!important;border-color:#171719!important;box-shadow:0 5px 15px #0002}
 .wsy-heart-wishlist.active,.wsy-heart-wishlist.is-saved{background:#171719!important;color:#fff!important;border-color:#171719!important;animation:wsy-heart-pop .34s cubic-bezier(.2,.8,.2,1)}
 .wsy-heart-wishlist:active{transform:scale(.9)}
