@@ -25,9 +25,19 @@
    if(['partners','about','contact'].includes(label))a.remove();
   });
  }
+ function removeCareerContactLinks(){
+  document.querySelectorAll('nav a, .nav-links a, .mobile-nav-links a, #worthsy-modern-sidebar a, header a').forEach(a=>{
+   const label=(a.textContent||'').trim().replace(/\\s+/g,' ').toLowerCase();
+   const href=(a.getAttribute('href')||'').split(/[?#]/)[0].toLowerCase();
+   if(['career','careers','contact'].includes(label) || /\\/(career|careers|contact)(\\.html)?$/.test(href)) a.remove();
+  });
+ }
  function init(){
   installMotionAssets();
   removeHeaderLinks();
+  removeCareerContactLinks();
+  const navObserver=new MutationObserver(()=>{removeHeaderLinks();removeCareerContactLinks();});
+  navObserver.observe(document.documentElement,{childList:true,subtree:true});
   const header=document.querySelector('header.worthsy-header.wx-header');
   if(header){new MutationObserver(removeHeaderLinks).observe(header,{childList:true,subtree:true});}
   document.addEventListener('click',(event)=>{
