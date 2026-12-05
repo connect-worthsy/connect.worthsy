@@ -45,3 +45,58 @@ body.worthsy-search-screen{padding-top:0!important;margin:0!important}
 
 .worthsy-search-screen #uniSearchBtn{display:none!important}
 
+
+/* Shared larger navigation and footer sizing */
+.announcement-bar{height:32px!important}
+.shop-header{top:32px!important}
+.shop-header .shop-header-main{height:82px!important;padding:0 clamp(22px,5vw,72px)!important;gap:30px!important}
+.shop-header .shop-brand{font-size:18px!important;gap:11px!important}
+.shop-header .shop-brand img{width:45px!important;height:45px!important}
+.shop-header .shop-nav{gap:clamp(26px,3.2vw,46px)!important}
+.shop-header .shop-nav a{font-size:11px!important;letter-spacing:.1em!important}
+.shop-header .shop-actions .icon-action,.shop-header .shop-actions .mobile-menu-btn{width:44px!important;height:44px!important;font-size:22px!important}
+.shop-header .shop-actions .icon-action svg,.shop-header .shop-actions .mobile-menu-btn svg{width:22px!important;height:22px!important}
+.shop-header .shop-subnav{height:45px!important;padding:0 clamp(22px,5vw,72px)!important}
+.shop-header .shop-subnav nav{gap:clamp(20px,2.8vw,42px)!important}
+.shop-header .shop-subnav a{font-size:10px!important}
+.shop-header .header-search{width:220px!important}
+.shop-header .header-search input{font-size:12px!important}
+body:not(.admin-page):not(.worthsy-search-screen){padding-top:159px!important}
+.brand-strip-pills a{font-size:14px!important;font-weight:800;color:#252321!important;text-decoration:none!important;letter-spacing:.03em;transition:color .2s,transform .2s}
+.brand-strip-pills a:hover,.brand-strip-pills a:focus-visible{color:#f04e36!important;text-decoration:underline!important;text-underline-offset:5px}
+.search-overlay-header{position:sticky!important;top:159px!important;z-index:1100!important;height:72px!important;max-width:1260px;margin:0 auto!important;padding:0 clamp(18px,3.7vw,54px)!important;display:grid!important;grid-template-columns:minmax(0,1fr) 92px!important;gap:20px!important;background:#fff!important;border-bottom:1px solid #eee}
+.search-overlay-form{width:100%;min-width:0}
+.search-overlay-form .search-submit{position:static!important;right:auto!important;top:auto!important;flex:0 0 36px!important}
+.worthsy-search-screen{padding-top:159px!important}
+@media(max-width:900px){
+ .shop-header .shop-header-main{height:76px!important;padding:0 22px!important;gap:18px!important}
+ .shop-header .shop-brand{font-size:16px!important}.shop-header .shop-brand img{width:41px!important;height:41px!important}
+ .shop-header .shop-nav{gap:22px!important}.shop-header .shop-nav a{font-size:10px!important}
+ .shop-header .shop-subnav{height:42px!important;padding:0 22px!important}
+ body:not(.admin-page):not(.worthsy-search-screen){padding-top:150px!important}
+ .search-overlay-header{top:150px!important}
+ .worthsy-search-screen{padding-top:150px!important}
+}
+@media(max-width:640px){
+ .announcement-bar{height:28px!important}
+ .shop-header{top:28px!important}
+ .shop-header .shop-header-main{height:62px!important;padding:0 13px!important;gap:8px!important}
+ .shop-header .shop-brand{font-size:15px!important;gap:7px!important}
+ .shop-header .shop-brand img{width:35px!important;height:35px!important}
+ .shop-header .shop-nav{display:none!important}
+ .shop-header .shop-actions{gap:0!important}
+ .shop-header .shop-actions .icon-action,.shop-header .shop-actions .mobile-menu-btn{width:36px!important;height:38px!important;font-size:19px!important}
+ .shop-header .shop-subnav{height:38px!important;padding:0 13px!important;gap:12px!important}
+ .shop-header .shop-subnav nav{gap:19px!important;max-width:calc(100% - 38px)!important}
+ .shop-header .shop-subnav a{font-size:9px!important}
+ .shop-header .header-search{width:20px!important;flex:0 0 20px!important}
+ .shop-header .header-search input{display:none}
+ .body:not(.admin-page):not(.worthsy-search-screen){padding-top:128px!important}
+ body:not(.admin-page):not(.worthsy-search-screen){padding-top:128px!important}
+ .search-overlay-header{top:128px!important;height:60px!important;grid-template-columns:minmax(0,1fr) 58px!important;gap:10px!important;padding:0 12px!important}
+ .worthsy-search-screen{padding-top:128px!important}
+ .search-overlay-form{height:42px!important}
+ .search-overlay-form input{font-size:12px!important}
+ .search-cancel{font-size:11px!important}
+ .search-overlay-body{min-height:calc(100vh - 188px)!important}
+}
