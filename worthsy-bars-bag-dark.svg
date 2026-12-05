@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Worthsy">
+<rect width="256" height="256" rx="58" fill="#0a0a0a"/>
+<path d="M104 84 V76 a24 24 0 0 1 48 0 V84" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<path fill="#ffffff" d="M74 92 H182 a10 10 0 0 1 10 9 L202 198 a12 12 0 0 1 -12 14 H66 a12 12 0 0 1 -12 -14 L64 101 a10 10 0 0 1 10 -9 Z"/>
+<g fill="#0a0a0a" transform="translate(128 154) scale(0.5) translate(-131 -134)">
+<rect x="40" y="64" width="30" height="140" rx="15"/><rect x="78" y="124" width="30" height="80" rx="15"/><rect x="116" y="89" width="30" height="115" rx="15"/><rect x="154" y="124" width="30" height="80" rx="15"/><rect x="192" y="64" width="30" height="140" rx="15"/>
+</g></svg>
