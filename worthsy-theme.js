@@ -441,7 +441,17 @@
           link: btn.dataset.wishlistLink || (card && card.dataset.href ? card.dataset.href : window.location.href),
           platform: btn.dataset.wishlistPlatform || 'Verified Store'
         };
-        toggleWishlist(product);
+        const added = toggleWishlist(product);
+        document.querySelectorAll('[data-wishlist-id]').forEach(control => {
+          if (control.dataset.wishlistId !== product.id) return;
+          control.setAttribute('aria-pressed', added ? 'true' : 'false');
+          control.classList.toggle('is-saved', added);
+          if (control.classList.contains('sneaker-save') || control.classList.contains('wsy-result-save')) control.textContent = added ? '♥' : '♡';
+          else if (control.classList.contains('clothing-wishlist')) control.textContent = added ? '✓ In Wishlist' : '♡ Wishlist';
+          else if (control.classList.contains('product-save-detail')) control.textContent = added ? '✓ Saved to wishlist' : '♡ Save to wishlist';
+          else control.textContent = added ? '✓ Saved' : '♡ Save';
+        });
+        document.dispatchEvent(new CustomEvent('worthsy:wishlist-changed', { detail: { id: product.id, saved: added } }));
       }
     });
   });
