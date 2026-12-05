@@ -25,3 +25,31 @@ html{scroll-padding-top:132px}body.storefront-home{background:#fff;color:#171717
 .collection-caption{color:#26211d}
 @media(max-width:700px){.collection-banner{min-height:580px;height:auto}.collection-fashion-art svg{width:100%;height:62%;right:-4%;top:38%}.collection-wash{background:linear-gradient(180deg,rgba(245,214,200,.99) 0%,rgba(245,214,200,.93) 45%,rgba(245,214,200,.12) 100%)}.collection-copy{left:25px;right:25px;top:32%;max-width:350px}.collection-copy h2{font-size:45px}.collection-caption{right:16px;bottom:14px}}
 @media(prefers-reduced-motion:reduce){.fashion-piece,.fashion-spark{animation:none!important}}
+
+/* Fashion editorial banner */
+.collection-banner{min-height:430px;height:39vw;max-height:540px;background:#171614;isolation:isolate}
+.collection-fashion-art{position:absolute;inset:0 0 0 40%;overflow:hidden;background:#d2c7bc}
+.collection-fashion-art::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#171614 0%,rgba(23,22,20,.45) 18%,transparent 53%),linear-gradient(0deg,rgba(15,14,13,.35),transparent 28%)}
+.fashion-photo{position:absolute;overflow:hidden;box-shadow:0 22px 65px #0003}
+.fashion-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.82);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.collection-banner:hover .fashion-photo img{transform:scale(1.045)}
+.fashion-photo-main{inset:-3% 9% -3% 8%;animation:editorial-pan 17s ease-in-out infinite alternate}
+.fashion-photo-detail{width:27%;height:54%;right:4%;top:9%;transform:rotate(4deg);z-index:1;animation:editorial-float 7s ease-in-out infinite}
+.fashion-photo-accent{width:24%;height:44%;right:8%;bottom:5%;transform:rotate(-5deg);z-index:1;animation:editorial-float 8s ease-in-out -3s infinite}
+.fashion-sticker{position:absolute;z-index:3;right:34%;top:12%;width:88px;height:88px;border-radius:50%;display:grid;place-content:center;text-align:center;background:#f04e36;color:#fff;font-size:11px;font-weight:800;line-height:1.05;letter-spacing:.06em;transform:rotate(10deg);animation:sticker-bob 5s ease-in-out infinite}
+.fashion-sticker b{font-size:17px;margin-top:4px}
+.fashion-ticker{position:absolute;z-index:3;left:0;right:0;bottom:0;height:30px;overflow:hidden;background:#f4f0e9;color:#171614;display:flex;align-items:center;font-size:9px;font-weight:800;letter-spacing:.16em;white-space:nowrap}
+.fashion-ticker span{animation:ticker-scroll 24s linear infinite}
+.collection-wash{background:linear-gradient(90deg,#171614 0%,#171614 32%,rgba(23,22,20,.92) 41%,rgba(23,22,20,.35) 54%,transparent 72%);z-index:2}
+.collection-copy{z-index:3;left:max(6vw,36px);max-width:420px}
+.collection-copy .eyebrow{color:#f3a48d}
+.collection-copy h2{font-size:clamp(46px,5.4vw,72px);line-height:.93;letter-spacing:-.075em}
+.collection-copy>p:not(.eyebrow){color:#eee9e1}
+.collection-copy .button-light{background:#f4f0e9;color:#171614!important}
+.collection-caption{z-index:3;color:#fff;bottom:38px}
+@keyframes editorial-pan{from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.12) translateX(1.5%)}}
+@keyframes editorial-float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes sticker-bob{0%,100%{translate:0 0;rotate:8deg}50%{translate:0 -8px;rotate:14deg}}
+@keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.collection-banner{min-height:620px;height:auto}.collection-fashion-art{inset:34% 0 0 0}.fashion-photo-main{inset:0 8% 7% 8%}.fashion-photo-detail{width:31%;height:43%;right:3%;top:4%}.fashion-photo-accent{width:30%;height:39%;right:7%;bottom:9%}.fashion-sticker{width:68px;height:68px;right:12%;top:13%;font-size:9px}.collection-copy{left:24px;right:22px;top:25%;max-width:350px}.collection-copy h2{font-size:49px}.collection-wash{background:linear-gradient(180deg,#171614 0%,#171614 34%,rgba(23,22,20,.65) 54%,transparent 75%)}}
+@media(prefers-reduced-motion:reduce){.fashion-photo-main,.fashion-photo-detail,.fashion-photo-accent,.fashion-sticker,.fashion-ticker span{animation:none!important}}
