@@ -1,7 +1,7 @@
 /* WORTHSY Amazon-first catalogue */
 (function(){'use strict';
  var grid=document.getElementById('featuredGrid'),count=document.getElementById('productCount'),search=document.getElementById('productSearch'),status=document.getElementById('searchStatus'),clear=document.getElementById('clearSearch'),more=document.getElementById('shopLoadMore'),category=document.getElementById('shopCategory'),sort=document.getElementById('shopSort'),heading=document.getElementById('featuredHeading'),pageSize=24,limit=24,all=[],filtered=[];
- if(!grid||!search)return;
+ if(!grid||!search)return; var initialQuery=new URLSearchParams(location.search).get('q')||''; search.value=initialQuery;
  var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
  function amazon(url){try{var u=new URL(url);return (u.hostname==='amazon.in'||u.hostname==='www.amazon.in')&&u.searchParams.get('tag')==='worthsy0d-21';}catch(e){return false;}}
  function image(p){return Array.isArray(p.images)?(p.images.find(Boolean)||''):p.image||p.imageUrl||p.fallback_image||'';}
