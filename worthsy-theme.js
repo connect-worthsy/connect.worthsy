@@ -197,7 +197,7 @@
       const isIn = items.some(x => x.id === id);
       btn.classList.toggle('active', isIn);
       btn.classList.toggle('is-saved', isIn);
-      if (btn.classList.contains('sneaker-save') || btn.classList.contains('clothing-wishlist')) {
+      if (btn.classList.contains('sneaker-save') || btn.classList.contains('clothing-wishlist') || btn.classList.contains('wsy-heart-wishlist') || btn.classList.contains('product-save') || btn.classList.contains('similar-wishlist') || btn.classList.contains('product-save-detail')) {
         btn.textContent = isIn ? '♥' : '♡';
         btn.setAttribute('aria-label', isIn ? 'Remove from wishlist' : 'Add to wishlist');
         btn.setAttribute('title', isIn ? 'Remove from wishlist' : 'Add to wishlist');
@@ -205,6 +205,7 @@
       } else {
         btn.textContent = isIn ? '✓ In Wishlist' : '♡ Wishlist';
       }
+      btn.setAttribute('aria-pressed', isIn ? 'true' : 'false');
     });
   }
 
@@ -318,7 +319,7 @@
         } else if (control.classList.contains('clothing-modal-wishlist')) {
           control.textContent = added ? '✓ In Wishlist' : '♡ Add to Wishlist';
         } else if (control.classList.contains('product-save-detail')) {
-          control.textContent = added ? '✓ Saved to wishlist' : '♡ Save to wishlist';
+          control.textContent = added ? '♥' : '♡';
         } else {
           control.textContent = added ? '✓ Saved' : '♡ Save';
         }
