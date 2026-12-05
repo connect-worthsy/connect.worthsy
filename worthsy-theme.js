@@ -270,6 +270,49 @@
     get: getWishlist
   };
 
+  // Install the product-save handler immediately, not inside DOMContentLoaded.
+  // Product grids are rendered asynchronously, so delegation on document is required.
+  if (!window.__worthsyWishlistClickBound) {
+    window.__worthsyWishlistClickBound = true;
+    document.addEventListener('click', function(e) {
+      const target = e.target instanceof Element ? e.target : e.target && e.target.parentElement;
+      const btn = target && target.closest('[data-wishlist-add]');
+      if (!btn || btn.disabled) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const card = btn.closest('[data-product-name], [data-product-index], .card, .product-card, .store-product, .sneaker-card');
+      const product = {
+        id: String(btn.dataset.wishlistId || (card && (card.dataset.productName || card.dataset.productIndex)) || ('item_' + Date.now())),
+        name: btn.dataset.wishlistName || (card && card.querySelector('h3, .product-name') ? card.querySelector('h3, .product-name').textContent.trim() : 'Saved Item'),
+        brand: btn.dataset.wishlistBrand || (card && card.querySelector('.brand-name, .product-brand-word') ? card.querySelector('.brand-name, .product-brand-word').textContent.trim() : 'Curated'),
+        price: btn.dataset.wishlistPrice || (card && card.querySelector('.product-price') ? card.querySelector('.product-price').textContent.trim() : ''),
+        image: btn.dataset.wishlistImage || (card && card.querySelector('img') ? card.querySelector('img').src : ''),
+        link: btn.dataset.wishlistLink || (card && card.dataset.href ? card.dataset.href : window.location.href),
+        platform: btn.dataset.wishlistPlatform || 'Verified Store'
+      };
+
+      const added = toggleWishlist(product);
+      document.querySelectorAll('[data-wishlist-id]').forEach(function(control) {
+        if (control.dataset.wishlistId !== product.id) return;
+        control.setAttribute('aria-pressed', added ? 'true' : 'false');
+        control.classList.toggle('active', added);
+        control.classList.toggle('is-saved', added);
+        if (control.classList.contains('sneaker-save') || control.classList.contains('wsy-result-save') || control.classList.contains('similar-wishlist')) {
+          control.textContent = added ? '♥' : '♡';
+        } else if (control.classList.contains('clothing-wishlist') || control.classList.contains('clothing-modal-wishlist')) {
+          control.textContent = added ? '✓ In Wishlist' : '♡ Add to Wishlist';
+        } else if (control.classList.contains('product-save-detail')) {
+          control.textContent = added ? '✓ Saved to wishlist' : '♡ Save to wishlist';
+        } else {
+          control.textContent = added ? '✓ Saved' : '♡ Save';
+        }
+      });
+      document.dispatchEvent(new CustomEvent('worthsy:wishlist-changed', { detail: { id: product.id, saved: added } }));
+    }, true);
+  }
+
   // ==========================================================================
   // 4. GOOGLE LOGIN & ACCOUNT SECTION
   // ==========================================================================
@@ -427,33 +470,7 @@
       });
     });
 
-    // Bind any card wishlist clicks via delegation
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-wishlist-add]');
-      if (btn) {
-        const card = btn.closest('[data-product-name], [data-product-index], .card, .product-card');
-        const product = {
-          id: btn.dataset.wishlistId || (card ? card.dataset.productName || card.dataset.productIndex : 'item_' + Date.now()),
-          name: btn.dataset.wishlistName || (card && card.querySelector('h3, .product-name') ? card.querySelector('h3, .product-name').textContent.trim() : 'Saved Item'),
-          brand: btn.dataset.wishlistBrand || (card && card.querySelector('.brand-name, .product-brand-word') ? card.querySelector('.brand-name, .product-brand-word').textContent.trim() : 'Curated'),
-          price: btn.dataset.wishlistPrice || (card && card.querySelector('.product-price') ? card.querySelector('.product-price').textContent.trim() : ''),
-          image: btn.dataset.wishlistImage || (card && card.querySelector('img') ? card.querySelector('img').src : ''),
-          link: btn.dataset.wishlistLink || (card && card.dataset.href ? card.dataset.href : window.location.href),
-          platform: btn.dataset.wishlistPlatform || 'Verified Store'
-        };
-        const added = toggleWishlist(product);
-        document.querySelectorAll('[data-wishlist-id]').forEach(control => {
-          if (control.dataset.wishlistId !== product.id) return;
-          control.setAttribute('aria-pressed', added ? 'true' : 'false');
-          control.classList.toggle('is-saved', added);
-          if (control.classList.contains('sneaker-save') || control.classList.contains('wsy-result-save')) control.textContent = added ? '♥' : '♡';
-          else if (control.classList.contains('clothing-wishlist')) control.textContent = added ? '✓ In Wishlist' : '♡ Wishlist';
-          else if (control.classList.contains('product-save-detail')) control.textContent = added ? '✓ Saved to wishlist' : '♡ Save to wishlist';
-          else control.textContent = added ? '✓ Saved' : '♡ Save';
-        });
-        document.dispatchEvent(new CustomEvent('worthsy:wishlist-changed', { detail: { id: product.id, saved: added } }));
-      }
-    });
+    // Wishlist click handling is installed immediately above the initializer.
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializeWorthsy, { once: true });
