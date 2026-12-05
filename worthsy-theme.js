@@ -125,43 +125,29 @@
     saveWishlist([]);
   }
 
+  function wishlistAmazonUrl(item) {
+    const raw = item.link || item.affiliateLink || item.url || item.href || item.amazonUrl || '';
+    try {
+      const url = new URL(raw, window.location.href);
+      if ((url.hostname === 'amazon.in' || url.hostname === 'www.amazon.in') && url.searchParams.get('tag') === 'worthsy0d-21') return url.href;
+    } catch (e) {}
+    const name = String(item.name || item.title || '').trim();
+    return name ? 'https://www.amazon.in/s?' + new URLSearchParams({k:name,tag:'worthsy0d-21'}).toString() : '';
+  }
+
   function openAllWishlistInTabs() {
     const items = getWishlist();
     if (!items.length) {
       alert('Your wishlist is empty. Browse products and add items to your wishlist first.');
       return;
     }
-
-    // Use the exact stored URL for each saved product and call window.open
-    // directly during this click gesture (no blank tabs, timers or redirects).
-    const urls = items.map(item => {
-      const raw = item.link || item.affiliateLink || item.url || item.href ||
-        item.amazonUrl || item.productUrl || '';
-      try {
-        const url = new URL(raw, window.location.href);
-        if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
-      } catch (e) {}
-      // Keep each saved product distinct even if an older wishlist entry
-      // was saved without a direct URL.
-      const name = String(item.name || item.title || '').trim();
-      return name
-        ? 'https://www.amazon.in/s?' + new URLSearchParams({k: name, tag: 'worthsy0d-21'}).toString()
-        : '';
-    });
-
-    let opened = 0;
-    let blocked = 0;
-    urls.forEach(url => {
+    let opened = 0, blocked = 0;
+    items.forEach(item => {
+      const url = wishlistAmazonUrl(item);
       if (!url) { blocked++; return; }
-      const tab = window.open(url, '_blank');
-      if (tab) opened++;
-      else blocked++;
+      if (window.open(url, '_blank')) opened++; else blocked++;
     });
-
-    if (blocked) {
-      alert(opened + ' of ' + items.length + ' wishlist product tabs opened. ' +
-        blocked + ' were blocked or had no product name. Allow pop-ups for worthsy.in, then click the button again.');
-    }
+    if (blocked) alert(opened + ' of ' + items.length + ' Amazon wishlist pages opened. ' + blocked + ' were blocked or had no product name. Allow pop-ups, then try again.');
   }
 
   function updateWishlistUI() {
@@ -177,22 +163,22 @@
       if (!items.length) {
         body.innerHTML = `
           <div style="text-align:center; padding:3rem 1rem; color:var(--muted); font-family:var(--font-mono); font-size:12px;">
-            Your wishlist is empty.<br>Browse Shop or Sneakerhead and save items here.
+            Your wishlist is empty.<br>Browse the WORTHSY edit and save Amazon finds here.
           </div>
         `;
       } else {
         body.innerHTML = items.map(item => `
           <div class="wishlist-row" data-item-id="${escapeHTML(item.id)}">
-            <img src="${escapeHTML(item.image || 'worthsy-logo.svg')}" alt="${escapeHTML(item.name)}" onerror="this.src='worthsy-logo.svg'">
+            <img src="${escapeHTML(item.image || 'worthsy-bars-bag-dark.svg')}" alt="${escapeHTML(item.name)}" onerror="this.src='worthsy-bars-bag-dark.svg'">
             <div class="wishlist-row-info">
               <div class="wishlist-row-title">${escapeHTML(item.name)}</div>
               <div class="wishlist-row-meta">
-                <span>${escapeHTML(item.brand || 'Brand')}</span> · 
-                <span style="color:var(--ink-strong); font-weight:700;">${escapeHTML(item.price || 'Check price')}</span> · 
-                <span style="text-transform:uppercase;">${escapeHTML(item.platform || 'Partner')}</span>
+                <span>${escapeHTML(item.brand || 'Brand')}</span> ·
+                <span style="color:var(--ink-strong); font-weight:700;">See current price on Amazon</span> ·
+                <span style="text-transform:uppercase;">Amazon India</span>
               </div>
             </div>
-            <a href="${escapeHTML(item.link || '#')}" target="_blank" rel="noopener" class="btn-card-wishlist" style="padding:4px 6px; font-size:9px;">View ↗</a>
+            <a href="${escapeHTML(wishlistAmazonUrl(item))}" target="_blank" rel="sponsored nofollow noopener" class="btn-card-wishlist" style="padding:4px 6px; font-size:9px;">View ↗</a>
             <button type="button" class="wishlist-remove-btn" data-remove-id="${escapeHTML(item.id)}" title="Remove from wishlist">✕</button>
           </div>
         `).join('');
@@ -223,7 +209,7 @@
       <div class="drawer-content">
         <div class="drawer-head">
           <div class="hud-label" style="font-weight:800; font-size:12px;">
-            YOUR MULTI-PLATFORM WISHLIST (<span id="wishlistCountDrawer">0</span>)
+            YOUR WORTHSY WISHLIST (<span id="wishlistCountDrawer">0</span>)
           </div>
           <button type="button" id="closeWishlistDrawer" style="background:none; border:none; cursor:pointer; font-size:18px; color:var(--ink-strong);">✕</button>
         </div>
@@ -232,11 +218,11 @@
         </div>
         <div class="drawer-foot">
           <button type="button" id="wishlistOpenAllBtn" class="btn-open-all-tabs">
-            PROCEED · OPEN ALL IN SEPARATE TABS ↗
+            OPEN ALL SAVED FINDS ↗
           </button>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <button type="button" id="clearWishlistBtn" style="background:none; border:none; color:var(--muted); font-family:var(--font-mono); font-size:11px; cursor:pointer; text-decoration:underline;">Clear list</button>
-            <span style="font-family:var(--font-mono); font-size:10px; color:var(--faint);">Opens each store in new tab</span>
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--faint);">Opens saved Amazon finds in new tabs</span>
           </div>
         </div>
       </div>
@@ -316,10 +302,10 @@
       <div class="modal-box">
         <button type="button" id="closeAccountModal" style="position:absolute; top:1rem; right:1rem; background:none; border:none; cursor:pointer; font-size:18px; color:var(--ink-strong);">✕</button>
         <div id="accountModalLoggedOut">
-          <div class="hud-label" style="margin-bottom:0.5rem;">WORTHSY MEMBER ACCOUNT</div>
+          <div class="hud-label" style="margin-bottom:0.5rem;">WORTHSY PROFILE</div>
           <h2 style="font-family:var(--font-display); font-size:1.6rem; font-weight:800; margin-bottom:1rem; color:var(--ink-strong);">Sign in to Worthsy</h2>
           <p style="font-size:13px; color:var(--muted); line-height:1.5; margin-bottom:1.5rem;">
-            Save your wishlist across devices, receive verified drop alerts, and manage affiliate preferences.
+            Use this profile area to review your WORTHSY activity. Wishlist items are stored in this browser.
           </p>
 
           <!-- GOOGLE SIGN IN BUTTON -->
@@ -339,7 +325,7 @@
             <input type="email" id="authEmail" required placeholder="Enter your email" style="border:1px solid var(--line-strong); background:var(--bg); color:var(--ink-strong); padding:10px 14px; font-size:13px; outline:none;">
             <input type="password" id="authPassword" required placeholder="Password" style="border:1px solid var(--line-strong); background:var(--bg); color:var(--ink-strong); padding:10px 14px; font-size:13px; outline:none;">
             <button type="submit" class="btn-primary" style="margin-top:0.5rem; width:100%; text-align:center;">
-              Sign In with Email
+              Continue with Email
             </button>
           </form>
           <p id="accountStatusMsg" style="font-family:var(--font-mono); font-size:11px; color:var(--muted); margin-top:0.75rem; text-align:center;"></p>
@@ -351,8 +337,8 @@
           <h3 id="userDisplayName" style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; margin-bottom:0.25rem; color:var(--ink-strong);">Member</h3>
           <p id="userEmailDisplay" style="font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-bottom:1.5rem;">user@example.com</p>
           <div style="padding:1rem; background:var(--bg-sunken); border:1px solid var(--line); margin-bottom:1.5rem; text-align:left;">
-            <div class="hud-label" style="font-size:10px; margin-bottom:4px;">SYNC STATUS</div>
-            <div style="font-size:12px; font-weight:600; color:var(--ink-strong);">✓ Wishlist &amp; Preferences Synced</div>
+            <div class="hud-label" style="font-size:10px; margin-bottom:4px;">SAVED ITEMS</div>
+            <div style="font-size:12px; font-weight:600; color:var(--ink-strong);">✓ Wishlist saved on this device</div>
           </div>
           <button type="button" id="btnSignOut" class="btn-secondary" style="width:100%;">
             Sign Out
@@ -474,33 +460,36 @@
     if (isCatalogueLoaded) return;
     Promise.all([
       fetch('/products.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []),
-      fetch('/sneakerhead-products.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
-    ]).then(([products, sneakersData]) => {
+      fetch('/sneakerhead-products.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch('/clothing-products.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => [])
+    ]).then(([products, sneakersData, clothing]) => {
       const sneakers = Array.isArray(sneakersData) ? sneakersData : (sneakersData && Array.isArray(sneakersData.products) ? sneakersData.products : []);
-      
-      const prodsFormatted = (Array.isArray(products) ? products : []).map(p => ({
+
+      const amazonOnly = p => { try { const u = new URL(p.link || p.amazonUrl || p.url || '', location.href); return (u.hostname === 'amazon.in' || u.hostname === 'www.amazon.in') && u.searchParams.get('tag') === 'worthsy0d-21'; } catch (e) { return false; } };
+      const prodsFormatted = (Array.isArray(products) ? products : []).filter(amazonOnly).map(p => ({
         id: 'prod_' + (p.link || p.name),
         name: p.name || 'Product',
         brand: p.brand || p.merchant || 'Curated',
         category: p.category || 'Shop',
-        price: p.price || '',
+        price: '',
         image: p.image || p.imageUrl || (Array.isArray(p.images) ? p.images[0] : ''),
         link: p.link || p.url || '',
-        platform: p.platform || 'Partner'
+        platform: 'Amazon India'
       }));
 
-      const sneakersFormatted = sneakers.map(s => ({
+      const sneakersFormatted = sneakers.filter(amazonOnly).map(s => ({
         id: 'snk_' + s.name,
         name: s.name || 'Sneaker',
         brand: s.brand || 'Sneakers',
         category: s.category || 'Sneakers',
-        price: s.price || '',
+        price: '',
         image: s.imageUrl || '',
         link: s.amazonUrl || ('https://www.amazon.in/s?k=' + encodeURIComponent(s.name) + '&tag=worthsy0d-21'),
         platform: s.amazonUrl ? 'Amazon India' : 'Amazon Search'
       }));
 
-      globalCatalogue = [...prodsFormatted, ...sneakersFormatted].filter(x => x.name);
+      const clothingFormatted = (Array.isArray(clothing) ? clothing : []).filter(amazonOnly).map(p => ({id:'cloth_'+(p.asin||p.link||p.name),name:p.name,brand:p.brand||'',category:p.category||'Clothing',image:Array.isArray(p.images)?p.images[0]:'',link:p.link,platform:'Amazon India'}));
+      globalCatalogue = [...prodsFormatted, ...sneakersFormatted, ...clothingFormatted].filter(x => x.name);
       isCatalogueLoaded = true;
     });
   }
@@ -546,7 +535,7 @@
     if (!matches.length) {
       dropdown.innerHTML = `
         <div style="padding:1rem; font-family:var(--font-mono); font-size:11px; color:var(--muted); text-align:center;">
-          No matching products found. Try "Nike", "Samba", or "Apple".
+          No matching finds. Try another product or category.
         </div>
       `;
       dropdown.style.display = 'block';
@@ -554,14 +543,14 @@
     }
 
     dropdown.innerHTML = matches.map((item, i) => `
-      <a href="${escapeHTML(item.link || '#')}" target="_blank" rel="noopener" class="suggestion-item" data-suggest-idx="${i}">
+      <a href="product.html?asin=${encodeURIComponent(item.name)}" class="suggestion-item" data-suggest-idx="${i}">
         <img src="${escapeHTML(item.image || 'worthsy-logo.svg')}" alt="" class="suggestion-thumb" onerror="this.src='worthsy-logo.svg'">
         <div class="suggestion-info">
           <div class="suggestion-title">${escapeHTML(item.name)}</div>
           <div class="suggestion-meta">
-            <span>${escapeHTML(item.brand)}</span> · 
-            <span>${escapeHTML(item.price || item.category)}</span> · 
-            <span style="color:var(--ink-strong); font-weight:700;">${escapeHTML(item.platform)} ↗</span>
+            <span>${escapeHTML(item.brand)}</span> ·
+            <span>${escapeHTML(item.category)}</span> ·
+            <span style="color:var(--ink-strong); font-weight:700;">Amazon affiliate link · paid link</span>
           </div>
         </div>
       </a>

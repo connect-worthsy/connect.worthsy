@@ -29,19 +29,19 @@
   });
   var mode=sort.value;
   if(mode==='name')visible.sort(function(a,b){return a.name.localeCompare(b.name);});
-  if(mode==='price-low'||mode==='price-high')visible.sort(function(a,b){var x=Number(String(a.price||'').replace(/[^0-9.]/g,''))||0;var y=Number(String(b.price||'').replace(/[^0-9.]/g,''))||0;return mode==='price-low'?x-y:y-x;});
+
   count.textContent=visible.length+' PICKS';
   status.textContent=q?'Results for “'+q+'”':activeCategory==='All'?'Curated Amazon India clothing':'Showing '+activeCategory;
   if(!visible.length){grid.innerHTML='<div class="clothing-empty">No clothing picks match that search. Try another category or keyword.</div>';return;}
   grid.innerHTML=visible.map(function(p,i){
    var img=(p.images&&p.images[0])||'';
-   var id='cloth_'+String(p.asin||p.id||p.link||p.name);
+   var id='wsy_'+String(p.asin||p.id||p.link||p.name);
    var saved=window.worthsyWishlist&&window.worthsyWishlist.get?window.worthsyWishlist.get():[];
    var inWishlist=saved.some(function(x){return x.id===id;});
    var link=affiliate(p.link);
    return '<article class="clothing-card" tabindex="0" role="group" data-index="'+i+'" aria-label="View '+esc(p.name)+'">'+
     '<div class="clothing-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.remove()">':'<span class="fallback">W</span>')+'</div>'+
-    '<button type="button" class="btn-card-wishlist clothing-wishlist" data-wishlist-add data-wishlist-id="'+esc(id)+'" data-wishlist-name="'+esc(p.name)+'" data-wishlist-brand="'+esc(p.brand)+'" data-wishlist-price="'+esc(p.price||'')+'" data-wishlist-image="'+esc(img)+'" data-wishlist-link="'+esc(link)+'" data-wishlist-platform="Amazon India">'+(inWishlist?'✓ In Wishlist':'♡ Wishlist')+'</button>'+
+    '<button type="button" class="btn-card-wishlist clothing-wishlist" data-wishlist-add data-wishlist-id="'+esc(id)+'" data-wishlist-name="'+esc(p.name)+'" data-wishlist-brand="'+esc(p.brand)+'" data-wishlist-price="" data-wishlist-image="'+esc(img)+'" data-wishlist-link="'+esc(link)+'" data-wishlist-platform="Amazon India">'+(inWishlist?'✓ In Wishlist':'♡ Wishlist')+'</button>'+
     '<div class="clothing-info"><span class="clothing-brand">'+esc(p.brand)+'</span><span class="clothing-name">'+esc(p.name)+'</span><span class="clothing-category">'+esc(p.category)+'</span><span class="clothing-open">VIEW DETAILS ↗</span></div></article>';
   }).join('');
  }
@@ -53,16 +53,17 @@
   document.getElementById('clothingModalBrand').textContent=p.brand+' · '+p.category;
   document.getElementById('clothingModalTitle').textContent=p.name;
   document.getElementById('clothingModalDescription').textContent=p.description||'Explore sizes, colours, product details and availability on Amazon India.';
-  document.getElementById('clothingModalPrice').textContent=p.price||'Check current price';
+  document.getElementById('clothingModalDetail').href='product.html?asin='+encodeURIComponent(p.asin||p.id||p.name);
+  document.getElementById('clothingModalPrice').textContent='See current price on Amazon';
   document.getElementById('clothingModalBuy').href=affiliate(p.link);
   var wish=document.getElementById('clothingModalWishlist');
   if(wish){
-   var wid='cloth_'+String(p.asin||p.id||p.link||p.name);
+   var wid='wsy_'+String(p.asin||p.id||p.link||p.name);
    var saved=window.worthsyWishlist&&window.worthsyWishlist.get?window.worthsyWishlist.get():[];
    wish.dataset.wishlistId=wid;
    wish.dataset.wishlistName=p.name||'Clothing pick';
    wish.dataset.wishlistBrand=p.brand||'WORTHSY';
-   wish.dataset.wishlistPrice=p.price||'';
+   wish.dataset.wishlistPrice='';
    wish.dataset.wishlistImage=img;
    wish.dataset.wishlistLink=affiliate(p.link);
    wish.dataset.wishlistPlatform='Amazon India';
