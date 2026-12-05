@@ -41,7 +41,7 @@
    var link=affiliate(p.link);
    return '<article class="clothing-card" tabindex="0" role="group" data-index="'+i+'" aria-label="View '+esc(p.name)+'">'+
     '<div class="clothing-image">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.remove()">':'<span class="fallback">W</span>')+'</div>'+
-    '<button type="button" class="btn-card-wishlist clothing-wishlist" data-wishlist-add data-wishlist-id="'+esc(id)+'" data-wishlist-name="'+esc(p.name)+'" data-wishlist-brand="'+esc(p.brand)+'" data-wishlist-price="" data-wishlist-image="'+esc(img)+'" data-wishlist-link="'+esc(link)+'" data-wishlist-platform="Amazon India">'+(inWishlist?'✓ In Wishlist':'♡ Wishlist')+'</button>'+
+    '<button type="button" class="btn-card-wishlist clothing-wishlist'+(inWishlist?' active is-saved':'')+'" data-wishlist-add data-wishlist-id="'+esc(id)+'" data-wishlist-name="'+esc(p.name)+'" data-wishlist-brand="'+esc(p.brand)+'" data-wishlist-price="" data-wishlist-image="'+esc(img)+'" data-wishlist-link="'+esc(link)+'" data-wishlist-platform="Amazon India" aria-label="'+(inWishlist?'Remove from wishlist':'Add to wishlist')+'" aria-pressed="'+(inWishlist?'true':'false')+'" title="'+(inWishlist?'Remove from wishlist':'Add to wishlist')+'">'+(inWishlist?'♥':'♡')+'</button>'+
     '<div class="clothing-info"><span class="clothing-brand">'+esc(p.brand)+'</span><span class="clothing-name">'+esc(p.name)+'</span><span class="clothing-category">'+esc(p.category)+'</span><span class="clothing-open">VIEW DETAILS ↗</span></div></article>';
   }).join('');
  }
