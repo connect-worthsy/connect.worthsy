@@ -422,7 +422,7 @@
       input.addEventListener('keydown', e => {
         if (e.key === 'Enter' && input.value.trim()) {
           e.preventDefault();
-          window.location.href = '/search.html?q=' + encodeURIComponent(input.value.trim());
+          const target = new URL('search.html', document.baseURI); target.searchParams.set('q', input.value.trim()); window.location.href = target.href;
         }
       });
     });
