@@ -877,3 +877,15 @@ img, svg {
 .wsy-heart-wishlist:active{transform:scale(.9)}
 @keyframes wsy-heart-pop{0%{transform:scale(.72)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.wsy-heart-wishlist{transition:none}.wsy-heart-wishlist.active,.wsy-heart-wishlist.is-saved{animation:none}}
+
+/* WORTHSY universal product wishlist control — consistent 40px heart */
+:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail){box-sizing:border-box!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;display:grid!important;place-items:center!important;padding:0!important;border:1px solid #e8e8e8!important;border-radius:50%!important;background:rgba(255,255,255,.97)!important;color:#171719!important;font:400 24px/1 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 3px 12px #00000018!important;cursor:pointer!important;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,border-color .2s,box-shadow .2s!important}
+:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail):hover{transform:scale(1.1);background:#171719!important;color:#fff!important;border-color:#171719!important;box-shadow:0 5px 16px #0002!important}
+:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail).active,:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail).is-saved{background:#171719!important;color:#fff!important;border-color:#171719!important;animation:wsy-heart-pop .34s cubic-bezier(.2,.8,.2,1)}
+:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail):active{transform:scale(.9)}
+.store-product,.product-card,.sneaker-card,.similar-card{position:relative}
+.store-product .product-save,.sneaker-card .sneaker-save,.similar-card .similar-wishlist{position:absolute!important;right:10px!important;top:10px!important;z-index:6!important}
+.product-card .wsy-heart-wishlist{position:absolute!important;right:10px!important;top:10px!important;z-index:6!important}
+.product-save-detail{display:grid!important;margin-top:16px!important}
+@keyframes wsy-heart-pop{0%{transform:scale(.72)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail){transition:none!important}:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail).active,:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail).is-saved{animation:none!important}}
