@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -86,79 +86,14 @@ img.site-logo-img,img.hero-watermark-logo,img[src*="worthsy-logo"],img[src*="wor
 </style>
 
 
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="worthsy-storefront.css?v=20261205-v1">
 </head>
-<body>
+<body class="worthsy-inner-page">
 
   <!-- SITE HEADER -->
-  <header class="site-nav">
-    <div class="site-container" style="border:none;">
-      <div class="site-nav-inner">
-        <div class="site-nav-left">
-          <a href="/" class="site-logo-link" aria-label="Worthsy Home"><img src="/worthsy-bars-bag-light.svg" data-light-src="/worthsy-bars-bag-light.svg" data-dark-src="/worthsy-bars-bag-dark.svg" alt="WORTHSY logo" class="site-logo-img"><span>WORTHSY</span></a>
-          <ul class="nav-links">
-            <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
-            <li class="nav-item"><a href="/shop.html" class="nav-link">Shop</a></li>
-            <li class="nav-item"><a href="/sneakerhead.html" class="nav-link">Sneakerhead</a></li>
-<li class="nav-item"><a href="/clothing.html" class="nav-link">Clothing</a></li>
-            
-            
-            <li class="nav-item"><a href="/brand.html" class="nav-link">Brand</a></li>
-            <li class="nav-item"><a href="/blog.html" class="nav-link">Blog</a></li>
-            <li class="nav-item"><a href="/about.html" class="nav-link">About</a></li>
-            
-            
-          </ul>
-        </div>
-        
-        <div class="site-nav-right">
-          <!-- UNIVERSAL SEARCH BAR -->
-          <div class="nav-search-container">
-            <input type="search" class="nav-search-input" placeholder="Search shoes, tech, brands..." aria-label="Universal search">
-            <div class="nav-search-suggestions"></div>
-          </div>
-
-          <!-- THEME TOGGLE -->
-          <button type="button" class="theme-toggle-btn" aria-label="Switch theme" title="Toggle Light/Dark Theme">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-          </button>
-
-          <!-- MULTI-PLATFORM WISHLIST BUTTON -->
-          <button type="button" class="wishlist-btn" id="worthsyWishlistBtn" aria-label="Open wishlist">
-            <span>♡ Wishlist</span> <span class="wishlist-badge" id="wishlistCount">0</span>
-          </button>
-
-          <!-- GOOGLE / EMAIL ACCOUNT BUTTON -->
-          <button type="button" class="account-btn" id="wst-account-open" aria-label="Account">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>Account</span>
-          </button>
-
-          <!-- MOBILE MENU BUTTON -->
-          <button type="button" class="mobile-menu-btn" aria-label="Open mobile menu" aria-expanded="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
-        </div>
-      </div>
-      
-      <!-- Mobile Drawer Menu -->
-      <nav class="mobile-nav-drawer" aria-label="Mobile Navigation">
-        <div class="mobile-nav-links">
-          <a href="/" class="mobile-nav-link">Home</a>
-          <a href="/shop.html" class="mobile-nav-link">Shop & Picks</a>
-          <a href="/sneakerhead.html" class="mobile-nav-link">Sneakerhead Vault</a>
-<a href="/clothing.html" class="mobile-nav-link">Clothing</a>
-          
-          
-          <a href="/brand.html" class="mobile-nav-link">Brands</a>
-          <a href="/blog.html" class="mobile-nav-link">Blog & Stories</a>
-          <a href="/about.html" class="mobile-nav-link">About Worthsy</a>
-          
-          <a href="/reviews.html" class="mobile-nav-link">Customer Reviews</a>
-          
-        </div>
-      </nav>
-    </div>
-  </header>
+  <div class="announcement-bar"><span>THE WORTHSY EDIT</span><span>Good style. Better finds. <a href="/#new-arrivals">Explore the edit&nbsp; ↗</a></span><span class="announcement-side">CURATED FOR EVERYDAY</span></div>
+<header class="shop-header"><div class="shop-header-main"><a class="shop-brand" href="/" aria-label="Worthsy home"><img src="/worthsy-bars-bag-light.svg" alt="" width="40" height="40"><span>WORTHSY</span></a><nav class="shop-nav" aria-label="Shop categories"><a href="/#new-arrivals">NEW IN</a><a href="/clothing.html">CLOTHING</a><a href="/sneakerhead.html">SNEAKERS</a><a href="/#collections">THE EDIT</a><a href="/brand.html">BRANDS</a></nav><div class="shop-actions"><button class="icon-action search-action" type="button" aria-label="Search" onclick="var s=this.closest('.shop-header').querySelector('.header-search');s.classList.toggle('open');if(s.classList.contains('open'))s.querySelector('input').focus()"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><button type="button" class="icon-action account-action" id="wst-account-open" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-1.5a7.5 7.5 0 0 1 15 0V21z"/></svg></button><button type="button" class="icon-action wishlist-action" id="worthsyWishlistBtn" aria-label="Open wishlist"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 10.4-8.8 10.4S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8.8 2.2Z"/></svg><span class="wishlist-badge" id="wishlistCount">0</span></button><a class="bag-action" href="/shop.html" aria-label="Explore shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a><button class="mobile-menu-btn" type="button" aria-label="Open mobile menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div><div class="shop-subnav"><nav aria-label="Shop shortcuts"><a href="/clothing.html">All clothing</a><a href="/clothing.html#clothingCategories">Tops &amp; tees</a><a href="/clothing.html#clothingCategories">Hoodies</a><a href="/clothing.html#clothingCategories">Trousers</a><a href="/sneakerhead.html">Sneakers</a><a href="/shop.html">Shop all</a></nav><label class="header-search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><div class="nav-search-container"><input class="nav-search-input" type="search" placeholder="Search the edit" aria-label="Search products"><div class="nav-search-suggestions"></div></div></label></div><nav class="mobile-nav-drawer" aria-label="Mobile navigation"><a href="/#new-arrivals">New arrivals</a><a href="/clothing.html">Clothing</a><a href="/sneakerhead.html">Sneakers</a><a href="/#collections">The edit</a><a href="/brand.html">Brands</a><a href="/about.html">Our story</a></nav></header>
 
   <!-- MAIN CONTAINER -->
   <main class="site-container">
@@ -243,58 +178,11 @@ img.site-logo-img,img.hero-watermark-logo,img[src*="worthsy-logo"],img[src*="wor
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div>
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:1rem;">
-          <img src="worthsy-logo.svg" alt="" style="height:24px; width:24px; border-radius:50%;">
-          <span style="font-family:var(--font-display); font-weight:800; font-size:16px;">WORTHSY</span>
-        </div>
-        <p style="font-size:0.875rem; color:var(--muted); line-height:1.6; max-width:20rem;">
-          Independent curated shopping and affiliate product discovery founded by Atishay Jain. We connect you to verified deals.
-        </p>
-      </div>
-      <div>
-        <h4 class="footer-col-title">Navigation</h4>
-        <ul class="footer-col-links">
-          <li><a href="/" class="footer-link">Home</a></li>
-          <li><a href="/shop.html" class="footer-link">Shop Picks</a></li>
-          <li><a href="/sneakerhead.html" class="footer-link">Sneakerhead</a></li>
-          <li><a href="/clothing.html" class="footer-link">Clothing</a></li>
-          <li><a href="/brand.html" class="footer-link">Brand Directory</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-col-title">Company</h4>
-        <ul class="footer-col-links">
-          <li><a href="/about.html" class="footer-link">About Worthsy</a></li>
-          <li><a href="/blog.html" class="footer-link">Blog &amp; Stories</a></li>
-          <li><a href="/reviews.html" class="footer-link">Reviews</a></li>
-          <li><a href="/career.html" class="footer-link">Careers</a></li>
-          <li><a href="/contact.html" class="footer-link">Contact Us</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-col-title">Legal &amp; Trust</h4>
-        <ul class="footer-col-links">
-          <li><a href="/privacy.html" class="footer-link">Privacy Policy</a></li>
-          <li><span style="font-size:0.8rem; color:var(--faint);">Affiliate Disclosure: We may earn a commission from purchases made through links on this site.</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 WORTHSY. All rights reserved.</span>
-      <div style="display:flex; gap:1.25rem;">
-        <a href="https://www.instagram.com/connect.worthsy/" target="_blank" rel="noopener" class="footer-link">Instagram</a>
-        <a href="https://x.com/connect_worthsy" target="_blank" rel="noopener" class="footer-link">X / Twitter</a>
-        <a href="https://www.linkedin.com/company/worthsy/" target="_blank" rel="noopener" class="footer-link">LinkedIn</a>
-        <a href="https://www.youtube.com/@Worthsy-m9r" target="_blank" rel="noopener" class="footer-link">YouTube</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="shop-footer"><div class="footer-main"><div class="footer-brand"><a class="shop-brand" href="/"><img src="/worthsy-bars-bag-dark.svg" alt="" width="40" height="40"><span>WORTHSY</span></a><p>A little more considered.<br>A lot more you.</p><div class="footer-social"><a href="https://www.instagram.com/connect.worthsy/" target="_blank" rel="noopener">IG</a><a href="https://x.com/connect_worthsy" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/worthsy/" target="_blank" rel="noopener">IN</a></div></div><div class="footer-column"><h3>THE STORE</h3><a href="/#new-arrivals">New arrivals</a><a href="/clothing.html">Clothing</a><a href="/sneakerhead.html">Sneakers</a><a href="/shop.html">Shop all</a></div><div class="footer-column"><h3>WORTHSY</h3><a href="/about.html">Our story</a><a href="/blog.html">Style notes</a><a href="/reviews.html">Reviews</a><a href="/contact.html">Get in touch</a></div><div class="footer-signup"><p class="eyebrow">A GOOD THING IN YOUR INBOX</p><h3>Fresh finds, now and then.</h3><p>Follow along for edits, ideas and worthwhile discoveries.</p><a class="button-light" href="https://www.instagram.com/connect.worthsy/" target="_blank" rel="noopener">FOLLOW @CONNECT.WORTHSY&nbsp; ↗</a></div></div><div class="footer-legal"><span>© 2026 WORTHSY. All rights reserved.</span><div><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><span>Some links are affiliate links. We may earn a commission.</span></div></div></footer>
 
   <script src="worthsy-theme.js?v=20261205-logo2"></script>
   <script src="worthsy-multi-affiliate-popup.js"></script>
 
 </body>
 </html>
+
