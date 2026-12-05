@@ -1,643 +1,70 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>WORTHSY — Curated Products from Everyday Brands</title>
-  <meta name="description" content="WORTHSY is an independent curated shopping and affiliate product-discovery platform. Discover PS5, GTA VI, sneakers, audio, and tech across trusted partners.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>WORTHSY — Find your everyday look</title>
+  <meta name="description" content="Discover clothing, sneakers and everyday style picks from trusted stores. Shop curated fashion finds with WORTHSY.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://www.worthsy.in/">
-  <!-- Preconnect & Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Worthsy ArtCraft Design System -->
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="worthsy-theme.css?v=20261205-logo2">
-  
-  <style>
-    /* Hero Section specific styles matching getartcraft.com */
-    .hero-section {
-      position: relative;
-      padding: 7rem 1.5rem 5rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
-
-    .hero-watermark {
-      font-family: var(--font-display);
-      font-size: clamp(3.5rem, 12vw, 9.5rem);
-      font-weight: 900;
-      letter-spacing: -0.05em;
-      line-height: 0.95;
-      color: var(--ink-strong);
-      margin-bottom: 1.25rem;
-      user-select: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      text-transform: uppercase;
-    }
-
-    .hero-watermark-logo {
-      height: clamp(3rem, 10vw, 8rem);
-      width: auto;
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink-strong);
-      max-width: 44rem;
-      margin: 0 auto 1rem;
-      line-height: 1.15;
-    }
-
-    .hero-desc {
-      font-size: 1.125rem;
-      color: var(--muted);
-      max-width: 36rem;
-      margin: 0 auto 2.25rem;
-      line-height: 1.6;
-    }
-
-    .hero-search-box {
-      width: 100%;
-      max-width: 38rem;
-      display: flex;
-      align-items: center;
-      border: 1px solid var(--line-strong);
-      background: var(--bg-elevated);
-      padding: 4px;
-      margin-bottom: 1.25rem;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    .hero-search-box:focus-within {
-      border-color: var(--ink-strong);
-      box-shadow: 0 0 0 1px var(--ink-strong);
-    }
-
-    .hero-search-input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 0.75rem 1rem;
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      color: var(--ink-strong);
-      outline: none;
-    }
-
-    .hero-search-btn {
-      padding: 0 1.25rem;
-      height: 40px;
-    }
-
-    .quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
-    }
-
-    .quick-chip {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 4px 10px;
-      border: 1px solid var(--line);
-      background: var(--bg-sunken);
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .quick-chip:hover {
-      background: var(--invert-bg);
-      color: var(--invert-fg);
-      border-color: var(--invert-bg);
-    }
-
-    .hero-meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px dashed var(--line);
-    }
-
-    /* Product Grid Cards */
-    .card-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-    }
-
-    .card-price {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--ink-strong);
-    }
-
-    .card-original-price {
-      font-size: 0.85rem;
-      color: var(--faint);
-      text-decoration: line-line-through;
-    }
-
-    .card-discount-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-      padding: 2px 6px;
-      margin-left: auto;
-    }
-
-    /* Features Section */
-    .partner-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1px;
-      background: var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .partner-item {
-      background: var(--bg);
-      padding: 2rem 1rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-
-    .partner-item h4 {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--ink-strong);
-    }
-  </style>
-
-<style id="worthsy-text-only-brand">
-/* WORTHSY text-only identity: remove the graphic mark everywhere, retain the wordmark text. */
-img.site-logo-img,img.hero-watermark-logo,img[src*="worthsy-logo"],img[src*="worthsy_seal_logo"],.worthsy-logo,.wm-logo b,.wm-topbrand b,.worthsy-brand-icon,.brand-logo-mark{display:none!important}
-.site-logo-link,.site-logo,.wm-logo,.wm-topbrand{gap:0!important}
-.site-logo-link span,.wm-word,.wm-topbrand span{display:inline!important}
-</style>
-
-
+  <link rel="stylesheet" href="storefront-home.css?v=20261205-v1">
 </head>
-<body>
-
-  <!-- ==================== SITE NAVIGATION ==================== -->
-  <header class="site-nav">
-    <div class="site-container" style="border:none;">
-      <div class="site-nav-inner">
-        <div class="site-nav-left">
-          <a href="/" class="site-logo-link" aria-label="Worthsy Home"><img src="/worthsy-bars-bag-light.svg" data-light-src="/worthsy-bars-bag-light.svg" data-dark-src="/worthsy-bars-bag-dark.svg" alt="WORTHSY logo" class="site-logo-img"><span>WORTHSY</span></a>
-          <ul class="nav-links">
-            <li class="nav-item"><a href="/" class="nav-link active">Home</a></li>
-            <li class="nav-item"><a href="/shop.html" class="nav-link">Shop</a></li>
-            <li class="nav-item"><a href="/sneakerhead.html" class="nav-link">Sneakerhead</a></li>
-<li class="nav-item"><a href="/clothing.html" class="nav-link">Clothing</a></li>
-            
-            
-            <li class="nav-item"><a href="/brand.html" class="nav-link">Brand</a></li>
-            <li class="nav-item"><a href="/blog.html" class="nav-link">Blog</a></li>
-            <li class="nav-item"><a href="/about.html" class="nav-link">About</a></li>
-            
-            
-          </ul>
-        </div>
-        
-        <div class="site-nav-right">
-          <!-- UNIVERSAL SEARCH BAR -->
-          <div class="nav-search-container">
-            <input type="search" class="nav-search-input" placeholder="Search shoes, tech, brands..." aria-label="Universal search">
-            <div class="nav-search-suggestions"></div>
-          </div>
-
-          <!-- THEME TOGGLE -->
-          <button type="button" class="theme-toggle-btn" aria-label="Switch theme" title="Toggle Light/Dark Theme">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-          </button>
-
-          <!-- MULTI-PLATFORM WISHLIST BUTTON -->
-          <button type="button" class="wishlist-btn" id="worthsyWishlistBtn" aria-label="Open wishlist">
-            <span>♡ Wishlist</span> <span class="wishlist-badge" id="wishlistCount">0</span>
-          </button>
-
-          <!-- GOOGLE / EMAIL ACCOUNT BUTTON -->
-          <button type="button" class="account-btn" id="wst-account-open" aria-label="Account">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>Account</span>
-          </button>
-
-          <!-- MOBILE MENU BUTTON -->
-          <button type="button" class="mobile-menu-btn" aria-label="Open mobile menu" aria-expanded="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
-        </div>
-      </div>
-      
-      <!-- Mobile Drawer Menu -->
-      <nav class="mobile-nav-drawer" aria-label="Mobile Navigation">
-        <div class="mobile-nav-links">
-          <a href="/" class="mobile-nav-link">Home</a>
-          <a href="/shop.html" class="mobile-nav-link">Shop & Picks</a>
-          <a href="/sneakerhead.html" class="mobile-nav-link">Sneakerhead Vault</a>
-<a href="/clothing.html" class="mobile-nav-link">Clothing</a>
-          
-          
-          <a href="/brand.html" class="mobile-nav-link">Brands</a>
-          <a href="/blog.html" class="mobile-nav-link">Blog & Stories</a>
-          <a href="/about.html" class="mobile-nav-link">About Worthsy</a>
-          
-          <a href="/reviews.html" class="mobile-nav-link">Customer Reviews</a>
-          
-        </div>
+<body class="storefront-home">
+  <div class="announcement-bar"><span>THE WORTHSY EDIT</span><span>Good style. Better finds. <a href="#new-arrivals">Shop the edit&nbsp; ↗</a></span><span class="announcement-side">CURATED FOR EVERYDAY</span></div>
+  <header class="shop-header">
+    <div class="shop-header-main">
+      <a class="shop-brand" href="/" aria-label="Worthsy home"><img src="/worthsy-bars-bag-light.svg" alt="" width="40" height="40"><span>WORTHSY</span></a>
+      <nav class="shop-nav" aria-label="Shop categories">
+        <a href="#new-arrivals">NEW IN</a><a href="/clothing.html">CLOTHING</a><a href="/sneakerhead.html">SNEAKERS</a><a href="#collections">THE EDIT</a><a href="/brand.html">BRANDS</a>
       </nav>
+      <div class="shop-actions">
+        <button class="icon-action search-action" type="button" aria-label="Go to search" onclick="document.getElementById('storeSearch').focus();document.getElementById('new-arrivals').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+        <button type="button" class="icon-action account-action" id="wst-account-open" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-1.5a7.5 7.5 0 0 1 15 0V21z"/></svg></button>
+        <button type="button" class="icon-action wishlist-action" id="worthsyWishlistBtn" aria-label="Open wishlist"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 10.4-8.8 10.4S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8.8 2.2Z"/></svg><span class="wishlist-badge" id="wishlistCount">0</span></button>
+        <a class="bag-action" href="#new-arrivals" aria-label="Shop new arrivals"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a>
+        <button class="mobile-menu-btn" type="button" aria-label="Open mobile menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
     </div>
+    <div class="shop-subnav"><nav aria-label="Shop shortcuts"><a href="/clothing.html">All clothing</a><a href="/clothing.html#clothingCategories">Tops &amp; tees</a><a href="/clothing.html#clothingCategories">Hoodies</a><a href="/clothing.html#clothingCategories">Trousers</a><a href="/sneakerhead.html">Sneakers</a><a href="/shop.html">Accessories</a></nav><label class="header-search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="storeSearch" type="search" placeholder="Search the edit" aria-label="Search products"></label></div>
+    <nav class="mobile-nav-drawer" aria-label="Mobile navigation"><a href="#new-arrivals">New arrivals</a><a href="/clothing.html">Clothing</a><a href="/sneakerhead.html">Sneakers</a><a href="#collections">The edit</a><a href="/brand.html">Brands</a><a href="/about.html">Our story</a></nav>
   </header>
+  <main>
+    <section class="editorial-hero" aria-labelledby="heroTitle">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> STYLE, FOUND</p><h1 id="heroTitle">Wear what<br>feels <em>like you.</em></h1><p class="hero-intro">A considered edit of everyday fashion, standout sneakers and the little details that make an outfit yours.</p><div class="hero-buttons"><a href="#new-arrivals" class="button-dark">SHOP THE NEW EDIT <span>↗</span></a><a href="#shop-categories" class="text-link">EXPLORE CATEGORIES <span>↓</span></a></div><div class="hero-note"><span class="hero-note-mark">W.</span><span>YOUR STYLE, A LITTLE MORE<br><strong>WORTH IT.</strong></span></div></div>
+      <div class="hero-photo"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1500&q=88" alt="Fashion editorial featuring a confident street style look"><div class="hero-photo-label"><span>THE EVERYDAY EDIT</span><span>01 — 06</span></div><a href="#new-arrivals" class="hero-sticker">FIND<br>YOUR<br>WORTHSY<br>LOOK <span>↘</span></a></div>
+    </section>
 
-  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-  <main class="site-container">
-    
-    <!-- HERO SECTION -->
-    <section class="hero-section">
-      <div class="hero-watermark">
-        <img src="worthsy-logo.svg" alt="" class="hero-watermark-logo">
-        <span>WORTHSY</span>
-      </div>
-      <h1 class="hero-title">Capable product discovery for everyday life.</h1>
-      <p class="hero-desc">Discover PS5, GTA VI, sneakers, audio, tech, and hand-picked essentials across trusted partners.</p>
-      
-      <!-- Interactive Search Box -->
-      <div class="hero-search-box">
-        <input type="text" id="mainSearchInput" class="hero-search-input" placeholder="Search PS5, Nike Dunks, Sony WH-1000XM5, Watches..." aria-label="Search products">
-        <button type="button" class="btn-primary hero-search-btn" onclick="executeSearch()">Search</button>
-      </div>
-
-      <!-- Quick Category Chips -->
-      <div class="quick-chips">
-        <button class="quick-chip" onclick="quickFilter('PS5')">PS5 Console</button>
-        <button class="quick-chip" onclick="quickFilter('GTA VI')">GTA VI</button>
-        <button class="quick-chip" onclick="quickFilter('Sneakers')">Sneakers</button>
-        <button class="quick-chip" onclick="quickFilter('Smartwatch')">Smartwatches</button>
-        <button class="quick-chip" onclick="quickFilter('Headphones')">Headphones</button>
-        <button class="quick-chip" onclick="quickFilter('')">All Picks</button>
-      </div>
-
-      <!-- Action Buttons -->
-      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center;">
-        <a href="/shop.html" class="btn-primary">
-          <span>Browse Affiliate Store</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="/sneakerhead.html" class="btn-secondary">
-          <span>Sneakerhead Vault</span>
-        </a>
-      </div>
-
-      <!-- Meta Strip -->
-      <div class="hero-meta-strip">
-        <span class="hud-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 100% Curated Picks</span>
-        <span class="hud-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Verified Retail Partners</span>
-        <span class="hud-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10M7 12h10M7 17h10"/></svg> No Subscription Required</span>
+    <section class="category-section section-wrap" id="shop-categories">
+      <div class="section-heading"><div><p class="eyebrow">A GOOD PLACE TO START</p><h2>Shop by category</h2></div><a href="/clothing.html" class="underlined-link">VIEW ALL CATEGORIES&nbsp; ↗</a></div>
+      <div class="category-grid">
+        <a class="category-card category-women" href="/clothing.html"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Friends exploring fashion together" loading="lazy"><span class="category-index">01 / THE LOOK</span><span class="category-title">Clothing <b>↗</b></span></a>
+        <a class="category-card category-sneakers" href="/sneakerhead.html"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Statement red sneaker" loading="lazy"><span class="category-index">02 / ON THE MOVE</span><span class="category-title">Sneakers <b>↗</b></span></a>
+        <a class="category-card category-essentials" href="/shop.html"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Modern everyday style" loading="lazy"><span class="category-index">03 / LITTLE DETAILS</span><span class="category-title">Everyday finds <b>↗</b></span></a>
       </div>
     </section>
 
-    <!-- SECTION 01: FEATURED LINEUP -->
-    <div class="section-eyebrow">
-      <div class="hud-label">
-        <span class="hud-num">01</span><span class="hud-slash">/</span>Full Curated Catalogue
-      </div>
-      <div class="hud-label" id="homeCatalogueCount">
-        Loading 760+ Verified Products...
-      </div>
-    </div>
+    <section class="collection-banner" id="collections"><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=1800&q=88" alt="Modern fashion in a neutral palette" loading="lazy"><div class="collection-wash"></div><div class="collection-copy"><p class="eyebrow">LESS SCROLL. MORE STYLE.</p><h2>Good looks<br>are in the details.</h2><p>Easy layers, everyday staples and pieces that make getting dressed the best part of your day.</p><a class="button-light" href="/clothing.html">DISCOVER THE CLOTHING EDIT&nbsp; ↗</a></div><span class="collection-caption">WORTHSY STYLE NOTES&nbsp;&nbsp; / &nbsp;&nbsp;NO. 001</span></section>
 
-    <section class="grid-lineup" id="featuredGrid">
-      <div style="grid-column:1/-1; padding:3rem; text-align:center; color:var(--muted); font-family:var(--font-mono); font-size:12px;">
-        Loading WORTHSY verified catalogue...
-      </div>
+    <section class="arrivals-section section-wrap" id="new-arrivals">
+      <div class="section-heading arrivals-heading"><div><p class="eyebrow">FRESH FINDS, HAND-PICKED</p><h2>Worth the first look<span class="heading-period">.</span></h2><p class="section-deck">Pieces we spotted, saved and think you’ll love too.</p></div><a href="/clothing.html" class="underlined-link">SHOP ALL CLOTHING&nbsp; ↗</a></div>
+      <div class="product-toolbar"><div class="product-tabs" role="group" aria-label="Filter products"><button type="button" class="product-tab active" data-filter="all">ALL FINDS</button><button type="button" class="product-tab" data-filter="hoodies">HOODIES &amp; LAYERS</button><button type="button" class="product-tab" data-filter="bottoms">BOTTOMS</button><button type="button" class="product-tab" data-filter="tops">TOPS</button></div><span class="result-count" id="resultCount">THE WORTHSY EDIT</span></div>
+      <div class="store-product-grid" id="storeProductGrid" aria-live="polite"><div class="store-loading">Finding a few good things…</div></div>
+      <div class="arrivals-more"><a class="button-outline" href="/clothing.html">EXPLORE ALL CLOTHING&nbsp; ↗</a></div>
     </section>
 
-    <div style="padding:2rem; text-align:center; border-bottom:1px solid var(--line);">
-      <button id="homeLoadMore" type="button" class="btn-secondary" hidden>Load More Products</button>
-    </div>
+    <section class="style-note"><p class="eyebrow">THE WORTHSY WAY</p><p class="style-quote">“The best outfit is the one that<br><em>feels like it was always yours.</em>”</p><a class="underlined-link" href="/about.html">A LITTLE MORE ABOUT US&nbsp; ↗</a></section>
 
-    <!-- SECTION 02: CATEGORY VAULT -->
-    <div class="section-eyebrow">
-      <div class="hud-label">
-        <span class="hud-num">02</span><span class="hud-slash">/</span>Explore by Category
-      </div>
-      <div class="hud-label">
-        Six Dedicated Departments
-      </div>
-    </div>
-
-    <section class="grid-lineup">
-      <a href="/shop.html" class="artcraft-card" style="text-decoration:none;">
-        <div class="artcraft-card-body">
-          <span class="card-tag" style="width:fit-content; margin-bottom:0.75rem;">Department 01</span>
-          <h3 class="artcraft-card-title">Tech & Audio</h3>
-          <p class="artcraft-card-desc">Headphones, Bluetooth speakers, TWS earbuds, and streaming equipment tested for clarity and value.</p>
-          <span class="hud-label" style="color:var(--ink-strong); margin-top:auto;">Explore Category →</span>
-        </div>
-      </a>
-
-      <a href="/sneakerhead.html" class="artcraft-card" style="text-decoration:none;">
-        <div class="artcraft-card-body">
-          <span class="card-tag" style="width:fit-content; margin-bottom:0.75rem;">Department 02</span>
-          <h3 class="artcraft-card-title">Sneakerhead Vault</h3>
-          <p class="artcraft-card-desc">Curated drops from Nike, Jordan, Adidas, New Balance, and Puma with price tracking and size guides.</p>
-          <span class="hud-label" style="color:var(--ink-strong); margin-top:auto;">Explore Category →</span>
-        </div>
-      </a>
-
-      
-
-      <a href="/brand.html" class="artcraft-card" style="text-decoration:none;">
-        <div class="artcraft-card-body">
-          <span class="card-tag" style="width:fit-content; margin-bottom:0.75rem;">Department 04</span>
-          <h3 class="artcraft-card-title">Everyday Brands Directory</h3>
-          <p class="artcraft-card-desc">Direct catalogs from Amazon, Flipkart, Nike, boAt, Noise, and HP with verified ratings and deals.</p>
-          <span class="hud-label" style="color:var(--ink-strong); margin-top:auto;">Explore Category →</span>
-        </div>
-      </a>
-    </section>
-
-    <!-- SECTION 03: PARTNER ECOSYSTEM -->
-    <div class="section-eyebrow">
-      <div class="hud-label">
-        <span class="hud-num">03</span><span class="hud-slash">/</span>Trusted Retail Partners
-      </div>
-      <div class="hud-label">
-        Official Affiliate Links
-      </div>
-    </div>
-
-    <section class="partner-grid">
-      <div class="partner-item">
-        <h4>Amazon</h4>
-        <span class="hud-label">Prime Partner</span>
-      </div>
-      <div class="partner-item">
-        <h4>Nike</h4>
-        <span class="hud-label">Direct Drops</span>
-      </div>
-      <div class="partner-item">
-        <h4>boAt</h4>
-        <span class="hud-label">Audio Tech</span>
-      </div>
-      <div class="partner-item">
-        <h4>Noise</h4>
-        <span class="hud-label">Smartwear</span>
-      </div>
-      <div class="partner-item">
-        <h4>Fastrack</h4>
-        <span class="hud-label">Watches</span>
-      </div>
-      <div class="partner-item">
-        <h4>Flipkart</h4>
-        <span class="hud-label">Verified Deals</span>
-      </div>
-    </section>
-
+    <section class="service-strip" aria-label="Shopping information"><div><span class="service-icon">↗</span><span><strong>Good finds, chosen with care</strong><small>Curated from trusted retailers</small></span></div><div><span class="service-icon">♡</span><span><strong>Save what catches your eye</strong><small>Keep your favourites close</small></span></div><div><span class="service-icon">◎</span><span><strong>Shop with confidence</strong><small>Purchases happen with our partners</small></span></div></section>
   </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div>
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:1rem;">
-          <img src="worthsy-logo.svg" alt="" style="height:24px; width:24px; border-radius:50%;">
-          <span style="font-family:var(--font-display); font-weight:800; font-size:16px;">WORTHSY</span>
-        </div>
-        <p style="font-size:0.875rem; color:var(--muted); line-height:1.6; max-width:20rem;">
-          Independent curated shopping and affiliate product discovery founded by Atishay Jain. We connect you to verified deals.
-        </p>
-      </div>
-      <div>
-        <h4 class="footer-col-title">Navigation</h4>
-        <ul class="footer-col-links">
-          <li><a href="/" class="footer-link">Home</a></li>
-          <li><a href="/shop.html" class="footer-link">Shop Picks</a></li>
-          <li><a href="/sneakerhead.html" class="footer-link">Sneakerhead</a></li>
-          <li><a href="/clothing.html" class="footer-link">Clothing</a></li>
-          <li><a href="/brand.html" class="footer-link">Brand Directory</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-col-title">Company</h4>
-        <ul class="footer-col-links">
-          <li><a href="/about.html" class="footer-link">About Worthsy</a></li>
-          <li><a href="/blog.html" class="footer-link">Blog &amp; Stories</a></li>
-          <li><a href="/reviews.html" class="footer-link">Reviews</a></li>
-          <li><a href="/career.html" class="footer-link">Careers</a></li>
-          <li><a href="/contact.html" class="footer-link">Contact Us</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-col-title">Legal &amp; Trust</h4>
-        <ul class="footer-col-links">
-          <li><a href="/privacy.html" class="footer-link">Privacy Policy</a></li>
-          <li><span style="font-size:0.8rem; color:var(--faint);">Affiliate Disclosure: We may earn a commission from purchases made through links on this site.</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 WORTHSY. All rights reserved.</span>
-      <div style="display:flex; gap:1.25rem;">
-        <a href="https://www.instagram.com/connect.worthsy/" target="_blank" rel="noopener" class="footer-link">Instagram</a>
-        <a href="https://x.com/connect_worthsy" target="_blank" rel="noopener" class="footer-link">X / Twitter</a>
-        <a href="https://www.linkedin.com/company/worthsy/" target="_blank" rel="noopener" class="footer-link">LinkedIn</a>
-        <a href="https://www.youtube.com/@Worthsy-m9r" target="_blank" rel="noopener" class="footer-link">YouTube</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Theme & Multi-Platform Popup Scripts -->
+  <footer class="shop-footer"><div class="footer-main"><div class="footer-brand"><a class="shop-brand" href="/"><img src="/worthsy-bars-bag-dark.svg" alt="" width="40" height="40"><span>WORTHSY</span></a><p>A little more considered.<br>A lot more you.</p><div class="footer-social"><a href="https://www.instagram.com/connect.worthsy/" target="_blank" rel="noopener">IG</a><a href="https://x.com/connect_worthsy" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/worthsy/" target="_blank" rel="noopener">IN</a></div></div><div class="footer-column"><h3>THE STORE</h3><a href="#new-arrivals">New arrivals</a><a href="/clothing.html">Clothing</a><a href="/sneakerhead.html">Sneakers</a><a href="/shop.html">Shop all</a></div><div class="footer-column"><h3>WORTHSY</h3><a href="/about.html">Our story</a><a href="/blog.html">Style notes</a><a href="/reviews.html">Reviews</a><a href="/contact.html">Get in touch</a></div><div class="footer-signup"><p class="eyebrow">A GOOD THING IN YOUR INBOX</p><h3>Fresh finds, now and then.</h3><p>Follow along for edits, ideas and worthwhile discoveries.</p><a class="button-light" href="https://www.instagram.com/connect.worthsy/" target="_blank" rel="noopener">FOLLOW @CONNECT.WORTHSY&nbsp; ↗</a></div></div><div class="footer-legal"><span>© 2026 WORTHSY. All rights reserved.</span><div><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><span>Some links are affiliate links. We may earn a commission.</span></div></div></footer>
   <script src="worthsy-theme.js?v=20261205-logo2"></script>
   <script src="worthsy-multi-affiliate-popup.js"></script>
-  <script src="worthsy-search.js?v=20261203-autoredirect2"></script>
-
-  <!-- Full Catalogue Loader & Search Script -->
-  <script>
-    (function () {
-      var grid = document.getElementById('featuredGrid');
-      var countEl = document.getElementById('homeCatalogueCount');
-      var loadMoreBtn = document.getElementById('homeLoadMore');
-      var searchInput = document.getElementById('mainSearchInput');
-      var allProducts = [];
-      var filteredProducts = [];
-      var pageSize = 24;
-      var visibleLimit = pageSize;
-
-      function esc(val) {
-        return String(val == null ? '' : val).replace(/[&<>"']/g, function (c) {
-          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-        });
-      }
-
-      function imgOf(p) {
-        if (Array.isArray(p.images)) return p.images.find(Boolean) || p.fallback_image || '';
-        return p.images || p.image || p.imageUrl || p.fallback_image || '';
-      }
-
-      function platformLabel(p) {
-        var plat = String(p.platform || '').toLowerCase();
-        if (plat === 'amazon') return 'Amazon India';
-        if (plat === 'awin') return 'Awin Partner';
-        return p.merchant || p.platform || 'Partner Store';
-      }
-
-      function renderGrid() {
-        var shown = filteredProducts.slice(0, visibleLimit);
-        if (countEl) {
-          countEl.textContent = 'Showing ' + shown.length + ' of ' + filteredProducts.length + ' Verified Products';
-        }
-        if (!shown.length) {
-          grid.innerHTML = '<div style="grid-column:1/-1; padding:3rem; text-align:center; color:var(--muted); font-family:var(--font-mono); font-size:12px;">No matching products found. Try another keyword.</div>';
-          if (loadMoreBtn) loadMoreBtn.hidden = true;
-          return;
-        }
-
-        grid.innerHTML = shown.map(function (p) {
-          var idx = allProducts.indexOf(p);
-          var img = imgOf(p);
-          var name = p.name || 'Curated Product';
-          var brand = p.brand || p.merchant || platformLabel(p);
-          var cat = p.category || 'Curated';
-          var price = p.price ? String(p.price) : 'Check Store';
-          var link = p.link || '';
-          var plat = platformLabel(p);
-
-          return '<article class="artcraft-card product-card" tabindex="0" data-product-index="' + idx + '" data-href="' + esc(link) + '" data-brand="' + esc(brand) + '" data-category="' + esc(cat) + '" data-platform="' + esc(p.platform || '') + '" style="cursor:pointer;">' +
-            '<div class="artcraft-card-top-bar">' +
-            '<span>' + esc(cat) + '</span>' +
-            '<span class="card-tag">' + esc(plat) + '</span>' +
-            '</div>' +
-            '<div class="artcraft-card-media">' +
-            (img
-              ? '<img src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy" decoding="async" onerror="this.src=\'worthsy-logo.svg\'">'
-              : '<img src="worthsy-logo.svg" alt="' + esc(name) + '">') +
-            '</div>' +
-            '<div class="artcraft-card-body">' +
-            '<h3 class="artcraft-card-title product-name">' + esc(name) + '</h3>' +
-            '<p class="artcraft-card-desc">' + esc(p.description || 'Click to view all available global platforms & verified WORTHSY affiliate links.') + '</p>' +
-            '<div class="card-price-row">' +
-            '<span class="card-price">' + esc(price) + '</span>' +
-            '</div>' +
-            '</div>' +
-            '<div class="artcraft-card-footer">' +
-            '<button type="button" class="btn-card-wishlist" data-wishlist-add data-wishlist-id="prod_' + esc(link || name) + '" data-wishlist-name="' + esc(name) + '" data-wishlist-brand="' + esc(brand) + '" data-wishlist-price="' + esc(p.price || '') + '" data-wishlist-image="' + esc(img) + '" data-wishlist-link="' + esc(link) + '" data-wishlist-platform="' + esc(plat) + '">♡ Wishlist</button>' +
-            '<span class="hud-label" style="color:var(--ink-strong);">View Platforms ↗</span>' +
-            '</div>' +
-            '</article>';
-        }).join('');
-
-        if (loadMoreBtn) {
-          loadMoreBtn.hidden = shown.length >= filteredProducts.length;
-          loadMoreBtn.textContent = 'LOAD ' + Math.min(24, filteredProducts.length - shown.length) + ' MORE PRODUCTS (' + (filteredProducts.length - shown.length) + ' LEFT)';
-        }
-
-        if (window.worthsyWishlist && window.worthsyWishlist.get) {
-          var saved = window.worthsyWishlist.get();
-          grid.querySelectorAll('[data-wishlist-id]').forEach(function (btn) {
-            var isIn = saved.some(function (x) { return x.id === btn.dataset.wishlistId; });
-            btn.classList.toggle('active', isIn);
-            btn.textContent = isIn ? '✓ In Wishlist' : '♡ Wishlist';
-          });
-        }
-      }
-
-      function applyFilter(term) {
-        var q = String(term || '').trim().toLowerCase();
-        visibleLimit = pageSize;
-        if (!q) {
-          filteredProducts = allProducts.slice();
-        } else {
-          filteredProducts = allProducts.filter(function (p) {
-            var hay = [p.name, p.brand, p.category, p.merchant, p.platform, p.description].filter(Boolean).join(' ').toLowerCase();
-            return hay.indexOf(q) !== -1;
-          });
-        }
-        renderGrid();
-      }
-
-      window.executeSearch = function () {
-        applyFilter(searchInput ? searchInput.value : '');
-        var sec = document.getElementById('featuredGrid');
-        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
-
-      window.quickFilter = function (term) {
-        if (term === 'Sneakers') {
-          window.location.href = '/sneakerhead.html';
-          return;
-        }
-        if (searchInput) searchInput.value = term;
-        applyFilter(term);
-        var sec = document.getElementById('featuredGrid');
-        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
-
-      if (searchInput) {
-        searchInput.addEventListener('input', function () { applyFilter(searchInput.value); });
-        searchInput.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') window.executeSearch();
-        });
-      }
-
-      if (loadMoreBtn) {
-        loadMoreBtn.addEventListener('click', function () {
-          visibleLimit += pageSize;
-          renderGrid();
-        });
-      }
-
-      fetch('/products.json', { cache: 'no-cache' })
-        .then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        })
-        .then(function (list) {
-          allProducts = Array.isArray(list) ? list.filter(function (p) { return p && p.name && p.link; }) : [];
-          window.WORTHSY_PRODUCTS = allProducts;
-          window.dispatchEvent(new CustomEvent('worthsy:products-ready', { detail: { products: allProducts } }));
-          filteredProducts = allProducts.slice();
-          renderGrid();
-        })
-        .catch(function (err) {
-          console.error('Failed to load products.json:', err);
-          grid.innerHTML = '<div style="grid-column:1/-1; padding:3rem; text-align:center; color:var(--muted); font-family:var(--font-mono); font-size:12px;">Could not load catalogue. Please refresh.</div>';
-        });
-    })();
-  </script>
+  <script src="storefront-home.js?v=20261205-v1"></script>
 </body>
 </html>
+
