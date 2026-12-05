@@ -47,6 +47,9 @@
  }
  function openProduct(p){
   if(!p)return;
+  var productKey=p.asin||p.id||p.name;
+  window.location.href='product.html?asin='+encodeURIComponent(productKey);
+  return;
   var img=(p.images&&p.images[0])||'';
   document.getElementById('clothingModalImage').src=img;
   document.getElementById('clothingModalImage').alt=p.name;
