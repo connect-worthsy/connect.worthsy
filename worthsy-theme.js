@@ -197,7 +197,7 @@
       const isIn = items.some(x => x.id === id);
       btn.classList.toggle('active', isIn);
       btn.classList.toggle('is-saved', isIn);
-      if (btn.classList.contains('sneaker-save') || btn.classList.contains('clothing-wishlist') || btn.classList.contains('wsy-heart-wishlist') || btn.classList.contains('product-save') || btn.classList.contains('similar-wishlist') || btn.classList.contains('product-save-detail')) {
+      if (btn.classList.contains('sneaker-save') || btn.classList.contains('clothing-wishlist') || btn.classList.contains('wsy-heart-wishlist') || btn.classList.contains('product-save') || btn.classList.contains('similar-wishlist') || btn.classList.contains('product-save-detail') || btn.classList.contains('clothing-modal-wishlist')) {
         btn.textContent = isIn ? '♥' : '♡';
         btn.setAttribute('aria-label', isIn ? 'Remove from wishlist' : 'Add to wishlist');
         btn.setAttribute('title', isIn ? 'Remove from wishlist' : 'Add to wishlist');
@@ -308,7 +308,7 @@
         control.setAttribute('aria-pressed', added ? 'true' : 'false');
         control.classList.toggle('active', added);
         control.classList.toggle('is-saved', added);
-        if (control.classList.contains('sneaker-save') || control.classList.contains('wsy-result-save') || control.classList.contains('similar-wishlist') || control.classList.contains('wsy-heart-wishlist')) {
+        if (control.classList.contains('sneaker-save') || control.classList.contains('wsy-result-save') || control.classList.contains('similar-wishlist') || control.classList.contains('wsy-heart-wishlist') || control.classList.contains('clothing-modal-wishlist')) {
           control.textContent = added ? '♥' : '♡';
           control.setAttribute('aria-label', added ? 'Remove from wishlist' : 'Add to wishlist');
           control.setAttribute('title', added ? 'Remove from wishlist' : 'Add to wishlist');
@@ -317,7 +317,9 @@
           control.setAttribute('aria-label', added ? 'Remove from wishlist' : 'Add to wishlist');
           control.setAttribute('title', added ? 'Remove from wishlist' : 'Add to wishlist');
         } else if (control.classList.contains('clothing-modal-wishlist')) {
-          control.textContent = added ? '✓ In Wishlist' : '♡ Add to Wishlist';
+          control.textContent = added ? '♥' : '♡';
+          control.setAttribute('aria-label', added ? 'Remove from wishlist' : 'Add to wishlist');
+          control.setAttribute('title', added ? 'Remove from wishlist' : 'Add to wishlist');
         } else if (control.classList.contains('product-save-detail')) {
           control.textContent = added ? '♥' : '♡';
         } else {
