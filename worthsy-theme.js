@@ -586,9 +586,9 @@
   function removeCareerContactNavigation() {
     const clean = () => {
       document.querySelectorAll('nav a, .nav-links a, .mobile-nav-links a, #worthsy-modern-sidebar a, header a').forEach(link => {
-        const label = (link.textContent || '').trim().replace(/\\s+/g, ' ').toLowerCase();
+        const label = (link.textContent || '').trim().replace(/\s+/g, ' ').toLowerCase();
         const href = (link.getAttribute('href') || '').split(/[?#]/)[0].toLowerCase();
-        if (['career', 'careers', 'contact'].includes(label) || /\\/(career|careers|contact)(\\.html)?$/.test(href)) link.remove();
+        if (['career', 'careers', 'contact'].includes(label) || /\/(career|careers|contact)(\.html)?$/.test(href)) link.remove();
       });
     };
     clean();
