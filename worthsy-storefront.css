@@ -43,3 +43,5 @@ body:not(.admin-page),body:not(.admin-page) *{font-family:'DM Sans',Arial,sans-s
 
 body.worthsy-search-screen{padding-top:0!important;margin:0!important}
 
+.worthsy-search-screen #uniSearchBtn{display:none!important}
+
