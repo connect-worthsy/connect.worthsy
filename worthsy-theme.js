@@ -307,8 +307,10 @@
         control.setAttribute('aria-pressed', added ? 'true' : 'false');
         control.classList.toggle('active', added);
         control.classList.toggle('is-saved', added);
-        if (control.classList.contains('sneaker-save') || control.classList.contains('wsy-result-save') || control.classList.contains('similar-wishlist')) {
+        if (control.classList.contains('sneaker-save') || control.classList.contains('wsy-result-save') || control.classList.contains('similar-wishlist') || control.classList.contains('wsy-heart-wishlist')) {
           control.textContent = added ? '♥' : '♡';
+          control.setAttribute('aria-label', added ? 'Remove from wishlist' : 'Add to wishlist');
+          control.setAttribute('title', added ? 'Remove from wishlist' : 'Add to wishlist');
         } else if (control.classList.contains('clothing-wishlist')) {
           control.textContent = added ? '♥' : '♡';
           control.setAttribute('aria-label', added ? 'Remove from wishlist' : 'Add to wishlist');
