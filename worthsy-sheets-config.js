@@ -1,0 +1,1 @@
+window.WORTHSY_SHEETS_ENDPOINT = '';
