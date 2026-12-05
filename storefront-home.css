@@ -126,3 +126,6 @@ html{scroll-padding-top:132px}body.storefront-home{background:#fff;color:#171717
 @keyframes stamp-chaos{0%,100%{rotate:11deg;translate:0 0}50%{rotate:-12deg;translate:0 -12px}}
 @keyframes deco-slide{to{translate:45px -15px}}
 @media(prefers-reduced-motion:reduce){.art-garment,.art-shoe,.art-bag,.art-star,.art-stamp,.category-art:after{animation:none!important}}
+
+/* Homepage has two category tiles after the clothing tile removal */
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
