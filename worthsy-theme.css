@@ -161,10 +161,12 @@ img, svg {
 }
 
 .site-logo-img {
-  height: 28px;
-  width: 28px;
-  border-radius: 50%;
+  height: 32px;
+  width: 32px;
+  border-radius: 8px;
   object-fit: contain;
+  flex: 0 0 32px;
+  display: block;
 }
 
 .nav-links {
