@@ -23,7 +23,7 @@
         <a href="#new-arrivals">NEW IN</a><a href="/clothing.html">CLOTHING</a><a href="/sneakerhead.html">SNEAKERS</a><a href="#collections">THE EDIT</a><a href="/brand.html">BRANDS</a>
       </nav>
       <div class="shop-actions">
-        <button class="icon-action search-action" type="button" aria-label="Go to search" onclick="document.getElementById('storeSearch').focus();document.getElementById('new-arrivals').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+        <button class="icon-action search-action" type="button" aria-label="Go to search" onclick="var s=this.closest('.shop-header').querySelector('.header-search');s.classList.toggle('open');if(s.classList.contains('open'))s.querySelector('input').focus()"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
         <button type="button" class="icon-action account-action" id="wst-account-open" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-1.5a7.5 7.5 0 0 1 15 0V21z"/></svg></button>
         <button type="button" class="icon-action wishlist-action" id="worthsyWishlistBtn" aria-label="Open wishlist"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 10.4-8.8 10.4S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8.8 2.2Z"/></svg><span class="wishlist-badge" id="wishlistCount">0</span></button>
         <a class="bag-action" href="#new-arrivals" aria-label="Shop new arrivals"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a>
