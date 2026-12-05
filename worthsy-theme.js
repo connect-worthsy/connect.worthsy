@@ -393,7 +393,7 @@
   // ==========================================================================
   // INITIALIZATION ON DOM READY
   // ==========================================================================
-  document.addEventListener('DOMContentLoaded', () => {
+  const initializeWorthsy = () => {
     removeCareerContactNavigation();
     initTheme();
     initMobileNav();
@@ -454,7 +454,12 @@
         document.dispatchEvent(new CustomEvent('worthsy:wishlist-changed', { detail: { id: product.id, saved: added } }));
       }
     });
-  });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeWorthsy, { once: true });
+  } else {
+    initializeWorthsy();
+  }
 
   // Early theme call
   initTheme();
