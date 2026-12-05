@@ -49,8 +49,12 @@
 .clothing-buy{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;padding:14px 18px;background:#111;color:#fff;text-decoration:none;font:800 11px Inter,Arial;letter-spacing:.08em;text-transform:uppercase}
 .clothing-close{position:absolute;right:10px;top:10px;width:36px;height:36px;border:0;background:#111;color:#fff;font-size:20px;cursor:pointer;z-index:2}
 @media(max-width:640px){.clothing-hero{padding:52px 18px 34px}.clothing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.clothing-image{height:190px;padding:12px}.clothing-info{padding:12px;min-height:128px}.clothing-modal-panel{grid-template-columns:1fr}.clothing-modal-image{min-height:220px;height:240px}.clothing-modal-info{padding:24px}.clothing-modal-info h2{font-size:22px}}
-.clothing-wishlist{position:absolute;top:12px;right:12px;z-index:3;background:#fff!important;color:#111!important;border:1px solid #111!important;padding:8px 10px!important;font:700 10px Inter,Arial,sans-serif!important;cursor:pointer;box-shadow:0 2px 8px #0001}
-.clothing-wishlist.active{background:#111!important;color:#fff!important}
+.clothing-wishlist{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;display:grid;place-items:center;border-radius:50%!important;background:rgba(255,255,255,.96)!important;color:#171719!important;border:1px solid #e7e7e7!important;padding:0!important;font:400 25px/1 Arial,sans-serif!important;cursor:pointer;box-shadow:0 3px 12px #00000016;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,color .22s,border-color .22s,box-shadow .22s;transform-origin:center}
+.clothing-wishlist:hover{transform:scale(1.12);background:#171719!important;color:#fff!important;border-color:#171719!important;box-shadow:0 5px 18px #0002}
+.clothing-wishlist.active,.clothing-wishlist.is-saved{background:#171719!important;color:#fff!important;border-color:#171719!important;animation:wsy-heart-pop .34s cubic-bezier(.2,.8,.2,1)}
+.clothing-wishlist:active{transform:scale(.9)}
+@keyframes wsy-heart-pop{0%{transform:scale(.72)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.clothing-wishlist{transition:none}.clothing-wishlist.active,.clothing-wishlist.is-saved{animation:none}}
 .clothing-modal-wishlist{margin-top:12px}
 
 .clothing-hero-motion{min-height:390px;padding:45px clamp(24px,7vw,90px)!important;display:grid;grid-template-columns:1fr .9fr;gap:25px;align-items:center;text-align:left!important;overflow:hidden;position:relative;background:#e6ff4f!important;border:0!important}
