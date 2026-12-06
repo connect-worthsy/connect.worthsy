@@ -1119,3 +1119,12 @@ button,
 button,a,[role=button],input[type=submit],input[type=button]{-webkit-tap-highlight-color:transparent}button:active,a:active,[role=button]:active,input[type=submit]:active,input[type=button]:active{transition-duration:90ms!important}
 .wst-ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);opacity:.24;background:currentColor;animation:wstRipple .58s ease-out forwards;z-index:0}@keyframes wstRipple{to{transform:scale(2.8);opacity:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.wst-reveal{opacity:1!important;transform:none!important}}
+
+/* Storefront header and overlay motion */
+.shop-header.is-scrolled{box-shadow:0 8px 24px rgba(0,0,0,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.worthsy-overlay-drawer[style*="display: flex"] .drawer-content{animation:wstDrawerIn .38s cubic-bezier(.2,.75,.25,1) both}
+.worthsy-overlay-modal[style*="display: flex"] .modal-box{animation:wstModalIn .32s cubic-bezier(.2,.75,.25,1) both}
+.mobile-nav-drawer.open{animation:wstMenuIn .28s cubic-bezier(.2,.75,.25,1) both}
+@keyframes wstDrawerIn{from{opacity:.6;transform:translateX(32px)}to{opacity:1;transform:translateX(0)}}
+@keyframes wstModalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes wstMenuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
