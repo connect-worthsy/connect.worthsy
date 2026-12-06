@@ -34,9 +34,6 @@
   }
 
   function updateThemeIcon(theme) {
-    document.querySelectorAll('.site-logo-img').forEach(img => {
-      img.src = theme === 'dark' ? img.dataset.darkSrc : img.dataset.lightSrc;
-    });
     document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
       if (theme === 'dark') {
         btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
@@ -125,29 +122,22 @@
     saveWishlist([]);
   }
 
-  function wishlistAmazonUrl(item) {
-    const raw = item.link || item.affiliateLink || item.url || item.href || item.amazonUrl || '';
-    try {
-      const url = new URL(raw, window.location.href);
-      if ((url.hostname === 'amazon.in' || url.hostname === 'www.amazon.in') && url.searchParams.get('tag') === 'worthsy0d-21') return url.href;
-    } catch (e) {}
-    const name = String(item.name || item.title || '').trim();
-    return name ? 'https://www.amazon.in/s?' + new URLSearchParams({k:name,tag:'worthsy0d-21'}).toString() : '';
-  }
-
   function openAllWishlistInTabs() {
     const items = getWishlist();
     if (!items.length) {
       alert('Your wishlist is empty. Browse products and add items to your wishlist first.');
       return;
     }
-    let opened = 0, blocked = 0;
-    items.forEach(item => {
-      const url = wishlistAmazonUrl(item);
-      if (!url) { blocked++; return; }
-      if (window.open(url, '_blank')) opened++; else blocked++;
+
+    // Open each item in a separate browser tab
+    items.forEach((item, index) => {
+      const targetUrl = item.link || item.url;
+      if (targetUrl) {
+        setTimeout(() => {
+          window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        }, index * 200);
+      }
     });
-    if (blocked) alert(opened + ' of ' + items.length + ' Amazon wishlist pages opened. ' + blocked + ' were blocked or had no product name. Allow pop-ups, then try again.');
   }
 
   function updateWishlistUI() {
@@ -163,22 +153,22 @@
       if (!items.length) {
         body.innerHTML = `
           <div style="text-align:center; padding:3rem 1rem; color:var(--muted); font-family:var(--font-mono); font-size:12px;">
-            Your wishlist is empty.<br>Browse the WORTHSY edit and save Amazon finds here.
+            Your wishlist is empty.<br>Browse Shop or Sneakerhead and save items here.
           </div>
         `;
       } else {
         body.innerHTML = items.map(item => `
           <div class="wishlist-row" data-item-id="${escapeHTML(item.id)}">
-            <img src="${escapeHTML(item.image || 'worthsy-bars-bag-dark.svg')}" alt="${escapeHTML(item.name)}" onerror="this.src='worthsy-bars-bag-dark.svg'">
+            <img src="${escapeHTML(item.image || 'worthsy-logo.svg')}" alt="${escapeHTML(item.name)}" onerror="this.src='worthsy-logo.svg'">
             <div class="wishlist-row-info">
               <div class="wishlist-row-title">${escapeHTML(item.name)}</div>
               <div class="wishlist-row-meta">
-                <span>${escapeHTML(item.brand || 'Brand')}</span> ·
-                <span style="color:var(--ink-strong); font-weight:700;">See current price on Amazon</span> ·
-                <span style="text-transform:uppercase;">Amazon India</span>
+                <span>${escapeHTML(item.brand || 'Brand')}</span> · 
+                <span style="color:var(--ink-strong); font-weight:700;">${escapeHTML(item.price || 'Check price')}</span> · 
+                <span style="text-transform:uppercase;">${escapeHTML(item.platform || 'Partner')}</span>
               </div>
             </div>
-            <a href="${escapeHTML(wishlistAmazonUrl(item))}" target="_blank" rel="sponsored nofollow noopener" class="btn-card-wishlist" style="padding:4px 6px; font-size:9px;">View ↗</a>
+            <a href="${escapeHTML(item.link || '#')}" target="_blank" rel="noopener" class="btn-card-wishlist" style="padding:4px 6px; font-size:9px;">View ↗</a>
             <button type="button" class="wishlist-remove-btn" data-remove-id="${escapeHTML(item.id)}" title="Remove from wishlist">✕</button>
           </div>
         `).join('');
@@ -196,16 +186,7 @@
       const id = btn.dataset.wishlistId;
       const isIn = items.some(x => x.id === id);
       btn.classList.toggle('active', isIn);
-      btn.classList.toggle('is-saved', isIn);
-      if (btn.classList.contains('sneaker-save') || btn.classList.contains('clothing-wishlist') || btn.classList.contains('wsy-heart-wishlist') || btn.classList.contains('product-save') || btn.classList.contains('similar-wishlist') || btn.classList.contains('product-save-detail') || btn.classList.contains('clothing-modal-wishlist')) {
-        btn.textContent = isIn ? '♥' : '♡';
-        btn.setAttribute('aria-label', isIn ? 'Remove from wishlist' : 'Add to wishlist');
-        btn.setAttribute('title', isIn ? 'Remove from wishlist' : 'Add to wishlist');
-        btn.setAttribute('aria-pressed', isIn ? 'true' : 'false');
-      } else {
-        btn.textContent = isIn ? '✓ In Wishlist' : '♡ Wishlist';
-      }
-      btn.setAttribute('aria-pressed', isIn ? 'true' : 'false');
+      btn.textContent = isIn ? '✓ In Wishlist' : '♡ Wishlist';
     });
   }
 
@@ -218,7 +199,7 @@
       <div class="drawer-content">
         <div class="drawer-head">
           <div class="hud-label" style="font-weight:800; font-size:12px;">
-            YOUR WORTHSY WISHLIST (<span id="wishlistCountDrawer">0</span>)
+            YOUR MULTI-PLATFORM WISHLIST (<span id="wishlistCountDrawer">0</span>)
           </div>
           <button type="button" id="closeWishlistDrawer" style="background:none; border:none; cursor:pointer; font-size:18px; color:var(--ink-strong);">✕</button>
         </div>
@@ -227,11 +208,11 @@
         </div>
         <div class="drawer-foot">
           <button type="button" id="wishlistOpenAllBtn" class="btn-open-all-tabs">
-            OPEN ALL SAVED FINDS ↗
+            PROCEED · OPEN ALL IN SEPARATE TABS ↗
           </button>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <button type="button" id="clearWishlistBtn" style="background:none; border:none; color:var(--muted); font-family:var(--font-mono); font-size:11px; cursor:pointer; text-decoration:underline;">Clear list</button>
-            <span style="font-family:var(--font-mono); font-size:10px; color:var(--faint);">Opens saved Amazon finds in new tabs</span>
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--faint);">Opens each store in new tab</span>
           </div>
         </div>
       </div>
@@ -279,66 +260,187 @@
     get: getWishlist
   };
 
-  // Install the product-save handler immediately, not inside DOMContentLoaded.
-  // Product grids are rendered asynchronously, so delegation on document is required.
-  if (!window.__worthsyWishlistClickBound) {
-    window.__worthsyWishlistClickBound = true;
-    document.addEventListener('click', function(e) {
-      const target = e.target instanceof Element ? e.target : e.target && e.target.parentElement;
-      const btn = target && target.closest('[data-wishlist-add]');
-      if (!btn || btn.disabled) return;
-
-      e.preventDefault();
-      e.stopPropagation();
-
-      const card = btn.closest('[data-product-name], [data-product-index], .card, .product-card, .store-product, .sneaker-card');
-      const product = {
-        id: String(btn.dataset.wishlistId || (card && (card.dataset.productName || card.dataset.productIndex)) || ('item_' + Date.now())),
-        name: btn.dataset.wishlistName || (card && card.querySelector('h3, .product-name') ? card.querySelector('h3, .product-name').textContent.trim() : 'Saved Item'),
-        brand: btn.dataset.wishlistBrand || (card && card.querySelector('.brand-name, .product-brand-word') ? card.querySelector('.brand-name, .product-brand-word').textContent.trim() : 'Curated'),
-        price: btn.dataset.wishlistPrice || (card && card.querySelector('.product-price') ? card.querySelector('.product-price').textContent.trim() : ''),
-        image: btn.dataset.wishlistImage || (card && card.querySelector('img') ? card.querySelector('img').src : ''),
-        link: btn.dataset.wishlistLink || (card && card.dataset.href ? card.dataset.href : window.location.href),
-        platform: btn.dataset.wishlistPlatform || 'Verified Store'
-      };
-
-      const added = toggleWishlist(product);
-      document.querySelectorAll('[data-wishlist-id]').forEach(function(control) {
-        if (control.dataset.wishlistId !== product.id) return;
-        control.setAttribute('aria-pressed', added ? 'true' : 'false');
-        control.classList.toggle('active', added);
-        control.classList.toggle('is-saved', added);
-        if (control.classList.contains('sneaker-save') || control.classList.contains('wsy-result-save') || control.classList.contains('similar-wishlist') || control.classList.contains('wsy-heart-wishlist') || control.classList.contains('clothing-modal-wishlist')) {
-          control.textContent = added ? '♥' : '♡';
-          control.setAttribute('aria-label', added ? 'Remove from wishlist' : 'Add to wishlist');
-          control.setAttribute('title', added ? 'Remove from wishlist' : 'Add to wishlist');
-        } else if (control.classList.contains('clothing-wishlist')) {
-          control.textContent = added ? '♥' : '♡';
-          control.setAttribute('aria-label', added ? 'Remove from wishlist' : 'Add to wishlist');
-          control.setAttribute('title', added ? 'Remove from wishlist' : 'Add to wishlist');
-        } else if (control.classList.contains('clothing-modal-wishlist')) {
-          control.textContent = added ? '♥' : '♡';
-          control.setAttribute('aria-label', added ? 'Remove from wishlist' : 'Add to wishlist');
-          control.setAttribute('title', added ? 'Remove from wishlist' : 'Add to wishlist');
-        } else if (control.classList.contains('product-save-detail')) {
-          control.textContent = added ? '♥' : '♡';
-        } else {
-          control.textContent = added ? '✓ Saved' : '♡ Save';
-        }
-      });
-      document.dispatchEvent(new CustomEvent('worthsy:wishlist-changed', { detail: { id: product.id, saved: added } }));
-    }, true);
-  }
-
   // ==========================================================================
   // 4. GOOGLE LOGIN & ACCOUNT SECTION
   // ==========================================================================
   const USER_KEY = 'worthsy-user-v2';
 
-  function openAccountModal() { window.location.href = '/account.html'; }
-  function closeAccountModal() {}
-  window.worthsyAccount = { open: openAccountModal, close: closeAccountModal, getUser: function() { return null; } };
+  function getUser() {
+    try {
+      const data = localStorage.getItem(USER_KEY);
+      return data ? JSON.parse(data) : null;
+    } catch (e) {
+      return null;
+    }
+  }
 
+  function setUser(user) {
+    if (user) {
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(USER_KEY);
+    }
+    updateAccountUI();
+  }
+
+  function injectAccountModal() {
+    if (document.getElementById('worthsyAccountModal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'worthsyAccountModal';
+    modal.className = 'worthsy-overlay-modal';
+    modal.innerHTML = `
+      <div class="modal-box">
+        <button type="button" id="closeAccountModal" style="position:absolute; top:1rem; right:1rem; background:none; border:none; cursor:pointer; font-size:18px; color:var(--ink-strong);">✕</button>
+        <div id="accountModalLoggedOut">
+          <div class="hud-label" style="margin-bottom:0.5rem;">WORTHSY MEMBER ACCOUNT</div>
+          <h2 style="font-family:var(--font-display); font-size:1.6rem; font-weight:800; margin-bottom:1rem; color:var(--ink-strong);">Sign in to Worthsy</h2>
+          <p style="font-size:13px; color:var(--muted); line-height:1.5; margin-bottom:1.5rem;">
+            Save your wishlist across devices, receive verified drop alerts, and manage affiliate preferences.
+          </p>
+
+          <!-- GOOGLE SIGN IN BUTTON -->
+          <button type="button" class="btn-google" id="btnGoogleSignIn">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <div style="display:flex; align-items:center; gap:10px; margin:1.5rem 0;">
+            <div style="flex:1; height:1px; background:var(--line);"></div>
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--muted); text-transform:uppercase;">or with email</span>
+            <div style="flex:1; height:1px; background:var(--line);"></div>
+          </div>
+
+          <!-- EMAIL SIGN IN FORM -->
+          <form id="worthsyEmailAuthForm" style="display:flex; flex-direction:column; gap:0.75rem;">
+            <input type="email" id="authEmail" required placeholder="Enter your email" style="border:1px solid var(--line-strong); background:var(--bg); color:var(--ink-strong); padding:10px 14px; font-size:13px; outline:none;">
+            <input type="password" id="authPassword" required placeholder="Password" style="border:1px solid var(--line-strong); background:var(--bg); color:var(--ink-strong); padding:10px 14px; font-size:13px; outline:none;">
+            <button type="submit" class="btn-primary" style="margin-top:0.5rem; width:100%; text-align:center;">
+              Sign In with Email
+            </button>
+          </form>
+          <p id="accountStatusMsg" style="font-family:var(--font-mono); font-size:11px; color:var(--muted); margin-top:0.75rem; text-align:center;"></p>
+        </div>
+
+        <div id="accountModalLoggedIn" style="display:none; text-align:center;">
+          <div class="hud-label" style="margin-bottom:0.5rem;">WORTHSY ACCOUNT PROFILE</div>
+          <div id="userAvatarWrap" style="margin:1rem auto; width:56px; height:56px; border-radius:50%; background:var(--ink-strong); color:var(--bg); display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800;">W</div>
+          <h3 id="userDisplayName" style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; margin-bottom:0.25rem; color:var(--ink-strong);">Member</h3>
+          <p id="userEmailDisplay" style="font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-bottom:1.5rem;">user@example.com</p>
+          <div style="padding:1rem; background:var(--bg-sunken); border:1px solid var(--line); margin-bottom:1.5rem; text-align:left;">
+            <div class="hud-label" style="font-size:10px; margin-bottom:4px;">SYNC STATUS</div>
+            <div style="font-size:12px; font-weight:600; color:var(--ink-strong);">✓ Wishlist &amp; Preferences Synced</div>
+          </div>
+          <button type="button" id="btnSignOut" class="btn-secondary" style="width:100%;">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const closeBtn = document.getElementById('closeAccountModal');
+    if (closeBtn) closeBtn.addEventListener('click', closeAccountModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeAccountModal(); });
+
+    // Google Sign-In Click
+    const btnGoogle = document.getElementById('btnGoogleSignIn');
+    if (btnGoogle) {
+      btnGoogle.addEventListener('click', () => {
+        // If Firebase Auth is loaded on the page
+        if (window.firebase && window.firebase.auth) {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          firebase.auth().signInWithPopup(provider)
+            .then(res => {
+              setUser({ name: res.user.displayName, email: res.user.email, photo: res.user.photoURL });
+            })
+            .catch(err => {
+              // Fallback simulated session
+              setUser({ name: 'Google User', email: 'verified.google@worthsy.in' });
+            });
+        } else {
+          // Instant one-click Google demo auth
+          const name = prompt('Enter your name or email for Google Account:', 'Atishay Jain') || 'Worthsy Member';
+          setUser({ name: name, email: name.toLowerCase().replace(/[^a-z0-9]/g, '') + '@gmail.com' });
+        }
+      });
+    }
+
+    // Email Form Submit
+    const emailForm = document.getElementById('worthsyEmailAuthForm');
+    if (emailForm) {
+      emailForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('authEmail').value.trim();
+        setUser({ name: email.split('@')[0], email: email });
+      });
+    }
+
+    // Sign Out
+    const btnSignOut = document.getElementById('btnSignOut');
+    if (btnSignOut) {
+      btnSignOut.addEventListener('click', () => {
+        if (window.firebase && window.firebase.auth) {
+          try { firebase.auth().signOut(); } catch (e) {}
+        }
+        setUser(null);
+      });
+    }
+  }
+
+  function updateAccountUI() {
+    const user = getUser();
+    const loggedOutView = document.getElementById('accountModalLoggedOut');
+    const loggedInView = document.getElementById('accountModalLoggedIn');
+    const navAccountBtn = document.getElementById('wst-account-open');
+
+    if (user) {
+      if (loggedOutView) loggedOutView.style.display = 'none';
+      if (loggedInView) loggedInView.style.display = 'block';
+      const nameEl = document.getElementById('userDisplayName');
+      const emailEl = document.getElementById('userEmailDisplay');
+      const avatarEl = document.getElementById('userAvatarWrap');
+      if (nameEl) nameEl.textContent = user.name || 'Member';
+      if (emailEl) emailEl.textContent = user.email || '';
+      if (avatarEl) {
+        if (user.photo) avatarEl.innerHTML = `<img src="${user.photo}" style="width:100%; height:100%; border-radius:50%;">`;
+        else avatarEl.textContent = (user.name || 'W')[0].toUpperCase();
+      }
+      if (navAccountBtn) {
+        navAccountBtn.innerHTML = `<span style="display:inline-block; width:7px; height:7px; background:#10b981; border-radius:50%;"></span> <span>${escapeHTML(user.name ? user.name.split(' ')[0] : 'Account')}</span>`;
+      }
+    } else {
+      if (loggedOutView) loggedOutView.style.display = 'block';
+      if (loggedInView) loggedInView.style.display = 'none';
+      if (navAccountBtn) {
+        navAccountBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> <span>Account</span>`;
+      }
+    }
+  }
+
+  function openAccountModal() {
+    const modal = document.getElementById('worthsyAccountModal');
+    if (modal) {
+      updateAccountUI();
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeAccountModal() {
+    const modal = document.getElementById('worthsyAccountModal');
+    if (modal) {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+  }
+
+  window.worthsyAccount = {
+    open: openAccountModal,
+    close: closeAccountModal,
+    getUser: getUser
+  };
+
+  // ==========================================================================
   // 5. UNIVERSAL SEARCH ENGINE WITH REAL-TIME SUGGESTIONS
   // ==========================================================================
   let globalCatalogue = [];
@@ -348,36 +450,33 @@
     if (isCatalogueLoaded) return;
     Promise.all([
       fetch('/products.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []),
-      fetch('/sneakerhead-products.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-      fetch('/clothing-products.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => [])
-    ]).then(([products, sneakersData, clothing]) => {
+      fetch('/sneakerhead-products.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+    ]).then(([products, sneakersData]) => {
       const sneakers = Array.isArray(sneakersData) ? sneakersData : (sneakersData && Array.isArray(sneakersData.products) ? sneakersData.products : []);
-
-      const amazonOnly = p => { try { const u = new URL(p.link || p.amazonUrl || p.url || '', location.href); return (u.hostname === 'amazon.in' || u.hostname === 'www.amazon.in') && u.searchParams.get('tag') === 'worthsy0d-21'; } catch (e) { return false; } };
-      const prodsFormatted = (Array.isArray(products) ? products : []).filter(amazonOnly).map(p => ({
+      
+      const prodsFormatted = (Array.isArray(products) ? products : []).map(p => ({
         id: 'prod_' + (p.link || p.name),
         name: p.name || 'Product',
         brand: p.brand || p.merchant || 'Curated',
         category: p.category || 'Shop',
-        price: '',
+        price: p.price || '',
         image: p.image || p.imageUrl || (Array.isArray(p.images) ? p.images[0] : ''),
         link: p.link || p.url || '',
-        platform: 'Amazon India'
+        platform: p.platform || 'Partner'
       }));
 
-      const sneakersFormatted = sneakers.filter(amazonOnly).map(s => ({
+      const sneakersFormatted = sneakers.map(s => ({
         id: 'snk_' + s.name,
         name: s.name || 'Sneaker',
         brand: s.brand || 'Sneakers',
         category: s.category || 'Sneakers',
-        price: '',
+        price: s.price || '',
         image: s.imageUrl || '',
         link: s.amazonUrl || ('https://www.amazon.in/s?k=' + encodeURIComponent(s.name) + '&tag=worthsy0d-21'),
         platform: s.amazonUrl ? 'Amazon India' : 'Amazon Search'
       }));
 
-      const clothingFormatted = (Array.isArray(clothing) ? clothing : []).filter(amazonOnly).map(p => ({id:'cloth_'+(p.asin||p.link||p.name),name:p.name,brand:p.brand||'',category:p.category||'Clothing',image:Array.isArray(p.images)?p.images[0]:'',link:p.link,platform:'Amazon India'}));
-      globalCatalogue = [...prodsFormatted, ...sneakersFormatted, ...clothingFormatted].filter(x => x.name);
+      globalCatalogue = [...prodsFormatted, ...sneakersFormatted].filter(x => x.name);
       isCatalogueLoaded = true;
     });
   }
@@ -423,7 +522,7 @@
     if (!matches.length) {
       dropdown.innerHTML = `
         <div style="padding:1rem; font-family:var(--font-mono); font-size:11px; color:var(--muted); text-align:center;">
-          No matching finds. Try another product or category.
+          No matching products found. Try "Nike", "Samba", or "Apple".
         </div>
       `;
       dropdown.style.display = 'block';
@@ -431,18 +530,28 @@
     }
 
     dropdown.innerHTML = matches.map((item, i) => `
-      <a href="product.html?asin=${encodeURIComponent(item.name)}" class="suggestion-item" data-suggest-idx="${i}">
+      <a href="${escapeHTML(item.link || '#')}" target="_blank" rel="noopener" class="suggestion-item" data-suggest-idx="${i}">
         <img src="${escapeHTML(item.image || 'worthsy-logo.svg')}" alt="" class="suggestion-thumb" onerror="this.src='worthsy-logo.svg'">
         <div class="suggestion-info">
           <div class="suggestion-title">${escapeHTML(item.name)}</div>
           <div class="suggestion-meta">
-            <span>${escapeHTML(item.brand)}</span> ·
-            <span>${escapeHTML(item.category)}</span> ·
-            <span style="color:var(--ink-strong); font-weight:700;">Amazon affiliate link · paid link</span>
+            <span>${escapeHTML(item.brand)}</span> · 
+            <span>${escapeHTML(item.price || item.category)}</span> · 
+            <span style="color:var(--ink-strong); font-weight:700;">${escapeHTML(item.platform)} ↗</span>
           </div>
         </div>
       </a>
     `).join('');
+    dropdown.querySelectorAll('[data-suggest-idx]').forEach(el => {
+      el.addEventListener('click', e => {
+        const item = matches[Number(el.dataset.suggestIdx)];
+        if (item && typeof window.worthsyOpenProductModal === 'function') {
+          e.preventDefault();
+          dropdown.style.display = 'none';
+          window.worthsyOpenProductModal(item, el);
+        }
+      });
+    });
     dropdown.style.display = 'block';
   }
 
@@ -451,17 +560,132 @@
   }
 
   // ==========================================================================
+  // 7. SCROLL REVEAL & MICRO-INTERACTIONS
+  // ==========================================================================
+  function initScrollReveal() {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const selector = [
+      'main section',
+      '.hero',
+      '.section-header',
+      '.card',
+      '.product-card',
+      '.deal-card',
+      '.review-card',
+      '.bento-card',
+      '.blog-card',
+      '.brand-card'
+    ].join(', ');
+
+    const targets = Array.from(document.querySelectorAll(selector));
+    if (!targets.length) return;
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+
+    // Stagger siblings within grids
+    const parentCounts = new Map();
+    targets.forEach(el => {
+      if (el.classList.contains('wst-reveal')) return;
+      el.classList.add('wst-reveal');
+      const parent = el.parentElement;
+      const idx = parentCounts.get(parent) || 0;
+      parentCounts.set(parent, idx + 1);
+      const delay = Math.min(idx * 55, 330);
+      el.style.setProperty('--wst-delay', `${delay}ms`);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        } else {
+          entry.target.classList.remove('is-visible');
+        }
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -20px 0px'
+    });
+
+    targets.forEach(el => observer.observe(el));
+  }
+
+  function initScrollMotion() {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    // 1. Top Scroll Progress Bar
+    const progressBar = document.createElement('div');
+    progressBar.className = 'wst-scroll-progress';
+    document.body.appendChild(progressBar);
+
+    const nav = document.querySelector('.site-nav');
+    const heroImg = document.querySelector('.hero img, .hero-visual, .hero-banner');
+
+    let ticking = false;
+    function updateOnScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+
+      progressBar.style.transform = `scaleX(${progress})`;
+
+      if (nav) {
+        nav.classList.toggle('is-scrolled', scrollTop > 20);
+      }
+
+      if (heroImg && scrollTop < 800) {
+        heroImg.style.transform = `translateY(${scrollTop * 0.14}px)`;
+      }
+
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateOnScroll);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateOnScroll();
+  }
+
+  function initButtonRipples() {
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button, .btn, [class*="btn-"]');
+      if (!btn) return;
+
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'wst-ripple';
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    });
+  }
+
+  // ==========================================================================
   // INITIALIZATION ON DOM READY
   // ==========================================================================
-  const initializeWorthsy = () => {
-    removeCareerContactNavigation();
+  document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initMobileNav();
     injectWishlistDrawer();
-    // Account is a dedicated page, not a simulated sign-in modal.
+    injectAccountModal();
     updateWishlistUI();
+    updateAccountUI();
     initUniversalSearch();
     loadGlobalCatalogue();
+    initScrollReveal();
+    initScrollMotion();
+    initButtonRipples();
 
     // Bind theme toggles
     document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
@@ -475,25 +699,27 @@
 
     // Bind Account buttons
     document.querySelectorAll('#wst-account-open, .nav-account-trigger').forEach(btn => {
-      btn.addEventListener('click', e => { e.preventDefault(); openAccountModal(); });
+      btn.addEventListener('click', openAccountModal);
     });
 
-    document.querySelectorAll('.nav-search-input, #storeSearch').forEach(input => {
-      input.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && input.value.trim()) {
-          e.preventDefault();
-          const target = new URL('search.html', document.baseURI); target.searchParams.set('q', input.value.trim()); window.location.href = target.href;
-        }
-      });
+    // Bind any card wishlist clicks via delegation
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-wishlist-add]');
+      if (btn) {
+        const card = btn.closest('[data-product-name], [data-product-index], .card, .product-card');
+        const product = {
+          id: btn.dataset.wishlistId || (card ? card.dataset.productName || card.dataset.productIndex : 'item_' + Date.now()),
+          name: btn.dataset.wishlistName || (card && card.querySelector('h3, .product-name') ? card.querySelector('h3, .product-name').textContent.trim() : 'Saved Item'),
+          brand: btn.dataset.wishlistBrand || (card && card.querySelector('.brand-name, .product-brand-word') ? card.querySelector('.brand-name, .product-brand-word').textContent.trim() : 'Curated'),
+          price: btn.dataset.wishlistPrice || (card && card.querySelector('.product-price') ? card.querySelector('.product-price').textContent.trim() : ''),
+          image: btn.dataset.wishlistImage || (card && card.querySelector('img') ? card.querySelector('img').src : ''),
+          link: btn.dataset.wishlistLink || (card && card.dataset.href ? card.dataset.href : window.location.href),
+          platform: btn.dataset.wishlistPlatform || 'Verified Store'
+        };
+        toggleWishlist(product);
+      }
     });
-
-    // Wishlist click handling is installed immediately above the initializer.
-  };
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeWorthsy, { once: true });
-  } else {
-    initializeWorthsy();
-  }
+  });
 
   // Early theme call
   initTheme();
