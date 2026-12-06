@@ -605,7 +605,7 @@
     progressBar.className = 'wst-scroll-progress';
     document.body.appendChild(progressBar);
 
-    const nav = document.querySelector('.site-nav');
+    const nav = document.querySelector('.site-nav, .shop-header');
     const heroImg = document.querySelector('.hero img, .hero-visual, .hero-banner');
 
     let ticking = false;
