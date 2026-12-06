@@ -2,3 +2,6 @@ project_id = "aipooedxncqslcrxfyyv"
 
 [functions.submit-amazon-product]
 verify_jwt = false
+
+[functions.worthsy-form-submit]
+verify_jwt = false
