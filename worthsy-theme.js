@@ -567,12 +567,7 @@
     const firstSection = document.querySelector('main > section, main > .hero, main > .worthsy-home-main > section');
     if (firstSection && !prefersReduced) firstSection.classList.add('wst-hero-enter');
     document.body.classList.add('wst-motion-ready');
-    const selector = [
-      'main section','main article','.hero','.section-header','.section-heading','.card','.product-card',
-      '.deal-card','.review-card','.bento-card','.blog-card','.brand-card','.category-card','.sneaker-card',
-      '.clothing-card','.product-tile','.product-item','.collection-banner','.home-converter-card',
-      '.home-brand-strip','.home-trust-strip'
-    ].join(', ');
+    const selector = ['main section','main article','.hero','.section-header','.section-heading','.card','.product-card','.deal-card','.review-card','.bento-card','.blog-card','.brand-card','.category-card','.sneaker-card','.clothing-card','.product-tile','.product-item','.collection-banner','.home-converter-card','.home-brand-strip','.home-trust-strip'].join(', ');
     const parentCounts = new WeakMap();
     let observer = null;
     function prepareReveal(el) {
@@ -586,14 +581,9 @@
       el.style.setProperty('--wst-delay', Math.min(idx * 45, 270) + 'ms');
       if (observer) observer.observe(el);
     }
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      document.querySelectorAll(selector).forEach(el => el.classList.add('is-visible'));
-      return;
-    }
+    if (prefersReduced || !('IntersectionObserver' in window)) { document.querySelectorAll(selector).forEach(el => el.classList.add('is-visible')); return; }
     observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-      });
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
     }, { threshold: 0.06, rootMargin: '0px 0px -32px 0px' });
     document.querySelectorAll(selector).forEach(prepareReveal);
     const mutationObserver = new MutationObserver(records => {
