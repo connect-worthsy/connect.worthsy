@@ -20,8 +20,8 @@
   --line-strong: #b5b4af;
   --invert-bg: #111112;
   --invert-fg: #f2f1ee;
-  --accent: #0a0a0a;
-  --accent-ink: #0a0a0a;
+  --accent: #d71920;
+  --accent-ink: #d71920;
   --card-bg: #f8f7f4;
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
   --shadow-md: 0 6px 14px rgba(0,0,0,0.08);
@@ -39,8 +39,8 @@
   --line-strong: #38383e;
   --invert-bg: #f2f1ee;
   --invert-fg: #0b0b0c;
-  --accent: #ffffff;
-  --accent-ink: #ffffff;
+  --accent: #ff3b44;
+  --accent-ink: #ff3b44;
   --card-bg: #131316;
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
   --shadow-md: 0 6px 14px rgba(0,0,0,0.5);
@@ -131,7 +131,7 @@ img, svg {
 
 .site-nav-inner {
   display: flex;
-  min-height: 58px;
+  min-height: 52px;
   align-items: stretch;
   justify-content: space-between;
 }
@@ -161,12 +161,10 @@ img, svg {
 }
 
 .site-logo-img {
-  height: 32px;
-  width: 32px;
-  border-radius: 8px;
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
   object-fit: contain;
-  flex: 0 0 32px;
-  display: block;
 }
 
 .nav-links {
@@ -857,35 +855,257 @@ img, svg {
   background: var(--bg-sunken);
 }
 
+/* ==========================================================================
+   ANIMATIONS & TRANSITIONS SYSTEM
+   ========================================================================== */
 
-/* Clothing navigation addition: keep the full desktop nav usable without squeezing the action controls. */
-@media (min-width:1101px) and (max-width:1440px){
- .nav-link{padding-left:clamp(10px,.9vw,14px);padding-right:clamp(10px,.9vw,14px);font-size:11px;letter-spacing:.08em}
- .nav-search-container{max-width:150px}
- .wishlist-btn,.account-btn{padding-left:8px;padding-right:8px;font-size:10px;gap:4px}
+/* Smooth theme & color transitions */
+body,
+.site-nav,
+.site-container,
+.card,
+.product-card,
+.deal-card,
+.review-card,
+.bento-card,
+.mobile-nav-drawer,
+.wishlist-drawer,
+.account-modal {
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@media (min-width:992px) and (max-width:1100px){
- .nav-links{display:none!important}
- .mobile-menu-btn{display:flex!important}
- .nav-search-container{display:none!important}
+
+/* Keyframes */
+@keyframes worthsyFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Shared product-card wishlist heart: consistent across WORTHSY catalogues */
-.wsy-heart-wishlist,.product-actions .wsy-heart-wishlist{width:38px!important;height:38px!important;min-width:38px;padding:0!important;display:inline-grid;place-items:center;border:1px solid #e5e5e5!important;border-radius:50%!important;background:rgba(255,255,255,.97)!important;color:#171719!important;font:400 23px/1 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 2px 10px #00000012;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
-.wsy-heart-wishlist:hover{transform:scale(1.1);background:#171719!important;color:#fff!important;border-color:#171719!important;box-shadow:0 5px 15px #0002}
-.wsy-heart-wishlist.active,.wsy-heart-wishlist.is-saved{background:#171719!important;color:#fff!important;border-color:#171719!important;animation:wsy-heart-pop .34s cubic-bezier(.2,.8,.2,1)}
-.wsy-heart-wishlist:active{transform:scale(.9)}
-@keyframes wsy-heart-pop{0%{transform:scale(.72)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.wsy-heart-wishlist{transition:none}.wsy-heart-wishlist.active,.wsy-heart-wishlist.is-saved{animation:none}}
+@keyframes worthsyFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
-/* WORTHSY universal product wishlist control — consistent 40px heart */
-:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.clothing-modal-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail){box-sizing:border-box!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;display:grid!important;place-items:center!important;padding:0!important;border:1px solid #e8e8e8!important;border-radius:50%!important;background:rgba(255,255,255,.97)!important;color:#171719!important;font:400 24px/1 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 3px 12px #00000018!important;cursor:pointer!important;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,border-color .2s,box-shadow .2s!important}
-:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail):hover{transform:scale(1.1);background:#171719!important;color:#fff!important;border-color:#171719!important;box-shadow:0 5px 16px #0002!important}
-:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail).active,:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail).is-saved{background:#171719!important;color:#fff!important;border-color:#171719!important;animation:wsy-heart-pop .34s cubic-bezier(.2,.8,.2,1)}
-:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail):active{transform:scale(.9)}
-.store-product,.product-card,.sneaker-card,.similar-card{position:relative}
-.store-product .product-save,.sneaker-card .sneaker-save,.similar-card .similar-wishlist{position:absolute!important;right:10px!important;top:10px!important;z-index:6!important}
-.product-card .wsy-heart-wishlist{position:absolute!important;right:10px!important;top:10px!important;z-index:6!important}
-.product-save-detail{display:grid!important;margin-top:16px!important}
-@keyframes wsy-heart-pop{0%{transform:scale(.72)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail){transition:none!important}:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail).active,:is(.wsy-heart-wishlist,.product-save,.sneaker-save,.clothing-wishlist,.similar-wishlist,.wsy-result-save,.product-save-detail).is-saved{animation:none!important}}
+@keyframes worthsyPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Scroll-reveal utility */
+.wst-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--wst-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.wst-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Interactive buttons & nav links */
+button,
+.btn,
+[class*="btn-"],
+.nav-link,
+.theme-toggle-btn,
+.mobile-menu-btn {
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+button:active,
+.btn:active,
+[class*="btn-"]:active,
+.theme-toggle-btn:active {
+  transform: scale(0.97);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Card hover lift & image zoom */
+.card,
+.product-card,
+.deal-card,
+.review-card,
+.bento-card {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.card:hover,
+.product-card:hover,
+.deal-card:hover,
+.review-card:hover,
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--line-strong);
+}
+
+.card img,
+.product-card img,
+.deal-card img,
+.review-card img,
+.bento-card img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover img,
+.product-card:hover img,
+.deal-card:hover img,
+.review-card:hover img,
+.bento-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Wishlist pop feedback */
+.wst-pop {
+  animation: worthsyPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Top Scroll Progress Bar */
+.wst-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+  transition: transform 0.08s linear;
+}
+
+/* Sticky Nav Scrolled State */
+.site-nav.is-scrolled {
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Landing Page Hero Entrance */
+@keyframes worthsyHeroIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero h1,
+.hero-title,
+.hero p,
+.hero-subtitle,
+.hero .btn,
+.hero [class*="btn-"] {
+  animation: worthsyHeroIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero p,
+.hero-subtitle {
+  animation-delay: 0.12s;
+}
+
+.hero .btn,
+.hero [class*="btn-"] {
+  animation-delay: 0.22s;
+}
+
+/* Button Click Ripple */
+button,
+.btn,
+[class*="btn-"] {
+  position: relative;
+  overflow: hidden;
+}
+
+.wst-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.22;
+  transform: scale(0);
+  animation: worthsyRipple 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes worthsyRipple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .wst-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
