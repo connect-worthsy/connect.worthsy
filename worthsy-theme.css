@@ -107,10 +107,10 @@ img, svg {
 
 /* Layout Framework */
 .site-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  border-left: 1px solid var(--line);
-  border-right: 1px solid var(--line);
+  max-width: 100%;
+  margin: 0;
+  border-left: none;
+  border-right: none;
   position: relative;
   width: 100%;
   flex: 1 0 auto;
@@ -505,8 +505,8 @@ img, svg {
 }
 
 .footer-grid {
-  max-width: 1280px;
-  margin: 0 auto;
+  max-width: 100%;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 2.5rem;
@@ -542,8 +542,8 @@ img, svg {
 }
 
 .footer-bottom {
-  max-width: 1280px;
-  margin: 2rem auto 0;
+  max-width: 100%;
+  margin: 2rem 0 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1111,20 +1111,100 @@ button,
 }
 
 
-/* WORTHSY motion polish — shared across pages */
-.wst-hero-enter{animation:wstHeroArrival .82s cubic-bezier(.2,.75,.25,1) both}.wst-hero-enter>*{animation:wstHeroChild .72s cubic-bezier(.2,.75,.25,1) both}
-.wst-hero-enter>*:nth-child(2){animation-delay:90ms}.wst-hero-enter>*:nth-child(3){animation-delay:160ms}.wst-hero-enter>*:nth-child(4){animation-delay:220ms}
-@keyframes wstHeroArrival{from{opacity:.72}to{opacity:1}}@keyframes wstHeroChild{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-.wst-reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity .68s cubic-bezier(.2,.75,.25,1),transform .68s cubic-bezier(.2,.75,.25,1);transition-delay:var(--wst-delay,0ms);will-change:opacity,transform}.wst-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
-button,a,[role=button],input[type=submit],input[type=button]{-webkit-tap-highlight-color:transparent}button:active,a:active,[role=button]:active,input[type=submit]:active,input[type=button]:active{transition-duration:90ms!important}
-.wst-ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);opacity:.24;background:currentColor;animation:wstRipple .58s ease-out forwards;z-index:0}@keyframes wstRipple{to{transform:scale(2.8);opacity:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.wst-reveal{opacity:1!important;transform:none!important}}
+/* ==========================================================================
+   FULL-SCREEN & MOBILE RESPONSIVE OPTIMIZATIONS
+   ========================================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
 
-/* Storefront header and overlay motion */
-.shop-header.is-scrolled{box-shadow:0 8px 24px rgba(0,0,0,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.worthsy-overlay-drawer[style*="display: flex"] .drawer-content{animation:wstDrawerIn .38s cubic-bezier(.2,.75,.25,1) both}
-.worthsy-overlay-modal[style*="display: flex"] .modal-box{animation:wstModalIn .32s cubic-bezier(.2,.75,.25,1) both}
-.mobile-nav-drawer.open{animation:wstMenuIn .28s cubic-bezier(.2,.75,.25,1) both}
-@keyframes wstDrawerIn{from{opacity:.6;transform:translateX(32px)}to{opacity:1;transform:translateX(0)}}
-@keyframes wstModalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes wstMenuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width: 768px) {
+  .site-logo-link {
+    padding: 0 0.85rem;
+    font-size: 14px;
+  }
+
+  .site-nav-right {
+    gap: 0.4rem;
+    padding-right: 0.5rem;
+  }
+
+  .wishlist-btn, .account-btn {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .wishlist-btn span:first-child {
+    display: none;
+  }
+
+  .wishlist-btn::before {
+    content: "♡";
+    font-size: 13px;
+  }
+
+  .account-btn span {
+    display: none;
+  }
+
+  .section-eyebrow {
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .grid-lineup {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .artcraft-card-media {
+    height: 160px;
+    padding: 0.75rem;
+  }
+
+  .artcraft-card-body {
+    padding: 0.85rem;
+  }
+
+  .artcraft-card-title {
+    font-size: 13px;
+  }
+
+  .artcraft-card-desc {
+    font-size: 11px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .artcraft-card-footer {
+    padding: 0.65rem 0.85rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .site-footer {
+    padding: 2.5rem 1rem 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .modal-box {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .grid-lineup {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
