@@ -159,7 +159,7 @@
       } else {
         body.innerHTML = items.map(item => `
           <div class="wishlist-row" data-item-id="${escapeHTML(item.id)}">
-            <img src="${escapeHTML(item.image || '')}" alt="${escapeHTML(item.name)}" onerror="this.style.display='none'">
+            <img src="${escapeHTML(item.image || 'worthsy-logo.svg')}" alt="${escapeHTML(item.name)}" onerror="this.src='worthsy-logo.svg'">
             <div class="wishlist-row-info">
               <div class="wishlist-row-title">${escapeHTML(item.name)}</div>
               <div class="wishlist-row-meta">
@@ -531,7 +531,7 @@
 
     dropdown.innerHTML = matches.map((item, i) => `
       <a href="${escapeHTML(item.link || '#')}" target="_blank" rel="noopener" class="suggestion-item" data-suggest-idx="${i}">
-        <img src="${escapeHTML(item.image || '')}" alt="" class="suggestion-thumb" onerror="this.style.display='none'">
+        <img src="${escapeHTML(item.image || 'worthsy-logo.svg')}" alt="" class="suggestion-thumb" onerror="this.src='worthsy-logo.svg'">
         <div class="suggestion-info">
           <div class="suggestion-title">${escapeHTML(item.name)}</div>
           <div class="suggestion-meta">
@@ -564,53 +564,36 @@
   // ==========================================================================
   function initScrollReveal() {
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const selector = [
-      'main section',
-      '.hero',
-      '.section-header',
-      '.card',
-      '.product-card',
-      '.deal-card',
-      '.review-card',
-      '.bento-card',
-      '.blog-card',
-      '.brand-card'
-    ].join(', ');
-
-    const targets = Array.from(document.querySelectorAll(selector));
-    if (!targets.length) return;
-
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      targets.forEach(el => el.classList.add('is-visible'));
-      return;
-    }
-
-    // Stagger siblings within grids
-    const parentCounts = new Map();
-    targets.forEach(el => {
-      if (el.classList.contains('wst-reveal')) return;
+    const firstSection = document.querySelector('main > section, main > .hero, main > .worthsy-home-main > section');
+    if (firstSection && !prefersReduced) firstSection.classList.add('wst-hero-enter');
+    document.body.classList.add('wst-motion-ready');
+    const selector = ['main section','main article','.hero','.section-header','.section-heading','.card','.product-card','.deal-card','.review-card','.bento-card','.blog-card','.brand-card','.category-card','.sneaker-card','.clothing-card','.product-tile','.product-item','.collection-banner','.home-converter-card','.home-brand-strip','.home-trust-strip'].join(', ');
+    const parentCounts = new WeakMap();
+    let observer = null;
+    function prepareReveal(el) {
+      if (!(el instanceof Element) || el.matches('.wst-reveal, [data-no-reveal]')) return;
+      if (el.closest('.worthsy-overlay-drawer, .worthsy-overlay-modal')) return;
+      if (prefersReduced) { el.classList.add('is-visible'); return; }
       el.classList.add('wst-reveal');
       const parent = el.parentElement;
-      const idx = parentCounts.get(parent) || 0;
-      parentCounts.set(parent, idx + 1);
-      const delay = Math.min(idx * 55, 330);
-      el.style.setProperty('--wst-delay', `${delay}ms`);
+      const idx = parent ? (parentCounts.get(parent) || 0) : 0;
+      if (parent) parentCounts.set(parent, idx + 1);
+      el.style.setProperty('--wst-delay', Math.min(idx * 45, 270) + 'ms');
+      if (observer) observer.observe(el);
+    }
+    if (prefersReduced || !('IntersectionObserver' in window)) { document.querySelectorAll(selector).forEach(el => el.classList.add('is-visible')); return; }
+    observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.06, rootMargin: '0px 0px -32px 0px' });
+    document.querySelectorAll(selector).forEach(prepareReveal);
+    const mutationObserver = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (!(node instanceof Element)) return;
+        if (node.matches(selector)) prepareReveal(node);
+        node.querySelectorAll(selector).forEach(prepareReveal);
+      }));
     });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-        } else {
-          entry.target.classList.remove('is-visible');
-        }
-      });
-    }, {
-      threshold: 0.08,
-      rootMargin: '0px 0px -20px 0px'
-    });
-
-    targets.forEach(el => observer.observe(el));
+    mutationObserver.observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
   }
 
   function initScrollMotion() {
@@ -622,7 +605,7 @@
     progressBar.className = 'wst-scroll-progress';
     document.body.appendChild(progressBar);
 
-    const nav = document.querySelector('.site-nav');
+    const nav = document.querySelector('.site-nav, .shop-header');
     const heroImg = document.querySelector('.hero img, .hero-visual, .hero-banner');
 
     let ticking = false;
