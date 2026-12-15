@@ -17,9 +17,9 @@
 }
 
 main.wrap {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-inline: 0 !important;
+  width: min(1320px, calc(100% - 48px)) !important;
+  max-width: 1320px !important;
+  margin-inline: auto !important;
 }
 
 .wx-gta-campaign {
