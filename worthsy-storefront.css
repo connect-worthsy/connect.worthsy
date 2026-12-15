@@ -124,3 +124,60 @@ body.worthsy-search-screen{padding-top:159px!important}
  .shop-header .shop-brand img{width:36px!important;height:36px!important;flex-basis:36px!important}
  .shop-header .shop-brand span{top:-2px!important}
 }
+
+/* Mobile responsive & layout organization */
+.home-converted-result[hidden]{display:none!important}
+@media(max-width:760px){
+  .home-convert-row{border:0!important;background:transparent!important}
+  .home-convert-row input{background:#fff!important;border:1px solid #c9c4bb!important;border-radius:0;-webkit-appearance:none;appearance:none}
+}
+@media(max-width:640px){
+  .shop-actions{gap:4px!important}
+  .home-vibrant-art{min-height:340px}
+  .sticker-nike{top:10%;left:8%;width:86px;height:86px;font-size:14px}
+  .sticker-adidas{top:12%;right:8%;width:96px;height:96px;font-size:15px}
+  .sticker-puma{bottom:16%;left:8%;width:84px;height:84px;font-size:14px}
+  .vibrant-amazon{right:8%;bottom:15%;padding:14px 16px}
+  .home-category-section .category-grid{grid-template-columns:1fr;gap:14px}
+  .home-category-section .category-card,
+  .home-category-section .category-card:first-child{grid-column:auto;height:230px;max-height:240px}
+  .collection-banner{height:auto;min-height:0;display:flex;flex-direction:column;margin-bottom:0!important}
+  .collection-banner .collection-fashion-art{position:relative;height:280px;width:100%}
+  .collection-banner .collection-wash{display:none}
+  .collection-banner .collection-copy{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;max-width:none;padding:28px 20px 36px;background:#141414;color:#fff}
+  .collection-banner .collection-copy h2{color:#fff!important;font-size:40px;line-height:1}
+  .collection-banner .collection-copy>p:not(.eyebrow){color:rgba(255,255,255,.84)!important}
+  .collection-banner .collection-caption{right:16px;bottom:12px;color:rgba(255,255,255,.6)}
+  .collection-banner .fashion-label.label-one{background:#b8f44d;color:#111}
+}
+
+/* Hero design motion & animation (laptop + phone) */
+@keyframes vibrant-orbit-spin{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+@keyframes vibrant-float-a{
+  0%,100%{transform:translateY(0) rotate(-9deg)}
+  50%{transform:translateY(-10px) rotate(-5deg)}
+}
+@keyframes vibrant-float-b{
+  0%,100%{transform:translateY(0) rotate(8deg)}
+  50%{transform:translateY(-12px) rotate(12deg)}
+}
+@keyframes vibrant-float-c{
+  0%,100%{transform:translateY(0) rotate(6deg)}
+  50%{transform:translateY(-9px) rotate(2deg)}
+}
+@keyframes vibrant-card-bob{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-8px) rotate(-2deg)}
+}
+.vibrant-orbit{animation:vibrant-orbit-spin 28s linear infinite}
+.orbit-two{animation:vibrant-orbit-spin 20s linear infinite reverse}
+.sticker-nike{animation:vibrant-float-a 5.2s ease-in-out infinite}
+.sticker-adidas{animation:vibrant-float-b 6s ease-in-out infinite}
+.sticker-puma{animation:vibrant-float-c 5.6s ease-in-out infinite}
+.vibrant-amazon{animation:vibrant-card-bob 6.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .vibrant-orbit,.orbit-two,.sticker-nike,.sticker-adidas,.sticker-puma,.vibrant-amazon{animation:none!important}
+}

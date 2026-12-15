@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    WORTHSY - ARTCRAFT MODERN THEME SYSTEM
    Inspired by getartcraft.com: Precision Grid, Monospace HUD, Clean Typography
    ========================================================================== */
@@ -1128,3 +1128,8 @@ button,a,[role=button],input[type=submit],input[type=button]{-webkit-tap-highlig
 @keyframes wstDrawerIn{from{opacity:.6;transform:translateX(32px)}to{opacity:1;transform:translateX(0)}}
 @keyframes wstModalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes wstMenuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Optical vertical alignment for WORTHSY brand mark + wordmark across all pages */
+.shop-brand{display:inline-flex!important;align-items:center!important}
+.shop-brand img{display:block;flex-shrink:0}
+.shop-brand span{display:inline-flex;align-items:center;line-height:1;transform:translateY(2px)}
